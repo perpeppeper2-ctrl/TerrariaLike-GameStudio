@@ -1,6 +1,6 @@
 # UI/UX, Input, Accessibility, and Localization Specification — 1.0
 
-**Status:** Phase 1 design complete — proposed for approval at the Phase 1 gate (`(ok)`). **No UI exists yet**; implementation is Phase 6, verification is Phases 6–8.
+**Status:** Phase 1 design approved at the Phase 1 gate (2026-12-16). **No UI exists yet**; implementation is Phase 6, verification is Phases 6–8. Phase 2 added the default input action names and an input intent skeleton; the runner tests action-name presence and router defaults only. The binding table below was checked by inspection, not by an automated binding test.
 
 ## 1. Design principles
 
@@ -64,7 +64,7 @@ In-Game (HUD)
 
 ## 4. InputIntent and device bindings (ADR-0005)
 
-`InputRouter` converts raw device input into an `InputIntent` snapshot consumed only on gameplay ticks. Settings can rebind keyboard keys and controller buttons; touch layout positions/sizes persist. Defaults below are proposed and validated in Phase 2/6.
+`InputRouter` converts raw device input into an `InputIntent` snapshot consumed only on gameplay ticks. Settings can rebind keyboard keys and controller buttons; touch layout positions/sizes persist. Defaults below were implemented in Phase 2 (`project.godot`) and checked by inspection there; automated binding validation and full input support are scheduled for Phase 6.
 
 | Intent | Keyboard / mouse | Controller | Touch |
 | --- | --- | --- | --- |

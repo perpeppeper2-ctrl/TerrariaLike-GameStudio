@@ -10,23 +10,23 @@ Each phase ends with a gate: exit criteria met, status/docs updated, and the use
 
 **Exit criteria (met):** environment/decision records written, repository initialized with Phase 0 bootstrap commit, docs reflect that no gameplay exists. See `docs/PHASE_0_REPORT.md`. User approved Phase 0 by replying `(ok)`; ADR-0001 is accepted.
 
-## Phase 1 — Game Design & Architecture (COMPLETE — awaiting user `(ok)`)
+## Phase 1 — Game Design & Architecture (COMPLETE — approved by user `(ok)` at the Phase 1 gate, 2026-12-16)
 
 - Finalize GDD: core loop, vertical-slice scope, progression, combat/crafting, content taxonomy, boss roster design approach.
 - Finalize technical specification, module architecture, data schemas, save schema, performance budgets, test strategy.
 - ADRs for language, data format, save format, input abstraction, multiplayer scope, test tooling.
 - Define phase/milestone acceptance criteria and requirement traceability.
 
-**Exit criteria (met pending user approval):** design/architecture docs complete and internally reviewed, decisions recorded as ADRs and proposed for approval or explicitly deferred, no runtime code. Evidence: `docs/PHASE_1_REPORT.md`; plan: `docs/PHASE_1_PLAN.md`.
+**Exit criteria (met; approved 2026-12-16):** design/architecture docs complete and internally reviewed, decisions recorded as ADRs and accepted, no runtime code at gate time. Evidence: `docs/PHASE_1_REPORT.md`; plan: `docs/PHASE_1_PLAN.md`.
 
-## Phase 2 — Core Foundation (NEXT — requires Phase 1 `(ok)`)
+## Phase 2 — Core Foundation (COMPLETE — awaiting user `(ok)` at the Phase 2 gate)
 
-- Install/verify Godot on the environment; initialize the Godot project.
-- Player controller: movement, jump, collision, camera.
-- Tile system foundation and basic world rendering.
-- Headless smoke tests and first CI-ready test command.
+- Install/verify Godot `4.8-stable` headless in this environment (with documented device limitations); initialize the Godot project.
+- Player controller: horizontal movement, variable jump with coyote time/buffer, axis-separated tile collision, camera follow.
+- Tile system foundation and batched per-chunk test-map rendering.
+- Settings/content skeleton, partial data validator, headless runner, and logic baseline measurement.
 
-**Exit criteria:** playable movement/collision on a test map, tests pass, performance baseline recorded, no save/load claimed yet. Plan: `docs/PHASE_2_PLAN.md`.
+**Exit criteria (met pending user approval):** headless movement/collision test slice on a test map, 34 headless tests passing, baseline numbers recorded, no save/load claimed. Evidence: `docs/PHASE_2_REPORT.md` (independent review findings resolved); plan: `docs/PHASE_2_PLAN.md`.
 
 ## Phase 3 — World Systems
 

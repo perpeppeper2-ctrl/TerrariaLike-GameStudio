@@ -1,6 +1,6 @@
 # Game Design Document (GDD) — v1.0 Phase 1
 
-**Status:** Phase 1 design complete — proposed for approval at the Phase 1 gate (`(ok)`). No feature described here is implemented yet; implementation occurs only in approved Phases 2–6 and must be verified in Phase 7.
+**Status:** Phase 1 design approved by user `(ok)` at the Phase 1 gate (2026-12-16). No gameplay feature described here is implemented unless `DEVELOPMENT_STATUS.md` says so; Phase 2 delivered only the headless core-foundation subset. Implementation occurs in approved Phases 3–6 and must be verified in Phase 7.
 **Working title:** Ultimate 2D Sandbox Adventure · **Repository:** `TerrariaLike-GameStudio`
 **Genre:** Original 2D side-view pixel-art sandbox survival, crafting, building, exploration, and action RPG
 **Platforms (1.0 target):** PC (Windows/Linux x86_64) and Android (arm64-v8a, Android 8.0+); exact export verification in Phase 8

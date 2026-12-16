@@ -81,10 +81,10 @@ Every task or phase report must include:
 
 ## 6. Current phase rules
 
-- **Phase 0 is complete and approved. Phase 1 is complete pending user `(ok)` at the Phase 1 gate.**
-- Phase 2 must not begin until the user replies `(ok)` after reviewing the Phase 1 report.
-- Phase 1 produced design, architecture, schema, plan, and ADR documents only; no game runtime code was created.
-- Phase 2 will initialize the Godot project and verify the engine only after phase approval and installation verification.
+- **Phase 0 is complete and approved. Phase 1 is complete and approved by user `(ok)` at the Phase 1 gate (2026-12-16); ADR-0002–0007 are accepted.**
+- **Phase 2 (Core Foundation) is complete pending user `(ok)` at the Phase 2 gate.** See `docs/PHASE_2_REPORT.md`; evidence includes Godot `4.8-stable` headless verification, project skeleton, movement/collision test slice, tile foundation, headless test runner, and baseline measurements.
+- Phase 3 (World Systems) must not begin until the user replies `(ok)` after reviewing the Phase 2 report.
+- Phase 2 implemented only a subset of `docs/ARCHITECTURE.md` (three of the five final autoloads, `SettingsStore`/`ContentDB`/`GameEvents`; `SaveService`/`App` belong to Phase 3+). No save/load, world generation, inventory, combat, UI, or 1.0 content is implemented.
 - `DEVELOPMENT_STATUS.md` is the source of truth for what is actually complete.
 
 ## 7. Documentation truth

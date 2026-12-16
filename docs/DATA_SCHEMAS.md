@@ -1,6 +1,6 @@
 # Content Data Schemas — 1.0
 
-**Status:** Phase 1 design complete — proposed for approval at the Phase 1 gate. No `.tres` definitions or code exist yet. Phase 2 implements the base classes and registry; Phases 4–5 populate content.
+**Status:** Phase 1 design approved. Phase 2 implements partial `TileDef`/`ItemDef` subsets and a `ContentDB` registry with the initial validation rules (see `docs/PHASE_2_REPORT.md`); remaining fields/domains and Phases 4–5 content are still planned.
 
 ## 1. General rules
 

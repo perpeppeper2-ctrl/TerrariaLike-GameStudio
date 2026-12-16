@@ -1,6 +1,6 @@
 # Save Format and Recovery Specification — 1.0
 
-**Status:** Phase 1 design complete — proposed for approval at the Phase 1 gate and recorded in ADR-0004. No save code exists yet; implementation and tests start in Phase 3.
+**Status:** Phase 1 design approved at the Phase 1 gate (2026-12-16) and recorded in ADR-0004. No save code exists yet; implementation and tests start in Phase 3.
 
 ## 1. Goals and scope
 

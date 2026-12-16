@@ -1,6 +1,6 @@
 # Coding Standards
 
-**Status:** Applies to all future code; no runtime code exists yet.
+**Status:** Applies to all runtime code (Phase 2 onward).
 
 ## 1. General engineering
 

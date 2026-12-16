@@ -1,6 +1,6 @@
 # Phase 2 Implementation Plan — Core Foundation
 
-**Status:** In progress — started 2026-12-16 after user `(ok)` at the Phase 1 gate.
+**Status:** Complete — pending user `(ok)` at the Phase 2 gate (2026-12-16). Results, evidence, limitations, and review outcome are in `docs/PHASE_2_REPORT.md`.
 
 ## Objectives
 

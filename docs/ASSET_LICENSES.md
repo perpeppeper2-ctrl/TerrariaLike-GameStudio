@@ -1,6 +1,6 @@
 # Asset License Registry
 
-**Status:** Phase 1 complete — no production, placeholder, or third-party assets/dependencies have been added yet. This registry must be updated before any asset is committed or shipped.
+**Status:** Phase 2 — one generated placeholder tileset is registered; no production assets yet. This registry must be updated before any asset is committed or shipped.
 
 ## Rules
 
@@ -15,12 +15,12 @@
 
 | Asset ID / path | Type | Author / source | License | Proof / notes | Status |
 | --- | --- | --- | --- | --- | --- |
-| _none yet_ | — | — | — | — | — |
+| `game/assets/tilesets/PLACEHOLDER_tileset.png` | Placeholder tileset (80×16 PNG; 5 flat-colour 16×16 tiles: transparent, grass, dirt, stone, wood) | Original project work generated for Phase 2 (see `game/assets/README.md`) | MIT (project) | Created 2026-12-16 from flat colour values via Python; not copied from any game; **not final art** — replace before release | PLACEHOLDER |
 
 ## Third-party code dependencies
 
 | Dependency | Version | Purpose | License | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Godot Engine | 4.8-stable (planned) | Game engine | MIT | https://godotengine.org (verified release tag/repo; artifact not downloaded/installed yet) | Planned, not installed; installation/verification in Phase 2 |
+| Godot Engine | 4.8-stable (official, non-mono) | Game engine | MIT | https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.arm64.zip — downloaded 2026-12-16; archive SHA-512 verified against release `SHA512-SUMS.txt`, extracted binary SHA-512 recorded (hashes and commands in `docs/PHASE_2_REPORT.md`); binary lives outside the repository | Verified headless on this device; not committed |
 
 No npm/pip/game addon dependencies are used by the game at this time. The OpenCode agent/skill files are project instructions, not shipped game code. The Ponytail skill principle referenced by the project brief is an engineering guideline; no third-party skill files were copied into this repository.

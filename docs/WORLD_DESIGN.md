@@ -1,6 +1,6 @@
 # World Design Specification — 1.0
 
-**Status:** Phase 1 design complete — proposed for approval at the Phase 1 gate. Nothing here is implemented; world generation code starts in Phase 3.
+**Status:** Phase 1 design approved at the Phase 1 gate (2026-12-16). Nothing here is implemented; world generation code starts in Phase 3.
 
 ## 1. World model
 

@@ -7,16 +7,29 @@ An original 2D pixel-art sandbox survival, crafting, building, exploration, and 
 ## Current status
 
 - **Phase 0 (Project Initialization): COMPLETE — approved by user `(ok)`.**
-- **Phase 1 (Game Design & Architecture): COMPLETE — awaiting user `(ok)` at the Phase 1 gate.**
-- **Phase 2 (Core Foundation): NOT STARTED — blocked by the Phase 1 gate.**
-- **Playable build:** none yet. `game/` is intentionally a placeholder until Phase 2.
-- **Tests:** none yet; there is no runtime code to test. Verification actually performed in Phase 1 is recorded in [`docs/PHASE_1_REPORT.md`](docs/PHASE_1_REPORT.md).
+- **Phase 1 (Game Design & Architecture): COMPLETE — approved by user `(ok)` at the Phase 1 gate (2026-12-16); ADR-0001–0007 accepted.**
+- **Phase 2 (Core Foundation): COMPLETE — awaiting user `(ok)` at the Phase 2 gate.** Evidence in [`docs/PHASE_2_REPORT.md`](docs/PHASE_2_REPORT.md).
+- **Phase 3 (World Systems): NOT STARTED — blocked by the Phase 2 gate.**
+- **Playable build:** no exported/release build and no display-verified gameplay yet. The Godot `4.8-stable` project in `game/` boots headless into a minimal movement/collision test map with placeholder art. Save/load, world generation, inventory, crafting, combat, UI, and 1.0 content are not implemented.
+- **Tests:** 34 headless unit tests (468 assertions) pass via the engine-native runner; see [`docs/PHASE_2_REPORT.md`](docs/PHASE_2_REPORT.md) for exact commands and environment limits.
 
 Nothing in this repository should be read as implemented gameplay unless it exists in `game/` and has passing tests.
 
-## Engine direction
+## Engine
 
-Accepted engine (ADR-0001, approved with Phase 0): **Godot 4.x**, pinned to **`4.8-stable`**, using **typed GDScript** (ADR-0002, proposed). Godot is not installed in the current environment yet; installation and runtime verification are Phase 2 tasks and may require a fallback documented in [`docs/PHASE_2_PLAN.md`](docs/PHASE_2_PLAN.md).
+Accepted engine (ADR-0001): **Godot 4.8-stable** (non-mono) with **typed GDScript** (ADR-0002). The official Linux arm64 release archive was downloaded and its SHA-512 verified on 2026-12-16; the extracted binary runs headless in this environment through the glibc loader (a proot Ubuntu import attempt crashed). Editor import and GUI rendering could not be verified here; archive/binary hashes, source URL, and limitations are in [`docs/PHASE_2_REPORT.md`](docs/PHASE_2_REPORT.md).
+
+### Run Phase 2 headless checks (normal desktop checkout)
+
+```sh
+godot --headless --path game --import                          # once per checkout (or open the project in the editor)
+godot --headless --path game --script ../tests/run_tests.gd    # tests → exit 0 on pass
+godot --headless --path game --script ../tools/validate_content.gd
+godot --headless --path game --script ../tools/benchmark_baseline.gd
+godot --headless --path game --fixed-fps 60 --quit-after 600   # boot smoke
+```
+
+On this Android device use the glibc-loader invocation documented in `docs/PHASE_2_REPORT.md`; the editor/import step currently crashes here, so a local `.godot/global_script_class_cache.cfg` workaround is needed and described there.
 
 ## 1.0 scope summary (planned, not implemented)
 
@@ -35,9 +48,9 @@ TerrariaLike-GameStudio/
 ├── .opencode/                # OpenCode V2 agents, skills, and commands
 ├── docs/                     # Design, architecture, roadmap, workflow, decisions
 │   └── decisions/            # ADR-0001 … ADR-0007
-├── game/                     # Godot project (placeholder until Phase 2)
-├── tests/                    # Automated tests (placeholder until Phase 2)
-├── tools/                    # Development and validation tools (Phase 2+)
+├── game/                     # Godot 4.8 project (Phase 2 headless foundation)
+├── tests/                    # Headless runner, unit tests, fixtures (Phase 2+)
+├── tools/                    # Content validator and baseline benchmark (Phase 2+)
 └── .github/                  # Issue/PR templates and future CI (no active workflow yet)
 ```
 
@@ -64,9 +77,10 @@ TerrariaLike-GameStudio/
 | [`docs/CODING_STANDARDS.md`](docs/CODING_STANDARDS.md) | GDScript, testing, asset, and git standards |
 | [`docs/PHASE_1_PLAN.md`](docs/PHASE_1_PLAN.md) | Phase 1 task plan (completed) |
 | [`docs/PHASE_1_REPORT.md`](docs/PHASE_1_REPORT.md) | Phase 1 gate report, checks, decisions, risks |
-| [`docs/PHASE_2_PLAN.md`](docs/PHASE_2_PLAN.md) | Proposed next-phase plan (not started) |
+| [`docs/PHASE_2_PLAN.md`](docs/PHASE_2_PLAN.md) | Phase 2 core-foundation plan (complete pending gate) |
+| [`docs/PHASE_2_REPORT.md`](docs/PHASE_2_REPORT.md) | Phase 2 results, commands, baseline numbers, limitations |
 | [`docs/PHASE_0_REPORT.md`](docs/PHASE_0_REPORT.md) | Phase 0 environment inspection and evidence |
-| [`docs/ASSET_LICENSES.md`](docs/ASSET_LICENSES.md) | Asset provenance and license registry (no assets yet) |
+| [`docs/ASSET_LICENSES.md`](docs/ASSET_LICENSES.md) | Asset provenance and license registry (generated placeholder tileset; no production art yet) |
 | [`docs/decisions/`](docs/decisions/) | Architecture Decision Records ADR-0001–0007 |
 
 ## How to contribute

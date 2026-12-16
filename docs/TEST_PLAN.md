@@ -1,6 +1,6 @@
 # Test Strategy and CI Plan — 1.0
 
-**Status:** Phase 1 plan — proposed for approval at the Phase 1 gate. **No automated tests exist yet** and no CI workflow is active. Tests are written with the code they verify, starting in Phase 2. Test tooling is decided in ADR-0007.
+**Status:** Phase 1 plan approved. Phase 2 established the working headless runner (`tests/run_tests.gd`, 34 tests passing) and content validator start; remaining test levels and CI remain planned. No CI workflow is active. Tests are written with the code they verify.
 
 ## 1. Principles
 
@@ -14,9 +14,9 @@
 ## 2. Test tooling
 
 - **Runner:** engine-native headless GDScript test runner under `tests/` (ADR-0007), no third-party test addon initially.
-- **Invocation (to verify in Phase 2):** `godot --headless --path game --script ../tests/run_tests.gd` from the repository root, with optional filters such as `-- --suite=unit_save`. If Godot's `--script` path handling requires an adjusted path/launcher, Phase 2 documents the exact working command; tests remain owned by the repository's `tests/` tree.
-- Every test runner run prints a summary (passed, failed, skipped, duration) and exits non-zero on any failure. Tests run sequentially by default for deterministic output; parallelism only for isolated pure tests once proven safe.
-- Assertions are built into the runner (clear expected/actual diff, stack trace); no external assertion library required.
+- **Invocation (verified in Phase 2):** `godot --headless --path game --script ../tests/run_tests.gd` from the repository root (works on a normal desktop after one `godot --headless --path game --import` or editor open; this Android device uses the glibc-loader invocation and local class-cache note in `docs/PHASE_2_REPORT.md`). Optional `--dir=tests/selfcheck --filter=<substring>`. If a launcher is needed, `docs/PHASE_2_REPORT.md` records the exact working command; tests remain owned by the repository's `tests/` tree.
+- Every test runner run prints a summary (passed, failed, assertions, files) and exits non-zero on any assertion or compile failure. Skipped tests and durations are not supported/output by the Phase 2 runner (there are no skipped tests). GDScript runtime errors cannot be intercepted by the runner; tests assert state so failures surface as assertion failures. Tests run sequentially by default for deterministic output; parallelism only for isolated pure tests once proven safe.
+- Assertions are built into the runner (failure messages include expected/actual values; no stack traces); no external assertion library required.
 
 ## 3. Test levels and required coverage
 
@@ -99,7 +99,7 @@ Benchmark scenes defined here; targets in `docs/TECHNICAL_SPEC.md`:
 
 ## 5. CI plan (not active yet)
 
-**No `.github/workflows` runnable workflow exists in Phase 1.** A real workflow is added in Phase 2 once the engine/test command runs locally/headlessly. Planned jobs then:
+**No `.github/workflows` runnable workflow exists.** Phase 2 kept verification local-only (P2-09 deferred: no verified GitHub runner executes the device-specific Godot setup yet; no fake workflow was added). Local headless commands are recorded in `docs/PHASE_2_REPORT.md`. Planned jobs once a runner exists:
 
 1. **docs-check:** Markdown relative links, required docs, frontmatter structure, no CRLF/trailing whitespace/secret patterns (cheap shell/Python; no heavy deps).
 2. **content-validate:** `godot --headless --path game --script ../tools/validate_content.gd` (after tools exist).

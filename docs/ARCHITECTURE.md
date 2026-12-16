@@ -1,6 +1,6 @@
 # Architecture — v1.0 Phase 1
 
-**Status:** Phase 1 architecture complete — proposed for approval at the Phase 1 gate. **No runtime code exists.** This is the blueprint for Phases 2–6; changes require an ADR or documented architecture update.
+**Status:** Phase 1 architecture approved by user `(ok)` at the Phase 1 gate (2026-12-16). Phase 2 implements a bounded subset (see `docs/PHASE_2_REPORT.md`); the rest of this document remains the blueprint for Phases 3–6. Changes require an ADR or documented architecture update.
 
 ## 1. Engine and language
 
@@ -77,6 +77,8 @@ Exactly five autoloads, app-level only:
 
 Autoload order: `SettingsStore`, `ContentDB`, `GameEvents`, `SaveService`, `App`.
 
+**Phase 2 deviation (documented):** only the first three autoloads (`SettingsStore`, `ContentDB`, `GameEvents`) are registered now; `SaveService` and `App` are added with the save/app shell in Phase 3+. The five-autoload maximum and final order remain unchanged.
+
 Any additional singleton requires an architecture update and Lead approval. World/runtime systems (`WorldRuntime`, `AudioDirector`, `UIRouter`) are nodes owned by the active game scene, not autoloads.
 
 ## 6. Interfaces and data contracts
@@ -86,6 +88,7 @@ Names below are contracts; exact GDScript signatures are finalized in Phase 2 an
 ### World and chunks
 
 - `WorldState` (pure data): `get_tile(pos) -> StringName`, `set_tile(pos, tile_id) -> EditResult`, `get_wall(pos)`, `set_wall(pos, wall_id)`, `get_liquid(pos)`, `set_liquid(pos, liquid)`, `is_solid(pos) -> bool`, `is_loaded(pos) -> bool`. Every tile/wall/liquid edit marks the chunk dirty and emits `world_tile_changed`.
+  - **Phase 2 deviation (documented):** every `set_tile`/`set_wall`/`set_liquid` edit marks the chunk dirty, but only `set_tile` emits a change signal, and it is `WorldState`'s own `world_tile_changed` (the `GameEvents.world_tile_changed` autoload signal is declared for the Phase 3 runtime bridge and not emitted yet). Wall/liquid change events are deferred.
 - `WorldRuntime` (scene node): owns `WorldState`, `ChunkStreamer`, `ChunkRenderer`, `TimeWeather`, `SpawnDirector`, `InteractionService`; coordinates the main-thread simulation tick.
 - `InteractionService`: validates context/reach (4 tiles for stations/chests/NPCs/doors/beds, plus tile till/harvest interactions) and dispatches requests to `WorldState`, `InventoryContainer`, `CraftingService`, or NPC/quest systems; never mutates UI state directly.
 - `TerrainGenerator` (pure, worker-safe): `generate_chunk(seed, size, generator_version, chunk_coord) -> ChunkData`. No scene-tree/autoload access, no shared mutable state. Deterministic RNG streams per `docs/WORLD_DESIGN.md`.

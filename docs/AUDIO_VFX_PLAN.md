@@ -1,6 +1,6 @@
 # Audio and VFX Plan — 1.0
 
-**Status:** Phase 1 plan — proposed for approval at the Phase 1 gate. **No audio or VFX assets exist yet**; production/import happens in Phases 2–6, verification in Phases 7–8.
+**Status:** Phase 1 plan approved at the Phase 1 gate (2026-12-16). **No audio or VFX assets exist yet**; production/import happens in Phases 3–6, verification in Phases 7–8.
 
 ## 1. Identity and rules
 

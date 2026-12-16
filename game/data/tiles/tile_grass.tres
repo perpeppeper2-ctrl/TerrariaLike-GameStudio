@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TileDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/tile_def.gd" id="1_tile"]
+
+[resource]
+script = ExtResource("1_tile")
+id = &"tile.grass"
+schema_version = 1
+name_key = "tile.grass.name"
+kind = "block"
+solid = true
+hardness = 0.3
+required_tool = "pickaxe"
+required_tier = 0
+tags = Array[String](["natural", "soil"])
+atlas_ref = &"tileset.placeholder"

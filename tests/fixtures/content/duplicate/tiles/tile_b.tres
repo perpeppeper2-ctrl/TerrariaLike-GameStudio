@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TileDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/tile_def.gd" id="1_tile"]
+
+[resource]
+script = ExtResource("1_tile")
+id = &"tile.dup"
+schema_version = 1
+name_key = "tile.dup.name.2"
+kind = "block"
+solid = true
+hardness = 1.0
+required_tool = "pickaxe"
+required_tier = 0
+atlas_ref = &"tileset.placeholder"

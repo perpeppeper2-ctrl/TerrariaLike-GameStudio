@@ -1,6 +1,6 @@
 # Art Production Plan and Asset Manifest — 1.0
 
-**Status:** Phase 1 plan — proposed for approval at the Phase 1 gate. **No art assets exist yet** in the repository; this document defines what must be produced and how it will be tracked. Start of production is tied to approved phases (Phase 2 placeholder/dev art, Phase 3 tiles, Phase 4–6 content/UI/VFX).
+**Status:** Phase 1 plan approved at the Phase 1 gate (2026-12-16). Phase 2 added only one generated placeholder tileset (`game/assets/tilesets/PLACEHOLDER_tileset.png` + `game/assets/README.md`); no production art assets or asset manifest exist yet. Production is tied to approved phases (Phase 3 tiles, Phase 4–6 content/UI/VFX).
 
 ## 1. Rules
 

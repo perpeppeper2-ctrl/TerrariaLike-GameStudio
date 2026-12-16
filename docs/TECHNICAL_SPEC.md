@@ -1,6 +1,6 @@
 # Technical Specification — v1.0 Phase 1
 
-**Status:** Phase 1 technical baseline complete — proposed for approval at the Phase 1 gate. All numeric budgets are **targets to validate** in Phases 2–8, not measured results. No game code exists yet.
+**Status:** Phase 1 technical baseline approved at the Phase 1 gate (2026-12-16). All numeric budgets are **targets to validate** in Phases 2–8, not measured results. Phase 2 added only the headless core-foundation subset; see `docs/PHASE_2_REPORT.md` for the limited logic baseline.
 
 ## 1. Verified environment baseline (2026-12-16)
 
