@@ -2,31 +2,31 @@
 
 Each phase ends with a gate: exit criteria met, status/docs updated, and the user replies `(ok)` before the next phase starts. No phase may skip its gate; if a phase is skipped or reordered, the reason must be documented and approved.
 
-## Phase 0 — Project Initialization (COMPLETE, awaiting `(ok)`)
+## Phase 0 — Project Initialization (COMPLETE — approved by user `(ok)`)
 
 - Inspect environment, tools, GitHub connection, and existing repository state.
 - Evaluate Godot 4 vs Unity; recommend an engine with technical justification.
 - Prepare local/public repository structure, license, contributor docs, agent definitions, skills, commands, and initial documentation.
 
-**Exit criteria:** environment/decision records written, repository initialized with Phase 0 bootstrap commit, docs reflect that no gameplay exists. See `docs/PHASE_0_REPORT.md`.
+**Exit criteria (met):** environment/decision records written, repository initialized with Phase 0 bootstrap commit, docs reflect that no gameplay exists. See `docs/PHASE_0_REPORT.md`. User approved Phase 0 by replying `(ok)`; ADR-0001 is accepted.
 
-## Phase 1 — Game Design & Architecture (NEXT — requires `(ok)`)
+## Phase 1 — Game Design & Architecture (COMPLETE — awaiting user `(ok)`)
 
 - Finalize GDD: core loop, vertical-slice scope, progression, combat/crafting, content taxonomy, boss roster design approach.
 - Finalize technical specification, module architecture, data schemas, save schema, performance budgets, test strategy.
-- ADRs for language, data format, save format, input abstraction, multiplayer scope.
+- ADRs for language, data format, save format, input abstraction, multiplayer scope, test tooling.
 - Define phase/milestone acceptance criteria and requirement traceability.
 
-**Exit criteria:** approved design/architecture docs, resolved or explicitly deferred open decisions, no runtime code. Plan: `docs/PHASE_1_PLAN.md`.
+**Exit criteria (met pending user approval):** design/architecture docs complete and internally reviewed, decisions recorded as ADRs and proposed for approval or explicitly deferred, no runtime code. Evidence: `docs/PHASE_1_REPORT.md`; plan: `docs/PHASE_1_PLAN.md`.
 
-## Phase 2 — Core Foundation
+## Phase 2 — Core Foundation (NEXT — requires Phase 1 `(ok)`)
 
 - Install/verify Godot on the environment; initialize the Godot project.
 - Player controller: movement, jump, collision, camera.
 - Tile system foundation and basic world rendering.
 - Headless smoke tests and first CI-ready test command.
 
-**Exit criteria:** playable movement/collision on a test map, tests pass, performance baseline recorded, no save/load claimed yet.
+**Exit criteria:** playable movement/collision on a test map, tests pass, performance baseline recorded, no save/load claimed yet. Plan: `docs/PHASE_2_PLAN.md`.
 
 ## Phase 3 — World Systems
 

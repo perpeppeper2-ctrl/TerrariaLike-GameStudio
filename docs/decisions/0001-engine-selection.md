@@ -1,8 +1,8 @@
 # ADR-0001: Game Engine Selection — Godot 4
 
-- **Status:** Proposed — pending human `(ok)` at the Phase 0 gate
+- **Status:** Accepted — Phase 0 approved by user `(ok)` on 2026-12-16; engine installation and version pin verified in Phase 2
 - **Date:** 2026-12-16
-- **Decision owner:** Technical Architect (recommendation), Game Director (approval pending)
+- **Decision owner:** Technical Architect (recommendation), Game Director; approved by user `(ok)` after Phase 0
 - **Related:** `docs/TECHNICAL_SPEC.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`
 
 ## Context

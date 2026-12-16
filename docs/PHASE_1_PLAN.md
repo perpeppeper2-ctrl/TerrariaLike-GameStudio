@@ -1,6 +1,6 @@
 # Phase 1 Implementation Plan — Game Design & Architecture
 
-**Status:** Proposed, not started. Requires user `(ok)` after Phase 0. Phase 1 produces design/architecture documentation and decisions only — no runtime game code.
+**Status:** Complete — results and evidence in `docs/PHASE_1_REPORT.md`; awaiting user `(ok)` at the Phase 1 gate. Phase 1 produced design/architecture documentation and decisions only — no runtime game code. Phase 2 plan: `docs/PHASE_2_PLAN.md`.
 
 ## Objectives
 
@@ -34,6 +34,7 @@ Turn the Phase 0 baseline into an approved, buildable blueprint: a scoped vertic
 - `0004-save-format-and-recovery` — schema/versioning/atomicity/backups.
 - `0005-input-abstraction` — intents for touch/keyboard/controller.
 - `0006-release-scope-and-multiplayer` — 1.0 scope, online decision.
+- `0007-test-tooling` — engine-native headless GDScript test runner.
 
 ## Phase 1 verification
 

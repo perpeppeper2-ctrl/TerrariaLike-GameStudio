@@ -1,0 +1,130 @@
+# Content Data Schemas — 1.0
+
+**Status:** Phase 1 design complete — proposed for approval at the Phase 1 gate. No `.tres` definitions or code exist yet. Phase 2 implements the base classes and registry; Phases 4–5 populate content.
+
+## 1. General rules
+
+- Content definitions are typed Godot `Resource` files (`.tres`) loaded by `ContentDB` at boot. Runtime state is never stored in definitions.
+- **Stable IDs** are lowercase namespaced strings: `^(tile|wall|liquid|item|recipe|station|skill|status|biome|enemy|boss|npc|loot|quest|weather|crop|fish_table)\.[a-z][a-z0-9_]*$`. IDs are immutable once a released save can reference them.
+- File path convention: `game/data/<domain>/<id with dots replaced by underscores>.tres` (for example `item.sunbrass_pickaxe` → `game/data/items/item_sunbrass_pickaxe.tres`).
+- All player-visible text uses localization keys (`name_key`, `description_key`); 1.0 requires both `en` and `th` entries for every key. IDs are never shown directly to players.
+- Every definition carries `schema_version: int`. Unknown or invalid values fail validation with a message naming the file and field.
+- Load/CI validation checks: unique IDs, existing references, required localization keys for `en` and `th`, numeric ranges (counts non-negative, probabilities 0..1, tiers 0..4, damage/defense non-negative, phase thresholds strictly descending within 0..1), and referenced art/audio manifest entries.
+- `tools/validate_content.gd` (Phase 2+) loads every `.tres`, runs all checks, and exits non-zero on error. Tests call the same validator.
+
+## 2. Definitions
+
+Nullable fields are written `StringName?` / `int?`. All fields not marked nullable are required.
+
+### 2.1 `TileDef` (`tile.*`) and `WallDef` (`wall.*`)
+
+| Field | Type | Rules / notes |
+| --- | --- | --- |
+| `id` | StringName | `tile.*` |
+| `schema_version` | int | must equal the supported schema version |
+| `name_key` | String | localization key |
+| `kind` | enum | `block`, `platform`, `furniture`, `station`, `plant`, `door`, `decor` |
+| `solid` | bool | full collision when true; false for platforms, plants, decor, and open doors |
+| `collision_shape` | enum | `full`, `one_way`, `none` |
+| `blocks_light` | bool | true for solid natural and crafted blocks unless defined otherwise |
+| `hardness` | float | base seconds to mine; > 0 |
+| `required_tool` | enum | `pickaxe`, `axe`, `hammer`, `none` |
+| `required_tier` | int | 0..4; tool tier must be ≥ value |
+| `drops` | Array[LootEntry] | `{item_id, min_count, max_count, chance}`; empty means no drop |
+| `place_item_id` | StringName? | item that places this tile; required for player-placeable tiles |
+| `light_emission` | int | 0..15 |
+| `station_id` | StringName? | required for `station` kind; references `station.*` |
+| `interact_action` | StringName? | optional: `open_chest`, `sleep`, `craft`, `till`, `harvest` |
+| `tags` | Array[String] | e.g. `soil`, `tillable`, `liquid_container`, `unbreakable`, `natural` |
+| `atlas_ref` | StringName | tileset/atlas key validated against the art manifest |
+
+`WallDef` (`wall.*`): `id`, `schema_version`, `name_key`, `hardness`, `required_tool`, `required_tier`, `drops`, `blocks_light`, `atlas_ref`, `tags`. Boundary walls use the `unbreakable` tag.
+
+Tool-tier gate: breaking a tile or wall requires the matching `required_tool` (or `none`) and a tool tier ≥ `required_tier`; a wrong tool/tier deals no break progress and yields no drop. Unbreakable tiles/walls cannot be broken or placed over. Background walls are placed by placeable items with `wall_id` and broken walls return their `drops` item; these rules are unit/integration-tested in Phase 3–4.
+
+### 2.2 `ItemDef` (`item.*`)
+
+Common fields: `id`, `schema_version`, `name_key`, `description_key`, `category` (`material`, `tool`, `weapon`, `armor`, `accessory`, `consumable`, `seed`, `placeable`, `fish`, `quest`), `max_stack` (200 or 1), `rarity` (`common`, `uncommon`, `rare`, `epic`, `legendary`; cosmetic only), `value` (integer Lumen; 0 = unsellable), `sellable` bool, `icon_ref`, `tags`.
+
+Category-specific data (typed sub-resources; null for irrelevant categories):
+
+- `tool`: `{tool_kind: pickaxe|axe|hammer|rod, tier: 0..4, use_stamina: float > 0, use_time_sec: float > 0}`. Tier gates `TileDef.required_tier`; the Driftwood Rod is tier 0.
+- `weapon`: `{discipline: vanguard|wayfarer|arcanist, damage: int > 0, damage_type: physical|arcane|fire|frost, attack_kind: melee_arc|projectile|cone, windup_sec > 0, active_sec > 0, recovery_sec ≥ 0, resource: stamina|mana, resource_cost > 0, reach_px ≥ 0, speed_px_s ≥ 0, projectile_id: StringName?, knockback: float ≥ 0}`. `projectile_id` is required when `attack_kind` is `projectile`; `speed_px_s` is required for projectiles.
+- `armor`: `{equip_slot: head|body|legs, defense: int ≥ 0, set_id: StringName}`. No set bonuses or hidden stats in 1.0.
+- `accessory`: `{effects: {cold_immune: bool = false, heat_immune: bool = false, knockback_resist_pct: float 0..0.8, health_regen_per_sec: float ≥ 0, move_speed_pct: float -0.5..0.5}}`. Only these fields exist; every accessory documents its non-zero effects.
+- `consumable`: `{effect_id: status.*, heal_hp: int ≥ 0, restore_mana: int ≥ 0, cooldown_group: heal|tonic|none, cooldown_sec ≥ 0}`. Meals reference `status.well_fed_*`; potions use heal/tonic groups and timers from the GDD.
+- `seed`: `{crop_id: crop.*}`; `placeable`: `{tile_id: StringName?, wall_id: StringName?}` with **exactly one** non-null field (`tile_id` references `tile.*`, `wall_id` references `wall.*`) — this covers placing foreground blocks/furniture/stations and background walls; `fish` and `material`: no extra fields; `quest`: `sellable = false`, not droppable.
+
+### 2.3 `RecipeDef` (`recipe.*`)
+
+`id`, `schema_version`, `name_key`, `station_id` (`station.hand` or a placed station), `inputs: Array[{item_id, count}]` (≥1 entry, counts 1..200), `outputs: Array[{item_id, count}]` (1–2 entries, counts 1..200), `category` (`tools`, `weapons`, `armor`, `building`, `stations`, `cooking`, `alchemy`, `misc`), `sort_order: int`, `requires_flag: StringName?`, `tags`.
+
+Validation: every item and station exists; non-hand stations resolve to a placed station tile; input/output counts fit item stack limits; duplicate input IDs are rejected (merge counts when authoring); duplicate recipe IDs are rejected. A recipe is craftable when inputs, station proximity, and any `requires_flag` are satisfied.
+
+### 2.4 `SkillDef` (`skill.*`) and `StatusEffectDef` (`status.*`)
+
+`SkillDef`: `id`, `schema_version`, `name_key`, `description_key`, `discipline` (`vanguard`, `wayfarer`, `arcanist`), `tier` 1..3, `node_index` 0..1, `max_rank` 1..3, `prerequisites: Array[StringName]` (skill IDs from lower tiers only), `kind` (`active`, `passive`), `cooldown_sec ≥ 0`, `resource: stamina|mana|none`, `resource_cost ≥ 0`, `effects` (documented stat/ability parameters used by player/combat code).
+
+Validation: exactly 2 nodes per tier per discipline (6 nodes per discipline, 18 total); one node per `(discipline, tier, node_index)`; prerequisites exist, are from lower tiers, and form no cycles; numeric values finite and within documented ranges.
+
+`StatusEffectDef`: `id`, `schema_version`, `name_key`, `description_key`, `duration_default_sec ≥ 0`, `stack_rule` (`refresh`, `replace`, `extend_to_max`, `none`), `tick_interval_sec` (0 = no tick), `hp_delta_per_tick` (may be negative; 0 = none), `stat_modifiers` (`move_speed_pct`, `damage_dealt_pct`), `tags`, `icon_ref`.
+
+1.0 statuses: `status.well_fed_*` (one per meal), `status.weakened`, `status.chilled`, `status.scorched`, `status.glow`, `status.cold_immune`, `status.heat_immune`. Meal Well-Fed buffs use `replace` so only one meal buff is active.
+
+Respec rule: the skills balance data resource defines `RESPEC_COST_LUMEN` (non-negative int; **100** in 1.0). Respec requires a lit `station.campfire` within interaction range (4 tiles), deducts the fee atomically, and refunds all spent skill points; insufficient Lumen or missing campfire fails with no change. Covered by unit tests.
+
+### 2.5 `BiomeDef` (`biome.*`) and `WeatherDef` (`weather.*`)
+
+`BiomeDef`: `id`, `schema_version`, `name_key`, `layer` (`surface`, `underground`), `min_region_width` (≥128), `surface_tile_id`, `subsurface_tile_id`, `stone_tile_id`, `tree_tile_id: StringName?`, `decor_ids`, `plant_ids`, `water_fish_table_id`, `enemy_spawn_entries: Array[{enemy_id, weight > 0, min_depth_band, max_depth_band, time: any|day|night}]`, `music_id`, `ambience_id`, `weather_ids`, `surface_color`, `parallax_ref`, `tags`.
+
+Validation: all tile/item/enemy/weather/fish-table references exist; surface biomes use `layer = surface`; Hollow Deep uses `layer = underground`; every enemy spawn entry's depth band is within its biome range.
+
+`WeatherDef`: `id`, `schema_version`, `name_key`, `biome_ids`, `weight > 0`, `duration_min_sec`, `duration_max_sec` (both within 240–480 s / 4–8 minutes of gameplay, min ≤ max), `fishing_modifiers`, `visibility_modifier` (visual only), `applies_cold` bool (snowfall/blizzard), `vfx_id`, `sfx_id`, `tags`.
+
+1.0 weather: clear per biome plus `weather.rain` (Verdant), `weather.sandstorm` (Sunscar), `weather.snowfall` and `weather.blizzard` (Frostpeak), `weather.ashfall` (Cinder Peaks). Clear is the highest-weight default for every biome and is always a valid state.
+
+### 2.6 `EnemyDef` (`enemy.*`) and `BossDef` (`boss.*`)
+
+`EnemyDef`: `id`, `schema_version`, `name_key`, `biomes`, `threat_tier` 1..5, `max_hp > 0`, `defense ≥ 0`, `move_speed > 0`, `hurtbox` (`Vector2` with positive components), `behavior_id` (one of these 18 implemented state machines: `hopper`, `armored_charger`, `ranged_ground`, `night_flyer`, `burrower`, `stationary_ranged`, `ranged_flyer`, `skirmisher`, `pack_hunter`, `armored_walker`, `caster`, `flyer`, `fast_melee`, `armored_spitter`, `charger`, `ceiling_ambusher`, `construct_guard`, `melee_undead`), `attacks: Array[AttackDef]`, `loot_table_id`, `xp_override: int?` (default `8 + 6 × threat_tier`), `spawn_weight > 0`, `max_alive ≥ 1`, `resistances` (`physical`, `arcane`, `fire`, `frost` multipliers 0..2, default 1.0), `tags`.
+
+Behavior mapping for the 20 regular enemies: each type has a distinct stat/attack/visual identity; 18 behavior machines cover them because **Sporeling** and **Ash Wraith** share `ranged_ground`, and **Glasswing** and **Echo Moth** share `ranged_flyer`. The remaining 16 types each use a unique `behavior_id` (e.g., Magma Tortoise = `armored_spitter`, Icicle Bat = `flyer`, Glacier Crab = `armored_walker`, Obsidian Hound = `charger`).
+
+`AttackDef`: `{id, damage > 0, damage_type: physical|arcane|fire|frost, windup_sec > 0, active_sec > 0, recovery_sec ≥ 0, cooldown_sec ≥ windup + active + recovery, range > 0, knockback ≥ 0, telegraph_id, status_effect_id: StringName?, projectile_id: StringName?}`. Every `telegraph_id`, status, projectile, loot table, and biome must resolve; HP/speeds/timings must be positive where required.
+
+`BossDef`: `schema_version`, `id`, `name_key`, `biomes`, `threat_tier`, `difficulty` 1..5, `max_hp > 0`, `defense ≥ 0`, `move_speed > 0`, `hurtbox` (`Vector2` positive), `behavior_id`, `attacks: Array[AttackDef]`, `resistances`, `loot_table_id`, `xp_override: int?`, `phases: Array[{threshold: float, behavior_ids: Array[StringName], invulnerable: bool, banner_key}]` (≥2 phases; thresholds strictly descending in (0, 1]), `arena_kind` (`verdant_grove`, `desert_flat`, `frozen_plateau`, `cinder_caldera`, `hollow_vault`), `intro_key`, `defeat_flag` (unique stable StringName), `rewards: Array[{item_id, count ≥ 1}]` (≥1 guaranteed reward), `music_id`, `max_adds ≤ 6`.
+
+Validation: defeat flags unique; rewards, behaviors, music, and telegraphs resolve; add cap ≤6; phases valid. The canonical 5 boss IDs are `boss.grovetusk`, `boss.sirocco`, `boss.rimewarden_colossus`, `boss.cinderhorn_magmaw`, `boss.aurelith` with defeat flags `flag.boss.grovetusk_defeated`, `flag.boss.sirocco_defeated`, `flag.boss.rimewarden_defeated`, `flag.boss.cinderhorn_defeated`, `flag.boss.aurelith_defeated`; their display names/biomes/gates are defined in `docs/GDD.md` §6 and their arenas in `docs/WORLD_DESIGN.md` §5.
+
+### 2.7 `LootTableDef` (`loot.*`)
+
+`id`, `schema_version`, `rolls_min`, `rolls_max` (0..10, min ≤ max), `entries: Array[{item_id, weight > 0, min_count ≥ 1, max_count ≥ min_count, chance 0..1}]`, `guaranteed: Array[{item_id, min_count ≥ 1, max_count ≥ min_count}]`, `empty_weight` (0..100). Selection uses the caller's seeded RNG stream. Validation: entries/rewards resolve to items; counts do not exceed item stack limits where a single stack is granted; tests check bounds and determinism. Container loot is rolled once and stored in save state.
+
+### 2.8 `NpcDef` (`npc.*`) and `TradeEntry`
+
+`NpcDef`: `id`, `schema_version`, `name_key`, `role` (`innkeeper`, `blacksmith`, `alchemist`, `trader`, `botanist`, `cartographer`), `cabin_id` (unique structure slot), `cabin_biome_id`, `recruit_dialogue_keys`, `side_quest_id`, `dialogue_keys` (greeting variants by time of day, weather, and boss progress), `shop_entries: Array[TradeEntry]`, `stock_refresh: daily`, `home_radius_tiles` (default 24, range 8..32), `tags`.
+
+`TradeEntry`: `{item_id, stock 0..200, buy_price > 0, sell_price: int?}`. When `sell_price` is null, sell price is `floor(buy_price × 0.25)`. Items with `sellable = false` cannot be sold. Validation: exactly 6 NPCs; each references an existing side quest, valid items, a unique cabin slot, and a biome; stock/prices are in range.
+
+### 2.9 `QuestDef` (`quest.*`)
+
+`id`, `schema_version`, `title_key`, `description_key`, `kind` (`main`, `side`, `notice`), `chapter` (1..5 required for `main`, null otherwise), `objectives: Array[QuestObjective]` (≥1), `rewards: Array[{type: item|lumen|xp, item_id: StringName?, count: int?, amount: int?}]` (≥1), `prerequisites: Array[StringName]` (quest IDs and/or progression flags), `turn_in_npc_id: StringName?`, `repeatable` bool (true only for notice tasks), `available_from` (`npc`, `board`, `auto`), `sort_order: int`.
+
+`QuestObjective`: `{type: kill|gather|craft|fish|talk|reach|interact, target_id: StringName, count ≥ 1, description_key}`. Every `target_id` resolves to an existing entity/item/quest/NPC/place by objective type. Notice tasks are concrete `notice` quests with fixed target IDs; daily rotation selects one available repeatable notice quest from the data list. Validation: acyclic prerequisites, valid chapter/kind combinations, rewards resolve, count bounds.
+
+### 2.10 `CropDef` (`crop.*`) and `FishTableDef` (`fish_table.*`)
+
+`CropDef`: `id`, `schema_version`, `name_key`, `seed_item_id`, `produce_item_id`, `days_to_mature` 2..4, `stages` = 3, `harvest_min ≥ 1`, `harvest_max ≥ harvest_min`, `bonus_seed_chance` 0..1, `plant_tile_id` (farmland/soil), `tags`. Validation: seed item references this crop; produce item exists; tile exists and is tillable soil/farmland.
+
+Crop growth rule: planting sets `days_grown = 0`; each dawn increments `days_grown` by 1 (capped at `days_to_mature`); the crop is harvestable when `days_grown ≥ days_to_mature`. Visual stage is derived, not authored per crop: `stage = min(2, floor(days_grown / days_to_mature × 3))` (0 = seedling, 1 = growing, 2 = mature). No watering in 1.0; harvest yields `harvest_min..harvest_max` produce and bonus seeds with `bonus_seed_chance`.
+
+`FishTableDef`: `id`, `schema_version`, `biome_id`, `min_water_tiles` (≥2), `enabled_weather_ids: Array[StringName]` (weather in which fishing is enabled; empty = weather-independent, e.g., Hollow Deep; IDs must be valid for the biome), `entries: Array[{item_id (category `fish`), weight > 0, time: any|day|night, weather_ids: Array[StringName]}]` (`weather_ids` empty = any enabled weather; time categories: `day` = day/dusk/dawn, `night` = night, `any` satisfies both). Validation: biome, fish items, enabled weather IDs, and entry weather IDs resolve; each entry's `weather_ids` is a subset of `enabled_weather_ids` (or empty); at most one table per biome; **for every biome that has a fish table**, every enabled weather state (or the single weather-independent case) and every time category that can occur (day and night) has at least one matching entry. Fish tables exist only for Verdant Woods, Sunscar Desert, Frostpeak Range, and Hollow Deep in 1.0; **Cinder Peaks has no fish table** and is exempt from fish-table requirements.
+
+### 2.11 Stations and registries
+
+Station IDs: `station.hand` (virtual, no tile), `station.workbench`, `station.campfire`, `station.alchemy_table`, `station.sunforge`, `station.rime_loom`, `station.cinder_forge`, `station.hollow_altar`. Placed stations are `TileDef.kind = station` with a matching `station_id` and `interact_action = craft`. `station.hand` is a built-in registry entry.
+
+`ContentDB` registries: `tiles`, `walls`, `liquids`, `items`, `recipes`, `stations`, `skills`, `statuses`, `biomes`, `weather`, `enemies`, `bosses`, `loot`, `npcs`, `quests`, `crops`, `fish_tables`. Definitions load and validate before the main menu; in development a validation failure shows a clear error and refuses to start a world (CI also catches it).
+
+## 3. Content sizing targets (1.0 minimum)
+
+Aligned with GDD section 11: 5 biomes; 20 regular enemies; 5 bosses; 6 NPCs; 3 disciplines × 6 skill nodes = 18 nodes; 8 meal statuses plus weakened, chilled, scorched, glow, cold_immune, heat_immune; clear + 5 weather effects (rain, sandstorm, snowfall, blizzard, ashfall); 19 tools; 18 base weapons plus boss uniques; 18 armor pieces; 7 accessories; 4 crops; 6 fish; 8 meals; 6 potions; ≥50 recipes; 20 crafted placeables (7 stations + 13 furniture/utility); 5 main quests, 6 side quests, and 6 repeatable notice task definitions. Exact IDs and numbers are fixed in content tables during Phases 4–5; any reduction requires an approved scope change.

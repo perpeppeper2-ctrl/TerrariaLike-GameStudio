@@ -1,136 +1,204 @@
-# Game Design Document (GDD) — Draft
+# Game Design Document (GDD) — v1.0 Phase 1
 
-**Status:** Phase 0 baseline draft. Detailed design, numbers, and vertical-slice scope are Phase 1 deliverables. Nothing in this document is implemented.
-**Working title:** Ultimate 2D Sandbox Adventure
+**Status:** Phase 1 design complete — proposed for approval at the Phase 1 gate (`(ok)`). No feature described here is implemented yet; implementation occurs only in approved Phases 2–6 and must be verified in Phase 7.
+**Working title:** Ultimate 2D Sandbox Adventure · **Repository:** `TerrariaLike-GameStudio`
 **Genre:** Original 2D side-view pixel-art sandbox survival, crafting, building, exploration, and action RPG
-**Platforms:** PC and Android
-**Mode:** Offline single-player is the foundation. Online multiplayer is a vision requirement; its release scope is an open Phase 1 decision.
+**Platforms (1.0 target):** PC (Windows/Linux x86_64) and Android (arm64-v8a, Android 8.0+); exact export verification in Phase 8
+**Mode (1.0):** Offline single-player only — Survival Adventure and Creative Mode
 
-## 1. Vision
+## 1. Vision and pillars
 
-A warm, bright, handcrafted pixel-art world that rewards curiosity. Players dig into a layered world, build a home, master survival and crafting, grow a character through combat and exploration, and leave visible marks on the world. The experience must feel original in its world, art, progression, and systems — inspired by the sandbox genre, never copied from another game.
+A warm, bright, handcrafted pixel-art world that rewards curiosity. Players dig into a layered world, build a home, survive hazards, craft and fight, grow a character, and leave visible marks on the world. Inspired by the sandbox genre only; no copied code, names, art, maps, or distinctive content.
 
-### Design pillars
+1. **Dig, build, change the world** — every tile edit persists; the world remembers.
+2. **Explore because something is always below or beyond** — layered biomes, ruins, secrets, and bosses reward curiosity.
+3. **Grow a character, not just a base** — three disciplines, gear tiers, skills, and boss rewards support different play styles.
+4. **A world that lives** — day/night, weather, hazards, NPC schedules, ecology, and quests respond to the player within bounded, testable rules.
+5. **Runs well on the devices we ship to** — 60 FPS target on capable hardware, 30 FPS target on low-tier Android; measured, not assumed.
+6. **Original identity and honest scope** — 1.0 ships the complete core loop below; the larger vision is an explicit post-1.0 backlog.
 
-1. **Dig, build, and change the world.** Every tile matters; the world remembers what the player changes.
-2. **Explore because there is always something below or beyond.** Layered biomes, secrets, ruins, and rare events reward curiosity, not grinding.
-3. **Grow a character, not just a base.** Classes, skills, equipment, pets, and encounters give multiple viable play styles.
-4. **A world that lives.** NPC routines, ecology, weather, seasons, economy, and consequences make the world respond to the player.
-5. **Runs well everywhere it ships.** Performance and mobile ergonomics are design constraints from day one, not post-launch fixes.
-6. **Original identity.** Original art, names, creatures, story, music, and code only.
+## 2. 1.0 scope and explicit deferrals
 
-## 2. Core gameplay loop
+### Included in 1.0
 
-**Explore → Gather → Craft/Build → Survive/Combat → Progress → Unlock new places and systems → Explore again.**
+| Area | 1.0 commitment |
+| --- | --- |
+| World | Finite seeded procedural world (Standard 2048×512 tiles; Large 4096×768); 5 biomes; 3 underground depth bands; skyreach islets; caves, ores, liquids, structures, secrets; chunk streaming; dirty-only persistence |
+| Modes | Survival Adventure; Creative Mode (clearly separated saves, flight, invulnerability, instant mining, full item palette) |
+| Player | Side-view movement, jump, collision, camera, health/stamina/mana, level cap 30, 3 disciplines with skill trees, 5 equipment slots, hotbar 10 + backpack 30, status effects, hazards, death/respawn |
+| Combat | Real-time action combat; melee/ranged/magic weapon classes; readable telegraphs; 20 regular enemy types; 5 bosses |
+| World content | 5 biomes (Verdant Woods, Sunscar Desert, Frostpeak Range, Cinder Peaks, Hollow Deep); day/night with weather and biome hazards; 3 structure families plus skyreach islets; 5 bosses (one per biome) |
+| Gathering/crafting | Mining, chopping, placing blocks/walls, 6 material sets across tiers 0–4, 8 crafting stations (including hand crafting), 18 tiered tools + Driftwood Rod, 18 tiered weapons + 3 boss weapons, 18 armor pieces, 7 accessories, boss-unique rewards, ≥50 recipes |
+| Daily life | Farming (4 crops), fishing (6 fish by biome/time), cooking (8 meals with buffs), alchemy (6 potions), basic NPC housing validation |
+| NPC/world | 6 recruitable NPCs with daily schedules, fixed-price shops refreshed daily, housing requirement; main quest chain, one side quest per NPC, notice board tasks; no dynamic economy simulation in 1.0 |
+| Presentation | Pixel-art direction, UI flows, English + Thai localization, touch/keyboard/mouse/controller input, accessibility options, original audio/VFX plan |
+| Saves | 4 local save slots; autosave + manual save; atomic writes, checksums, 2 rotated backups, corruption recovery, migrations; offline-only |
+| Platforms | PC + Android export targets; performance budgets and profiling plan |
 
-- Moment-to-moment: move, jump, mine, place, fight, loot, interact.
-- Session-to-session: craft better gear, expand the base, complete quests, level up, discover biomes and bosses.
-- Long-term: master classes, automate production, develop settlements, defeat world threats, and shape the world.
+### Deferred to post-1.0 (still part of long-term vision)
 
-### Game modes
+Multiplayer/PvP/guilds/chat/trading, dedicated servers, server anti-cheat, cloud saves, community sharing, mod support, full World Editor/dungeon editor, custom dungeon sharing, full 136-boss roster (132 normal + 3 mega + 1 final) and their world effects, complex boss roster mechanics beyond the 5 launch bosses, automation/factories/conveyors/power networks, vehicles (boats/trains/airships/aircraft/spacecraft), space/off-world bases, additional dimensions/time travel, full seasons and large-scale ecology simulation, dynamic supply/demand economy, city/kingdom management, achievements/trophies, photo mode, replay, random world disasters/invasions beyond weather/hazards, rare creature taming/breeding/evolution, mounts/pets beyond any limited cosmetic scope (none promised in 1.0), full character body customization beyond palette/hair/armor layers as scoped in the art plan, extra languages beyond English/Thai.
 
-- **Survival Adventure (default):** resources matter, enemies are dangerous, progression is earned, saving and recovery are robust.
-- **Creative Mode (clearly separated):** unrestricted building and editing, no survival pressure, separate saves/character state from Survival.
-- Additional challenge/PvP modes are expansion scope.
+**Boss roster rule:** The 136-boss target is retained for the long-term vision. 1.0 ships **5 original bosses** (section 6). Adding any further boss requires its own design table, telegraph/phase spec, original assets, tests, and an approved scope change; no unimplemented boss is counted as shipped.
 
-## 3. Player systems
+## 3. Core loop and game modes
 
-- **Movement:** side-view run, jump, fall, swim, climb/mount later; responsive keyboard/mouse, controller, and touch controls.
-- **Health and resources:** health, stamina/energy as needed, mana or class resource, hunger/survival pressures only if they add meaningful decisions (Phase 1 decision).
-- **Status effects:** buffs, debuffs, elemental effects, food/potion effects, environmental exposure.
-- **Character progression:** levels/experience, class or skill trees, attribute choices, equipment tiers, pet/companion progression, achievements.
-- **Character customization:** body/skin tones, hair, clothing, visible armor, accessories, pets and mounts. Cosmetic options must not create unfair advantages.
-- **Inventory:** hotbar, inventory slots, equipment slots, stacking, sorting, quick transfer, item rarity/affinity display.
-- **Death and recovery:** no permanent data loss; death penalties are balanced and documented; save recovery is separate from gameplay penalties.
+**Explore → Gather → Craft/Build → Survive/Combat → Progress → Unlock new areas → Explore again.**
 
-## 4. World and exploration
+- **Survival Adventure:** resource gathering, crafting, combat, hazards, NPCs/quests, bosses. Death respawns at the last bed or world spawn with all items kept; 60-second **Weakened** debuff (−10% damage dealt) then expires. No forced hunger or thirst bars; food provides positive buffs.
+- **Creative Mode:** selected at world creation, stored in the save and never mixed with Survival state. Flight toggle, invulnerability to damage/hazards, instant mining/placing, full item palette. Creative saves do not grant Survival progression or quest credit.
 
-### World structure
+## 4. Player systems
 
-- Procedural side-view world with a deterministic seed.
-- Surface biomes with distinct terrain, vegetation, enemies, weather, and palettes.
-- Layered underground: soil/caves, mineral zones, deep caverns, lava/hell layers, underground biomes and dungeons.
-- Special areas: sky islands, oceans and underwater ruins/cities, floating islands, ancient civilizations and abandoned cities, secret locations and treasure, special dimensions/realms.
-- Structures and set pieces: villages, houses, camps, ruins, temples, dungeons, arenas, portals.
-- Dynamic world: day/night, weather, seasons, hazards/disasters (meteors, earthquakes, storms, eruptions), random/festival events, invasions, and persistent changes caused by the player with restoration options where appropriate.
+### 4.1 Attributes and progression
 
-### Biome identity target
+- Base at level 1: 100 max HP, 100 stamina, 50 mana, no defense.
+- Each level gained (2–30): +5 max HP, +2 max stamina, +2 max mana; refill all three on level-up. Level 30 totals: 245 HP, 158 stamina, 108 mana.
+- XP to next level from level `L` to `L+1`: `100 + 50 × (L − 1)`. XP sources: regular enemies (`8 + 6 × threat_tier`, tiers 1–5), bosses (250 / 400 / 550 / 700 / 1000), side quests (100–250), first-time boss/area discoveries as defined in data. Balance values are data-driven and may be tuned in Phase 7 with documented updates.
+- Stamina is spent by tools (mining/chopping/hammering), dodges/dashes (Wayfarer), and heavy actions; it regenerates after a short delay when not spending it. Mana regenerates slowly and is spent by Arcanist skills. Exact costs live in data definitions and must be shown/testable.
 
-At minimum: deep forest, plains/meadow, desert, snow/mountain, volcanic/hell, cave/mine, ocean/underwater, sky islands, space/alien worlds, and special dimensions. Each biome needs a distinct silhouette, tileset, flora/fauna, hazards, soundscape, and resource set.
+### 4.2 Disciplines and skill trees
 
-### Ecology and discovery
+Three disciplines; the player chooses a starting discipline at character creation but may spend points in any tree (multi-discipline allowed). **29 skill points** total (1 per level from 2 to 30). Each discipline tree has 3 tiers × 2 nodes = 6 nodes; each node has up to 3 ranks (max 18 ranks per tree). Node prerequisites follow tier order. Respec is done at a lit Campfire station within interaction range (4 tiles) for a fixed **100 Lumen** fee (`RESPEC_COST_LUMEN` in the skills balance data resource) and refunds all spent skill points.
 
-- Rare creatures and hidden species with specific discovery conditions.
-- Taming, breeding, training, and evolution of creatures/pets; mounts with distinct handling.
-- Monsters can adapt/evolve based on environment; ecosystems react to hunting, harvesting, building, and destruction within tested bounds.
-- NPCs have professions, schedules, relationships, memory of events, and reactions; they must run locally without external AI services.
+| Discipline | Role | Signature active skills | Passive focus |
+| --- | --- | --- | --- |
+| **Vanguard** | Melee bruiser / defense | Shield Bash (stagger + block window), Whirl Strike (area cleave) | Armor efficiency, knockback resistance, stamina recovery, retaliation |
+| **Wayfarer** | Ranged skirmisher / mobility | Power Shot (piercing projectile), Tumble Dash (short dodge) | Move speed, ranged damage, ammo economy (no consumable ammo in 1.0), climbing/jump control |
+| **Arcanist** | Magic / area control | Arcane Bolt (piercing magic projectile), Ember Ward (damage-absorbing ward) | Mana pool/regeneration, elemental damage, ward duration, utility light |
 
-## 5. Survival, gathering, and daily life
+Exact node names, values, cooldowns, and prerequisites are defined as `skill.*` data resources in Phase 4 and must be covered by unit tests for prerequisites/rank limits/respec. Summons are post-1.0.
 
-- Mining, chopping, harvesting, fishing (location/time/weather-dependent fish), farming, animal husbandry, cooking (recipes, ingredient quality, buffs), alchemy (potions, reagents, effects), and home decoration/furniture/lighting.
-- Museum/collection systems for fossils, relics, and rare items.
-- Fishing, farming, cooking, and alchemy are optional paths that still feed combat, exploration, and economy.
+### 4.3 Equipment, inventory, and items
 
-## 6. Building, technology, and engineering
+- Slots: **Head, Body, Legs, Accessory 1, Accessory 2**; hotbar 10 slots + backpack 30 slots (40 item slots total) plus equipment. Hotbar is a view of the first 10 backpack slots, not duplicated state.
+- Stack limit: 200 for materials/consumables/placeables; 1 for tools/weapons/armor/accessories. Splitting, merging, swapping, shift/quick-move, dropping, and full-inventory behavior must preserve item counts (tests required).
+- Item categories (enum values): `material`, `tool`, `weapon`, `armor`, `accessory`, `consumable`, `seed`, `placeable`, `fish`, `quest`. Rarity: common, uncommon, rare, epic, legendary (visual/cosmetic only; no hidden stat multipliers).
+- Durability/repair is **not** in 1.0 (deferred) to avoid extra inventory/tool friction.
+- Item IDs are stable strings namespaced by type (for example `item.wood_log`, `item.sunbrass_pickaxe`); schema in `docs/DATA_SCHEMAS.md`.
 
-- Block/tile building, background walls, doors, furniture, lighting, stations, signs, storage, mechanisms.
-- Wiring and machines, factories, conveyors, automated miners, transport networks, power generation/storage/distribution.
-- Automation must be event/interval-driven where possible, not every machine simulated every frame.
-- Vehicles: land vehicles, boats/submarines, trains, airships, aircraft, spacecraft; aerial combat is expansion scope.
-- Space stations and off-world bases; alien biomes and creatures.
-- World Editor / Creative editing tools, blueprint/schematic save-load, and mod support are planned extensions with versioned file formats.
+### 4.4 Health, damage, hazards, death
 
-## 7. Items, crafting, equipment, and combat
+- Damage after defense: `max(1, round(base_damage × (1 − min(0.8, defense / (defense + 60)))))`. No random variance in the core formula; data may define explicit attack ranges per attack but tests use fixed values.
+- Player invulnerability frames: 0.5 s after taking a hit (DoT ticks bypass i-frames at 1 Hz). Enemy hit cooldown: 0.2 s unless a boss phase defines invulnerability.
+- **Cold (Frostpeak Range):** unprotected exposure at night or during snowfall/blizzard applies Chilled after 6 s; Chilled deals 2 HP/s (ignores defense) and slows movement 10%. Removed by cold protection, standing within 8 tiles of a lit campfire, or 2 s in a warm interior. **Sunbask Mantle** accessory or **Warming Tonic** (2 min) grants immunity.
+- **Heat (Cinder Peaks):** unprotected exposure applies Scorched after 6 s with the same 2 HP/s + 10% slow. Removed by heat protection; **Frostward Charm** accessory or **Cooling Tonic** (2 min) grants immunity.
+- **Drowning:** 20 s breath while submerged, then 5 HP/s; surfacing refills breath. **Lava:** 25 HP/s (ignores defense); lava does not destroy blocks or items. **Fall damage:** none below 15 tiles, otherwise `max(1, round((tiles − 15) × 4))`; no fall damage in Creative.
+- **Death:** respawn at last used bed or world spawn after 3 s; all items retained; Weakened 60 s; no hardcore mode in 1.0. Game save data must never be deleted or overwritten by death.
 
-- Data-driven item database: materials, tools, weapons, armor, accessories, consumables, placeables, quest items, rare drops.
-- Crafting recipes at hand or workstations; recipe discovery/availability; crafting UI shows missing ingredients.
-- Equipment tiers, rarity, random affixes/properties, upgrade/repair/refinement, and player-crafted custom weapons from combined materials (advanced system).
-- Combat: readable hitboxes, attack windup/active/recovery, knockback, damage types, elemental/magic systems, summons, dodges/blocks as appropriate per class.
-- Enemy design: clear silhouettes and attack telegraphs; melee, ranged, flying, casters, elites, summoned adds, environmental threats.
-- Bosses: mechanics-driven fights with phases, telegraphs, arena/world effects, unique rewards. **Roster target:** 136 bosses = 132 normal + 3 mega bosses + 1 final boss. Difficulty scale 1–5. No boss is designed or implemented yet; the roster will be built progressively across phases and documented in data tables before implementation.
-- PvP/arena, duels, tournaments, guild wars are expansion/online scope.
+### 4.5 Movement baseline
 
-## 8. Living world, civilization, and economy
+Walk/run, variable-height jump (full jump ~3 tiles, coyote time 0.1 s, jump buffer 0.1 s), drop-through one-way platforms, and swimming in liquid. Ladders and auto-step are not in 1.0. Collision is axis-separated. Exact tuning is validated in Phase 2; all values live in one movement config resource.
 
-- NPC professions and schedules, shops, buying/selling, dynamic prices based on supply/demand within bounded rules.
-- Settlements/cities/kingdoms: population, resource administration, defense, development, diplomacy, guilds/factions/alliances/wars (expanded scope).
-- Quests: main, side, daily, notice boards; achievements, trophies, secret achievements.
-- World events, invasions, catastrophes, restoration choices, and visible consequences of player actions. Multiplayer state conflicts must be prevented by server authority when online.
+## 5. World and exploration
 
-## 9. Multiplayer, community, and online services (vision; scope decision in Phase 1)
+Detailed generation rules are in `docs/WORLD_DESIGN.md`. Summary:
 
-- Online co-op and PvP, host/join, dedicated server or host model, chat, item trading, cross-platform Android/PC, world/map sharing, permissions/moderation, anti-cheat at server authority.
-- Community sharing: worlds, maps, builds, custom dungeons/challenges, photo mode.
-- Local-first: offline play must not require an account or cloud service. Cloud save is optional and must handle version conflicts, backup, and restore.
-- Security: server validates important state; no secrets embedded in the client; rate limiting; report/block/moderation tools; minimal personal data collection.
-- Network bandwidth is budgeted: interest-managed chunk/tile sync, compression, delta updates, interpolation/prediction where safe, throttled updates.
+- Finite seeded world; tile 16×16 px; chunk 32×32 tiles; Standard 2048×512 tiles (64×16 chunks), Large 4096×768 tiles (128×24 chunks); Standard is default.
+- Sky band and Surface band, then three underground depth bands: **Shallow Caverns**, **Deep Caverns**, and **Hollow Deep**. Surface biomes: **Verdant Woods**, **Sunscar Desert**, **Frostpeak Range**, **Cinder Peaks**. **Hollow Deep** is the shared deep underground biome.
+- Day/night cycle: 20 minutes total — day 12 min, dusk 1 min, night 6 min, dawn 1 min. Night raises hostile spawns and enables night fish/ambient changes. NPCs keep schedules.
+- Weather: clear/rain in Verdant, clear/sandstorm in Sunscar, clear/snowfall/blizzard in Frostpeak, clear/ashfall in Cinder Peaks. Weather changes every **4–8 minutes of gameplay (240–480 s)** via seeded RNG, with warnings and visual/audio cues. Modifiers affect fishing, cold exposure, and visibility/particles. Plant growth is **not** weather-simulated.
+- Structures: **Cabins** (NPC recruitment/chest/shelter), **Shrines** (lore, small puzzle-lite resource caches), **Ruined Works** (underground vaults with traps and loot), **Boss Arenas** (one per biome), plus **Skyreach Islets** above the surface with a shrine/chest and unique sky-themed resources.
+- Visual world changes persist: mining, placing, crafting stations, crops, chests, doors, torches, and structures the player builds. Explosions do not exist in 1.0; no irreversible world-destruction hazards.
 
-## 10. UI, UX, audio, and accessibility
+## 6. Combat, enemies, and bosses
 
-- Main menu, world/character creation, loading, pause, settings, HUD, hotbar, inventory, crafting, equipment, map/minimap, quests, skills, NPC trade, chat, photo mode, Creative/World Editor panels.
-- Touch-first mobile controls (movable virtual stick/buttons, configurable layout, safe areas, notches, multiple aspect ratios) plus keyboard/mouse and controller.
-- Responsive UI scaling, readable contrast, colorblind-safe signals beyond color alone, subtitle options, vibration toggle, rebindable controls, text size, screen shake toggle.
-- Original music and sound effects per biome/state; ambience, weather, combat feedback, UI sounds. Audio must be optional and performance-aware.
+- Real-time side-view combat; attacks have startup, active, recovery; telegraphs are readable at 640×360 scaled UI; damage numbers, hit flash, knockback, status effects (Chilled, Scorched, Weakened, Well-Fed, Glow). Elemental system in 1.0: physical, arcane, fire, frost (used for resistances/visuals only; no complex rock-paper-scissors).
+- Enemies scale by biome/threat tier; spawn caps and despawn rules are bounded (see technical/world docs). 4 regular enemy types per biome = **20 regular enemy types**, each with distinct stats, attacks, and visuals; 18 behavior state machines cover them (Sporeling/Ash Wraith share `ranged_ground`; Glasswing/Echo Moth share `ranged_flyer`; see `docs/DATA_SCHEMAS.md` §2.6):
+  - Verdant Woods: Mossling (hopper), Brambleback (armored charger), Sporeling (ranged spore), Sunwillow Wisp (night flyer).
+  - Sunscar Desert: Sandskitter (burrower), Cactid (stationary ranged), Glasswing (ranged flyer), Dune Marauder (skirmisher).
+  - Frostpeak Range: Rimefang (pack hunter), Glacier Crab (armored), Snowshade (caster), Icicle Bat (flyer).
+  - Cinder Peaks: Cinder Imp (fast melee), Magma Tortoise (armored lava spit), Ash Wraith (ranged), Obsidian Hound (charger).
+  - Hollow Deep: Gloam Crawler (ceiling ambusher), Crystal Sentinel (construct guard), Echo Moth (ranged flyer), Hollow Husk (melee undead).
+- Bosses (5 launch bosses; difficulty 1–5; all original designs; full attack frame data belongs in Phase 4 data + Phase 6 art):
 
-## 11. Art direction
+| # | Boss | Biome / gate | Difficulty | Phases | Signature mechanics (telegraph → response) | Unique reward direction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | **Grovetusk, the Rootbound** | Verdant Woods / T1 gear | 1/5 | 2 | Root-line charge (stomp cue → jump/dodge), bramble ring waves (glow → gap), summon 2 Mosslings | Groveheart accessory (knockback resist + minor regen) |
+| 2 | **Sirocco, the Duneclaw** | Sunscar Desert / T2 Sunbrass | 2/5 | 2 | Sand burrow dash (ripple marker → sidestep), glass shard fan (wing glow → gap), sand pillar zones | Sunbrass Talon accessory |
+| 3 | **Rimewarden Colossus** | Frostpeak Range / T2 Frostforged | 3/5 | 3 | Ground stomp shockwaves (jump), ice shard volleys (strafe), frost breath sweep (get behind/ward) | Rimecore accessory + frost weapon |
+| 4 | **Cinderhorn Magmaw** | Cinder Peaks / T3 Cindersteel | 3/5 | 3 | Horn charge, lava pool vents (telegraph floor glow), ember rain columns | Emberhorn Crest accessory + fire weapon |
+| 5 | **Aurelith, the Gilded Husk** | Hollow Deep / T4 Hollowforged | 4/5 | 3 | Spectral slash pairs (blink cue → dash through gaps), echo afterimages (delayed repeats), gilded pillars + arena hazard | Hollow Crown accessory + legendary weapon; closes 1.0 story |
 
-Original 2D pixel art with a clear grid, readable silhouettes, strong biome color language, layered parallax backgrounds, restrained particles/lighting, and a consistent UI icon family. Full details are in `docs/ART_BIBLE.md`. Concept/mockup images are references only; only engine-ready files in `game/` with documented licenses count as real assets.
+- Boss arenas are generated set pieces with bounded bounds, no soft-lock; defeat flags persist; bosses do not respawn unless a data-defined rematch mechanism is added (post-1.0).
 
-## 12. Delivery strategy
+## 7. Items, crafting, and gear progression
 
-The full vision is long-term. The first shippable version should be a polished **vertical slice** of the core loop on PC and Android before expanding breadth. Proposed progression (subject to Phase 1 approval):
+### 7.1 Material sets and tiers
 
-1. **Playable core:** movement, collision, camera, tile world, mining/placing, one biome, day/night, basic inventory/hotbar, one enemy, health/death/respawn, save/load, minimal HUD and menus.
-2. **First loop:** crafting, equipment, a few resources, world-generation variety, a cave layer, a simple boss or elite encounter, basic audio/VFX.
-3. **Content breadth:** more biomes, enemies/NPCs, farming/cooking, quests, etc., added in vertical increments with tests and profiling.
-4. **Advanced systems:** automation, vehicles, multi-dimension travel, civilization/economy, multiplayer, community features, mod support — only after the core is stable and performance budgets are verified.
+| Tier | Set | Source / gate | Examples |
+| --- | --- | --- | --- |
+| 0 | **Driftwood** | Starter / surface | Driftwood pickaxe/axe/hammer, starter weapon, plain clothes |
+| 1 | **Barkbound** | Verdant Woods (T0 tools) | Sunwillow logs, fiber, stone; first crafted armor/tools/weapons |
+| 2 | **Sunbrass** | Sunscar Desert (requires T1 pickaxe for sunstone) | Sunstone ore → Sunbrass bars; tools, weapons, armor; **Sunbask Mantle** |
+| 2 | **Frostforged** | Frostpeak Range (requires T1 pickaxe for frostquartz; cold protection needed to operate) | Frostquartz, frost_silk; tools, weapons, armor; **Frostward Charm** |
+| 3 | **Cindersteel** | Cinder Peaks (requires T2 pickaxe for ember ore; heat protection needed) | Ember ore + ash → Cindersteel bars; tools, weapons, armor |
+| 4 | **Hollowforged** | Hollow Deep (requires T3 pickaxe for gloamite; final area) | Gloamite + hollow shards; best pre-final gear; Hollowforged set |
 
-## 13. Open design decisions for Phase 1
+- Tools: pickaxe, axe, hammer per material set = **6 sets × 3 = 18 tiered tools**, plus the **Driftwood Rod** (fishing) for **19 tools total**. Pickaxe mines blocks, axe chops wood/cacti, hammer removes background walls/furniture, and crops are harvested by empty-hand interact. Tool tier gates block mining (`required_tier` in tile data). T0 inventory starts with Driftwood pickaxe, axe, hammer, and a starter weapon.
+- Weapons: one base weapon per discipline per material set = **6 × 3 = 18 tiered weapons**, plus **3 boss-unique weapons** (Rimewarden frost weapon, Cinderhorn fire weapon, Aurelith legendary weapon). Vanguard: sword/maul family; Wayfarer: bow/crossbow family; Arcanist: staff/focus family. Each set has distinct stats/visuals.
+- Armor: starter Driftwood set (3 pieces) + 5 crafted sets × 3 pieces = **18 armor pieces**.
+- Accessories: 5 boss accessories — **Groveheart**, **Sunbrass Talon**, **Rimecore**, **Emberhorn Crest**, **Hollow Crown** — plus **Sunbask Mantle** and **Frostward Charm** = **7 accessories**.
+- Rarity is cosmetic/trade-off labeling only; no random affixes/upgrade/refinement in 1.0 (post-1.0).
+- Fuel/ammo: no consumable ammo in 1.0; bows/staves are stamina/mana/cooldown-based. No durability/repair.
 
-- Exact scope of the first vertical slice and 1.0 release.
-- Whether multiplayer is in 1.0 or a post-1.0 expansion; server/host architecture choice if in scope.
-- Survival pressure model (hunger/thirst/stamina) and death penalties.
-- Combat feel: real-time action baseline, targeting/aiming on touch, class/skill tree structure.
-- World scale, chunk size, biome count, and boss roster sequencing for 1.0.
-- Data authoring format and modding boundaries.
-- Target Android hardware tiers and measurable FPS/memory budgets.
+### 7.2 Crafting stations (8 including hand)
+
+Hand crafting; **Workbench** (basic tools/weapons/armor/stations/furniture); **Campfire** (meals, warmth); **Alchemy Table** (potions); **Sunforge** (Sunbrass); **Rime Loom** (Frostforged armor/gear); **Cinder Forge** (Cindersteel); **Hollow Altar** (Hollowforged + final-tier crafting). Stations must be placed in the world and within interaction range (4 tiles) to unlock recipes. At least **50 recipes** covering all tiered gear, stations, building blocks, meals, potions, and hazard accessories. No recipe unlock tree in 1.0: a recipe is craftable when ingredients + station + required progression flag are available; unknown ingredients shown as silhouettes in UI.
+
+## 8. Survival, gathering, and daily life
+
+- **Farming:** empty-hand interact on grass/dirt tills farmland; planting a seed records the crop and `days_grown = 0`. Each dawn advances `days_grown` by 1. A crop is harvestable when `days_grown ≥ days_to_mature`; its 3 visual stages are derived from progress (`stage = min(2, floor(days_grown / days_to_mature × 3))`). No watering is required in 1.0. Harvest yields the produce and a chance of seed. Four crops: **Sunroot** (2 days), **Glowbean** (3 days), **Frostberry** (3 days), **Emberpepper** (4 days). Seeds come from wild plants, Orin, and harvest returns.
+- **Fishing:** cast into water bodies at least 2 tiles wide (ponds, oasis, snow lakes, underground pools); lava fishing is not in 1.0. Fish tables exist for Verdant Woods, Sunscar Desert, Frostpeak Range, and Hollow Deep; **Cinder Peaks has no fishing table in 1.0**. A timing-bar catch minigame selects from a table based on biome, time, and weather. Six fish: Pond Skipper (Verdant), Dune Tetra (Sunscar), Snowfin (Frostpeak), Stormgill (Verdant during rain), Gloam Loach (Hollow Deep), Moonfin (night, any surface water). The **Driftwood Rod** is crafted at the Workbench.
+- **Cooking (Campfire):** 8 meals from fish, crops, and materials: Grilled Skipper, Sunroot Mash, Glowbean Stew, Frostberry Tart, Emberpepper Skewer, Moonfin Soup, Miner's Hash, Trail Rations. Each grants **Well-Fed** (4–8 min) with regeneration and/or stamina/mana benefits; only one meal buff is active at a time and a new meal replaces the old one.
+- **Alchemy (Alchemy Table):** 6 potions: Minor Healing (30 HP), Healing (70 HP), Mana (40 MP), Warming Tonic (2 min cold protection), Cooling Tonic (2 min heat protection), Glow Tonic (3 min light radius). Healing/mana share an 8 s cooldown; hazard tonics share a separate 10 s cooldown.
+- **Building & decoration:** placeable natural blocks plus crafted building blocks and 20 crafted placeables: the 7 stations (Workbench, Campfire, Alchemy Table, Sunforge, Rime Loom, Cinder Forge, Hollow Altar) and 13 furniture/utility items — Bed, Chest, Door, Chair, Table, Torch, Lantern, Wood Platform, Wooden Fence, Sign, Planter Box, Stone Brazier, Glass Window.
+- **Chests:** 20 slots each, with per-chest persistent inventory; chest UI transfers are atomic.
+
+## 9. NPCs, housing, trade, and quests
+
+- **6 recruitable NPCs** are found in cabin structures. Each needs a valid player-designated house checked by the housing validator: enclosed interior with background walls, no gaps to outside, a door, a light source, a table, and a chair; interior 24–300 tiles; door reachable. If no valid house exists after recruitment, the NPC waits at their cabin and a status message explains why. Once housed, an NPC follows a daily schedule: shop/work 06:00–18:00, social/move 18:00–22:00, sleep at home 22:00–06:00. Schedules are simple waypoint routines bounded within 24 tiles of home; they do not pathfind across the world. Inventory, crafting, trade, quest, and pause screens pause simulation in single-player Survival while the HUD remains visible.
+
+| NPC | Role / service | Side quest direction | Shop |
+| --- | --- | --- | --- |
+| **Marlow** | Innkeeper & cook | Bring 3 cooked meals / gather herbs | Meals, seeds, campfire supplies |
+| **Bryn** | Blacksmith | Bring ore/bars; defeat a biome elite | Basic tools/weapons/armor, building blocks |
+| **Sable** | Alchemist | Gather cave reagents / test a tonic | Potions, alchemy ingredients |
+| **Tessa** | Trader | Fetch lost caravan crate / trade goods | General materials, chests, furniture |
+| **Orin** | Botanist | Grow and deliver crops | Seeds, planter boxes, fiber |
+| **Wren** | Cartographer | Scout a shrine / map a structure | Maps/lanterns, notice board tasks |
+
+- Trade uses fixed buy/sell prices in 1.0; stock refreshes at dawn; sell price is a fixed fraction (25%) of buy value, with quest/key items flagged unsellable. No dynamic supply/demand simulation in 1.0.
+- **Quests:** 1 main chain (5 chapters: (1) survive the first night and craft first Barkbound gear; (2) defeat Grovetusk; (3) reach Sunscar, craft Sunbrass gear, and defeat Sirocco; (4) reach Frostpeak/Cinder, craft hazard protection and gear, and defeat Rimewarden Colossus and Cinderhorn Magmaw; (5) descend to Hollow Deep, craft Hollowforged gear, and defeat Aurelith) + 6 NPC side quests + rotating notice board with 6 task templates (hunt/gather/cook/fish/scout/deliver; one board task active at a time, a new task each in-game day, no real-time timers). Quest log UI tracks objectives; rewards are data-defined.
+- No NPC relationship/romance/memory simulation, guilds, kingdoms, or economy simulation in 1.0; NPCs have a small set of contextual barks for time/weather/boss progression.
+
+## 10. Presentation
+
+- **Art:** Original pixel art per `docs/ART_BIBLE.md`; production manifest in `docs/ART_PRODUCTION_PLAN.md`. Placeholder art must be labeled; no reference images shipped as assets.
+- **UI/UX:** Screen flow, controls, touch layout, settings, accessibility, localization in `docs/UI_UX_SPEC.md`.
+- **Audio/VFX:** Original sound/music/VFX list and budgets in `docs/AUDIO_VFX_PLAN.md`.
+- **Localization:** English and Thai in 1.0; all strings use translation keys; fonts must cover Thai glyphs and Latin; verify layout expansion.
+- **Accessibility:** UI scale (80–150%), contrast/high-contrast options, colorblind-safe cues (icons/shapes + color), screen-shake toggle, damage-number toggle, subtitles/captions for key audio cues, vibration toggle, touch layout customization, rebindable keyboard keys/controller, hold/toggle options for mining/attack where feasible.
+
+## 11. 1.0 content minimums (traceable targets)
+
+| Category | Minimum 1.0 |
+| --- | --- |
+| Biomes / depth bands | 5 biomes (4 surface + Hollow Deep); Sky and Surface bands + 3 underground bands (Shallow Caverns, Deep Caverns, Hollow Deep) |
+| Structures | Cabins, Shrines, Ruined Works + Skyreach Islets (variants in World Design) |
+| Regular enemies / bosses | 20 / 5 |
+| NPCs | 6 with schedules + housing + trade + 1 side quest each |
+| Material sets / tiers | 6 sets across tiers 0–4 |
+| Tools (incl. rod) | 18 tiered tools + Driftwood Rod = 19 |
+| Weapons / armor / accessories | 18 base tiered weapons + 3 boss-unique weapons; 18 armor pieces; 7 accessories |
+| Recipes / stations | ≥ 50 / 8 including hand crafting (7 placed stations) |
+| Crafted placeables | 20 (7 stations + 13 furniture/utility) |
+| Crops / fish / meals / potions | 4 / 6 / 8 / 6 |
+| Quest content | 5-chapter main chain, 6 side quests, 6 notice-board templates |
+| Save slots / backups | 4 slots / 2 rotated backups per slot |
+| Localization | English + Thai |
+| Boss roster | 5 shipped in 1.0; long-term target 136 documented as expansion backlog |
+
+## 12. Post-1.0 vision (backlog, not promised in 1.0)
+
+Multiplayer/co-op/PvP/guilds/chat/trading/marketplace and server security; cloud saves; community sharing/photo mode/replay; mod support/custom dungeon editor; full 136-boss roster including mega/final bosses and world-affecting bosses; advanced RPG systems (summons, pets/mounts with mechanics, breeding/evolution, random affixes/upgrades/repair, custom weapon crafting, PvP arena, achievements); expanded survival/ecosystem/season/dynamic economy/city-building; automation/conveyors/factories/power; vehicles, rail/sea/air/space, space stations/planets; extra dimensions/time travel/dynamic dungeons; additional biomes (deep ocean/underwater cities, floating sky biome, ancient civilizations, special realms); more languages; extra platforms. Each expansion requires its own design/ADR/phase approval; the architecture keeps content IDs and simulation/presentation separation to make this possible without implementing speculative systems now.

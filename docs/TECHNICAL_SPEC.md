@@ -1,105 +1,117 @@
-# Technical Specification — Draft
+# Technical Specification — v1.0 Phase 1
 
-**Status:** Phase 0 baseline. Targets and proposed defaults must be validated with real builds/profiling in later phases. No code exists yet.
+**Status:** Phase 1 technical baseline complete — proposed for approval at the Phase 1 gate. All numeric budgets are **targets to validate** in Phases 2–8, not measured results. No game code exists yet.
 
-## 1. Environment baseline (verified 2026-12-16)
+## 1. Verified environment baseline (2026-12-16)
 
-- OS/device: Android 16 environment (aarch64, arm64-v8a), Linux 6.1 kernel, 8 CPU cores, ~11 GiB RAM, ~165 GiB free disk.
-- Shell environment: AntiGem built-in Linux environment with `pkg`, `proot-distro` (available, no rootfs installed yet).
-- Tools found: `git 2.56.1`, `gh 2.106.1`, `opencode 2.5.1`, `node 26.14.0`, `npm 12.2.3`, `pnpm 12.29.0`, `python3 3.14.10`, `java 21`.
-- GitHub: authenticated as `perpeppeper2-ctrl` with `repo` and `workflow` scopes. Target repository status is recorded in `DEVELOPMENT_STATUS.md`.
-- Engines installed: **none**. Godot and Unity are both absent.
-- Godot official release checked: `4.8-stable` (published 2026-12-10) provides Linux arm64 editor and Android export templates; these are not installed yet.
-- No game engine runtime has been verified in this environment. Phase 2 must install and smoke-test before game coding.
+- Android 16 userspace, aarch64 (`arm64-v8a`), Linux 6.1 kernel, 8 CPU cores, ~11 GiB RAM, ~165 GiB free disk.
+- Tooling available: `git 2.56.1`, `gh 2.106.1`, `opencode 2.5.1`, `node 26.14.0`, `npm 12.2.3`, `pnpm 12.29.0`, `python3 3.14.10`, OpenJDK 21.0.13.1, `proot-distro` (no rootfs installed), curl/wget/unzip.
+- GitHub: authenticated as `perpeppeper2-ctrl`, repository `TerrariaLike-GameStudio` public, MIT, `main` branch verified.
+- **Engines installed: none.** Godot `4.8-stable` release (2026-12-10) publishes `Godot_v4.8-stable_linux.arm64.zip` and Android export templates/editor APK; none downloaded/installed/verified yet.
+- **Unverified until Phase 2:** whether the official Linux arm64 editor runs in this Android-based userspace natively, via a proot Ubuntu rootfs, or via the Android editor APK; whether Android export templates/SDK/JDK build a working APK. These are Phase 2/8 gates, not assumptions.
 
-## 2. Platform targets
+## 2. Platform and runtime targets (1.0)
 
-| Target | Goal | Notes |
+| Target | Commitment | Verification |
 | --- | --- | --- |
-| PC (Windows/Linux, x86_64) | 60 FPS at 1080p on typical hardware | Export templates and packaging configured in Phase 8 |
-| Android high/mid tier (arm64) | 60 FPS where hardware supports it | Touch controls, thermal-aware quality tiers |
-| Android low tier (arm64) | 30 FPS target | Lower particles/lighting/audio concurrency, not reduced gameplay fairness |
+| Engine | Godot `4.8-stable`, non-mono, typed GDScript 2.0 | Phase 2 smoke test; version recorded in build docs |
+| PC | Windows 10+ x86_64 and Linux x86_64 builds; 60 FPS target on typical hardware | Phase 8 export/install/smoke; Phase 7 profiling |
+| Android | arm64-v8a, Android 8.0+ (API 26+) target; 60 FPS high/mid tier, 30 FPS low-tier target | Phase 8 install/run/thermal checks; exact API/min SDK from verified Godot template |
+| Input | Touch, keyboard/mouse, game controller via `InputIntent` abstraction | Phase 6/8 flow tests |
+| Saves | Local-only, 4 slots, autosave/manual, backups/recovery, migrations | Phase 3 tests + Phase 8 device pause/resume test |
+| Network | None in 1.0 (no online/account/cloud dependency) | ADR-0006 |
+| Languages | English + Thai (all UI strings via translation keys) | Phase 6 UI checks; font glyph coverage |
 
-Do not promise FPS on hardware that has not been tested. Record device model, SoC, RAM, OS, settings, scene, and measurements in profiling reports.
+Do not claim FPS/hardware performance on untested devices. Every profiling report records device model/SoC/RAM/OS, build commit, scene, settings, sample size, avg/FPS percentiles, and known thermal state.
 
-## 3. Core technical parameters (proposed until validated)
+## 3. Core technical parameters (confirmed for 1.0)
 
-| Parameter | Initial proposal | Validation phase |
+| Parameter | Value | Notes |
 | --- | --- | --- |
-| Engine | Godot `4.8-stable` | Phase 2 smoke test |
-| Language | Typed GDScript | Phase 2 |
-| Tile size | 16×16 px | Phase 2/3 |
-| Chunk size | 32×32 tiles (512×512 px) | Phase 3 benchmark |
-| Logical resolution | 640×360, aspect-aware scaling, nearest-neighbor pixel filtering | Phase 2/8 device tests |
-| Simulation tick | 60 Hz physics; fixed-step gameplay logic where practical | Phase 2/7 |
-| Default load radius | 3–5 chunks around camera, configurable | Phase 3 profiling |
-| Input | Abstracted intents: touch, keyboard/mouse, controller | Phase 6/8 |
-| Content data | Typed Godot `Resource` `.tres` with stable string IDs | Phase 1/4 |
-| Save format | Versioned metadata + compressed binary chunk payloads, checksum, backup rotation | Phase 3 |
-| Multiplayer | Not implemented; server-authoritative design boundaries only | Phase 1 scope decision |
+| Tile size | 16×16 px | Nearest-neighbor filtering |
+| Chunk size | 32×32 tiles (512×512 px) | Row-major, 1024 tiles |
+| Worlds | Standard 2048×512 tiles (64×16 chunks); Large 4096×768 (128×24 chunks) | Finite; Standard default |
+| Logical resolution | 640×360, `canvas_items` stretch, aspect `expand` | Validate scaling/readability in Phase 2/8 |
+| Physics tick | 60 Hz | Simulation uses fixed tick/interval logic |
+| Chunk streaming | Load radius 3 chunks; unload beyond radius 5; nearest-first | Active ≤ 49 chunks, retained data ≤ 121 |
+| Worker tasks | Desktop min(4, CPU−1); mobile max 2 | `WorkerThreadPool`; worker-safe pure code only |
+| Chunk apply budget | ≤ 2 chunk mesh/data applies per frame | Avoid hitches; priority nearest-first |
+| Day/night | 20 min cycle: day 12, dusk 1, night 6, dawn 1 | Starts 08:00 day 1 |
+| Autosave | Every 300 s unpaused + exit/background/manual | Single writer, queued latest-wins |
+| Save slots | 4 | Mode (`survival`/`creative`) stored per slot |
+| Backups | 2 rotated backups per slot | Atomic staging commit |
+| Content format | Typed Godot `.tres` resources with stable namespaced IDs | ADR-0003, `docs/DATA_SCHEMAS.md` |
+| Save format | Manifest JSON + state JSON + zstd binary dirty chunks | ADR-0004, `docs/SAVE_FORMAT.md` |
+| Test runner | Engine-native headless GDScript runner | ADR-0007, `docs/TEST_PLAN.md` |
+| SFX voices | 16 desktop / 12 high-mobile / 8 low-mobile (pooled) | No per-shot allocation after warmup |
 
-## 4. World engine requirements
+## 4. World, simulation, and rendering requirements
 
-- Deterministic world generation from a seed. Subsystems use independent RNG streams so content additions do not unpredictably rewrite unrelated areas.
-- Tile layers: foreground blocks, background walls, liquids where supported, plus metadata. Tile IDs resolved via registry; save files store stable IDs, not array positions.
-- Chunk manager: load/generate near player/camera, unload far chunks, flush dirty chunks before unload, keep loaded collision coherent.
-- Mining/placing validated for reach, tool capability, protected areas, and collision rules; all edits go through World API.
-- Rendering: batched chunk tilemap/mesh drawing, atlases, off-screen culling; no one-node-per-tile architecture.
-- Persistence: only dirty chunks and changed world/entity state are saved. Unmodified chunks regenerate deterministically from seed + generator version.
-- Generator versioning: changing generation logic must be recorded so existing saves can continue using their stored modified chunks consistently.
+- World state is plain chunk data independent of scene nodes. `TerrainGenerator` is deterministic and worker-safe (`docs/WORLD_DESIGN.md`).
+- Only dirty chunks are serialized. Unmodified chunks regenerate from seed + generator version; loading with a mismatched unsupported generator version is refused unless a migration exists.
+- Tiles render per chunk using batched 2D drawing; never one node per tile; off-screen chunks/entities/particles are culled. Texture atlases and nearest filtering; no runtime image scaling blurring pixel art.
+- Streaming ensures collision data for the player's neighborhood exists before the player can enter it; unloaded regions outside the loaded radius behave as solid; world boundary tiles are unbreakable.
+- Liquids: finite levels 1–8, bounded flow updates (4 Hz in active chunks near edits, max 64 cell updates per tick), water+lava → basalt, no infinite sources.
+- AI/spawning/quests/weather advance on ticks/events; no unbounded per-frame world scans. Pathfinding bounded (A* node/time cap); far enemies sleep/despawn per rules. Boss/add caps in data + `docs/WORLD_DESIGN.md`.
+- Save snapshot preparation on main thread; encoding/checksum/write on at most one save worker; load/save concurrency rules per `docs/SAVE_FORMAT.md`.
 
-## 5. Save system requirements
+## 5. Performance budgets (targets to measure)
 
-- Local save works offline with no account or network.
-- Format includes `save_version`, generator version, seed, timestamps, checksum, and module sections.
-- Atomic write protocol: write temp file → flush/close → verify → replace main → keep prior valid file as backup (at least 2 rotating slots).
-- Corruption/truncation detection via checksum; load falls back to prompt offering newest valid backup; never silently overwrite the only good copy.
-- Migration pipeline for older save versions with tests using fixture saves. Newer unknown format fails safely with a clear message.
-- Autosave and manual save must not overlap; pause/backgrounding on Android triggers safe save behavior and restore state without data loss.
-- Cloud save (if added) keeps local-first behavior and explicit conflict resolution/version history.
+Budgets use representative benchmark scenes defined in `docs/TEST_PLAN.md`. They are pass/fail targets for Phase 7/8, not claims.
 
-## 6. Gameplay data and validation
+| Metric | PC target | Android high/mid target | Android low target |
+| --- | --- | --- | --- |
+| Steady gameplay frame rate | 60 FPS (avg frame ≤ 16.7 ms; p95 ≤ 20 ms) | 60 FPS (avg ≤ 16.7 ms; p95 ≤ 20 ms) where hardware supports | 30 FPS (avg ≤ 33.3 ms; p95 ≤ 40 ms) |
+| Process memory (steady, surface+chunk load) | ≤ 512 MiB | ≤ 350 MiB | ≤ 250 MiB |
+| Cold boot to interactive menu | ≤ 5 s | ≤ 8 s | ≤ 12 s |
+| Load Standard save to playable (500 dirty chunks) | ≤ 3 s | ≤ 5 s | ≤ 8 s |
+| Autosave main-thread stall | ≤ 100 ms | ≤ 150 ms | ≤ 200 ms |
+| Chunk apply/frame | ≤ 2 | ≤ 2 | ≤ 1–2 (validate) |
+| Worker concurrent tasks | ≤ 4 (min(CPU−1,4)) | ≤ 2 | ≤ 2 |
+| Active particles (cap) | 400 | 250 | 80 |
+| Active 2D lights (cap) | 48 | 24 | 12 |
+| SFX voices | 16 | 12 | 8 |
 
-- Content definitions use stable IDs; runtime errors for duplicates/missing references are caught by tool validation and tests.
-- Recipe matching, inventory stack rules, equipment slots, damage/status math, and loot tables are pure/testable logic.
-- Bosses use phase/attack definitions with telegraph timings that can be tested headlessly.
-- RNG for gameplay can be seeded for tests; separate cosmetic RNG where determinism is not needed.
+- Quality tiers (High/Medium/Low, default auto-selected with manual override in Settings) adjust particles, lights, parallax layers, SFX voices, worker tasks, render scale (low tier may use 75% if visually acceptable), and weather particles only. Gameplay collision, damage, spawn caps, ranges, and save behavior are identical across tiers.
+- Android thermal/battery guardrails: pause/limit heavy effects when OS reports thermal pressure (if Godot exposes it) or sustained frame budget misses; never silently reduce gameplay fairness. Pause/background must save safely and resume cleanly.
+- Optimization rules: no game logic optimized away by reducing quality; measure before/after with recorded data; no per-frame allocations/pathfinding/global scans in hot loops; pool repeated objects; interval simulation for NPC/environment systems.
 
-## 7. Performance engineering
+## 6. Threading and lifecycle
 
-- Targets: 60 FPS on supported PC and capable Android hardware; 30 FPS target on low-tier Android. Actual results require measurement.
-- Frame budget rules: no per-frame allocation in hot loops; pool frequent objects; avoid per-frame full-world scans; interval/event-driven automation and AI; bounded pathfinding and spawn checks.
-- Texture memory: atlas small sprites; avoid duplicate textures; import compression settings chosen per asset type and validated on device.
-- Rendering: cull off-screen; limit lights/particles on mobile tiers; cap visible damage numbers/projectiles; avoid full-screen overdraw.
-- Android: adaptive quality settings (particles, lighting, background parallax, audio voices, resolution scale), thermal/battery-aware defaults, pause/resume safety, safe areas and varied aspect ratios.
-- Profiling tests: benchmark scenes for chunk streaming, tile edits, many enemies, many projectiles/particles, large inventory, save/load, long-session memory (no-leak check), and network load if/when multiplayer exists. Record before/after results.
+- Main thread: scene tree, input, physics, world edits, rendering submission, save snapshot capture, chunk apply.
+- Worker threads (`WorkerThreadPool`): terrain generation, chunk decompression/checksum, optional save encode/write. Workers access only pure data/RNG inputs and immutable imported definitions; no autoloads, scene nodes, or shared mutable registries. Results applied on main thread after generation-epoch check.
+- Chunk pipeline: load cache → dirty file decode (worker) or generate (worker) → main-thread validate/apply → renderer/mesh update budgeted 1–2/frame.
+- Android lifecycle: on pause/background, stop simulation, request save if dirty/unsaved, flush cleanly; on resume, restore UI and continue without duplication/loss. Tests required in Phase 8.
 
-## 8. Networking and security requirements (when online scope is approved)
+## 7. Input, UI, localization, accessibility
 
-- Server authoritative for important state: movement sanity checks, inventory, crafting results, loot, damage, currency, permissions. Client messages are requests, not trusted facts.
-- Versioned protocol; authentication/session tokens never hardcoded; secrets stay server-side in environment/config outside git.
-- Interest management: sync only nearby players/chunks/entities; delta/compressed updates where appropriate; throttled tick rates by entity type; client interpolation; optional prediction for local movement only if reconciliation is tested.
-- Rate limiting and validation against malformed packets; moderation tools (report/block/kick/ban), permissions, minimal personal data.
-- Offline play never depends on backend availability.
+- All gameplay input flows through `InputIntent` (ADR-0005); device bindings live in input mapping/settings. UI screens consume control input directly.
+- Logical 640×360 world view scales across aspect ratios/safe areas; HUD/Controls respect Android cutouts (`DisplayServer.get_display_safe_area`), touch targets sized for fingers (≥ 48 dp-equivalent), movable/resizable touch controls, settings persistence.
+- All UI text uses translation keys; English and Thai must be complete; layout supports text expansion/wrapping; font assets must include Thai/Latin glyphs (OFL/verified license).
+- Accessibility features: UI scale 80–150%, high-contrast/readable theme, colorblind-safe cues (icon/shape/pattern + color), screen-shake toggle, damage-number toggle, subtitles/captions for key audio cues, vibration toggle, hold/toggle options for actions where applicable, keyboard/controller rebinding, touch layout customization. Accessibility must be testable via settings checks, not only visually assumed.
 
-## 9. Testing strategy
+## 8. Data, saves, and security requirements
 
-- **Unit tests:** pure logic (inventory, recipes, damage, world queries, generators with fixed seeds, save serialization/migration).
-- **Integration tests:** world edit + save/load round-trip, mining/crafting/combat flows, chunk streaming boundaries, UI-to-system wiring.
-- **Headless runs:** Godot headless execution in CI/dev environment where feasible; tests live in `tests/` and return non-zero exit on failure.
-- **Performance tests:** timed benchmark scripts with recorded baselines, not CI-fragile absolute FPS assertions on shared runners.
-- **Manual checks:** controls on device/emulator/PC, touch layout, rotation/safe areas, background/resume, audio, readability, accessibility settings.
-- Test framework choice (engine headless scripts vs addon) is a Phase 1/2 decision; do not add a dependency without need.
+- Content validation at boot/CI via `ContentDB` + `tools/validate_content.gd` (duplicate IDs, missing refs/localization, invalid ranges).
+- Save safety per `docs/SAVE_FORMAT.md`; no object deserialization; bounds-checked decoding; atomic staging/rotation; checksums; explicit recovery UI; migrations with fixtures.
+- Never commit secrets/signing keys/passwords; `export_presets.cfg` ignored by default; signing credentials supplied only via secure environment/keystore outside git.
+- Public repo; no personal data/telemetry. Offline features never require network. If post-1.0 networking is approved, server authority, input validation, rate limits, and anti-cheat design are required before any online feature ships (ADR-0006).
+- File IO confined to `user://` save/settings paths; no arbitrary paths from save files; validate all external/file input as untrusted.
+
+## 9. Testing and CI
+
+Test levels, benchmark scenes, fixture seeds, and commands are specified in `docs/TEST_PLAN.md`. No CI workflow is added until a real headless test command exists (Phase 2); then CI runs content validation, unit/integration tests, and later export smoke builds. Test results must actually run; environment limitations are reported.
 
 ## 10. Build and release requirements
 
-- Pin Godot version and export templates; record exact version in build docs.
-- Android SDK/JDK/export templates verified in Phase 8; package/signing credentials supplied through environment/secret storage, never committed. `export_presets.cfg` is ignored by default because it can contain signing secrets; use a secret-free template when tracked.
-- CI added once a deterministic test command and build exist: lint/validation, tests, export smoke builds. Do not add a fake CI workflow that cannot run.
-- Versioning: semantic versioning for releases, save-format version independent from game version. MIT license for original code; third-party dependencies/assets recorded with licenses.
-- Changelog and known-issues list maintained each release.
+- Pin exact Godot version/export templates (4.8-stable) in build docs; record hashes/source. PC exports: Windows x86_64 and Linux x86_64; Android: arm64-v8a APK/AAB (AAB if store packaging chosen later). Exact export configs/commands in Phase 8.
+- Versioning: game version follows SemVer starting `0.1.0` during development and `1.0.0` at release; `save_version` and `generator_version` are separate integers. Changelog + known issues maintained; release only after Phase 9 gate and approval.
+- Dependency/license audit in Phase 9: MIT for original code/docs; Godot MIT; fonts/assets in `docs/ASSET_LICENSES.md`; no third-party game addons planned for 1.0.
 
-## 11. Accessibility and localization
+## 11. Known technical risks
 
-- UI scale, readable contrast, subtitles/captions for important audio cues, screen-shake toggle, vibration toggle, rebindable controls, touch layout customization, colorblind-safe feedback.
-- All UI strings externalized into translation keys; initial languages English and Thai with a structure that supports more (verify font glyph coverage).
+1. Godot 4.8-stable runtime/editor behavior in this aarch64 Android userspace is unverified; fallback options require setup/testing in Phase 2.
+2. Android export SDK/JDK/templates and signing pipeline unverified until Phase 8.
+3. Low-tier Android performance budgets unproven until real profiling; quality tiers may need tuning.
+4. Content scope is large; Phase 4–6 must hold to the GDD minimums and not silently absorb post-1.0 backlog.
+5. 1.0 save compatibility across pre-release builds is not guaranteed; migrations are mandatory from 1.0 onward.

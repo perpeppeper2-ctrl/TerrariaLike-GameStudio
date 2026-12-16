@@ -81,9 +81,10 @@ Every task or phase report must include:
 
 ## 6. Current phase rules
 
-- **Phase 0 is complete.** Phase 1 must not begin until the user replies `(ok)`.
-- Phase 1 produces design and architecture documents only; no game runtime code.
-- Phase 2 will initialize the Godot project only after phase approval and engine verification.
+- **Phase 0 is complete and approved. Phase 1 is complete pending user `(ok)` at the Phase 1 gate.**
+- Phase 2 must not begin until the user replies `(ok)` after reviewing the Phase 1 report.
+- Phase 1 produced design, architecture, schema, plan, and ADR documents only; no game runtime code was created.
+- Phase 2 will initialize the Godot project and verify the engine only after phase approval and installation verification.
 - `DEVELOPMENT_STATUS.md` is the source of truth for what is actually complete.
 
 ## 7. Documentation truth

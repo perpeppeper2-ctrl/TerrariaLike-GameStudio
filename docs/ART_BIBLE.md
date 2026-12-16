@@ -23,10 +23,10 @@
 | Snow / mountain | pale blue, white, cool light | snow caps, ice, crisp shadows |
 | Volcanic / hell | deep purple, red, orange, lava glow | basalt, embers, dangerous bright accents |
 | Cave / mine | dark neutral tones, glowing ore accents | lantern pools, crystal/ore points of interest |
-| Ocean / underwater | blue/teal depth layers, filtered light | coral, bubbles, silhouettes in depth haze |
+| Ocean / underwater | blue/teal depth layers, filtered light | coral, bubbles, silhouettes in depth haze — **post-1.0 backlog, not in 1.0** |
 | Sky islands | saturated sky blue, bright clouds, fantasy accents | floating land, waterfalls, airy parallax |
-| Space / alien worlds | dark starfields, planetary colors | stars, rings, distant worlds, alien flora |
-| Ancient / ruins | weathered stone, moss, faded murals | fragmentary carvings, broken geometry |
+| Space / alien worlds | dark starfields, planetary colors | stars, rings, distant worlds, alien flora — **post-1.0 backlog, not in 1.0** |
+| Ancient / ruins | weathered stone, moss, faded murals | fragmentary carvings, broken geometry — **post-1.0 backlog, not in 1.0** |
 
 ## 3. Character and creature design
 
@@ -35,7 +35,7 @@
 - Enemies: silhouette and posture communicate behavior (heavy, fast, ranged, flying, armored). Danger level increases through shape/color/effects, not only raw bulk.
 - Bosses: large, unmistakable silhouette; attack telegraphs and phase changes readable at mobile size; animations reflect attack windup, active, recovery. No boss is final until tested in actual gameplay.
 - NPCs: profession and personality visible in clothing, posture, and props; walk/idle/work animations per activity.
-- Pets/mounts: distinct shape and movement language; never confused with enemies.
+- Pets/mounts (post-1.0 backlog, not in 1.0): if later added, distinct shape and movement language; never confused with enemies.
 
 ## 4. Animation standard
 
@@ -50,7 +50,7 @@
 - **Sprites:** PNG with transparency, power-of-two or documented atlas layout; one entity per sheet.
 - **Tilesets:** 16×16 px tiles baseline; autotile/neighbor rules documented; seamless edges for dirt, stone, wood, water, lava, plants, constructed blocks.
 - **Backgrounds:** layered PNG/WebP with documented loop/parallax speeds and safe gameplay contrast.
-- **UI:** consistent icon family; readable at small sizes; 9-slice panels where scalable; normal/hover/pressed/disabled states; touch-friendly hit areas (minimum 44–48 dp visual/touch target on Android, validated in Phase 6).
+- **UI:** consistent icon family; readable at small sizes; 9-slice panels where scalable; normal/hover/pressed/disabled states; touch-friendly hit areas (minimum 48 dp-equivalent touch targets on Android, validated in Phase 6).
 - **VFX:** loopable/single-shot sheets or shader-driven where efficient; additive/alpha blend noted; frame budget avoids overdraw on mobile.
 - **Fonts:** OFL or otherwise redistributable pixel font with recorded license; fallback font; test Thai and English glyph coverage before localization.
 

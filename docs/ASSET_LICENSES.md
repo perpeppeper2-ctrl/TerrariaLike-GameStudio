@@ -1,6 +1,6 @@
 # Asset License Registry
 
-**Status:** No production assets or third-party dependencies have been added yet. This registry must be updated before any asset is committed or shipped.
+**Status:** Phase 1 complete — no production, placeholder, or third-party assets/dependencies have been added yet. This registry must be updated before any asset is committed or shipped.
 
 ## Rules
 
@@ -21,6 +21,6 @@
 
 | Dependency | Version | Purpose | License | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Godot Engine | 4.8-stable (planned) | Game engine | MIT | https://godotengine.org (verified release tag/repo) | Planned, not installed |
+| Godot Engine | 4.8-stable (planned) | Game engine | MIT | https://godotengine.org (verified release tag/repo; artifact not downloaded/installed yet) | Planned, not installed; installation/verification in Phase 2 |
 
 No npm/pip/game addon dependencies are used by the game at this time. The OpenCode agent/skill files are project instructions, not shipped game code. The Ponytail skill principle referenced by the project brief is an engineering guideline; no third-party skill files were copied into this repository.
