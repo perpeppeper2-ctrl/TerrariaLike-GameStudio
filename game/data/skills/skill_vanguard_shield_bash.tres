@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://player/skill_def.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"skill.vanguard_shield_bash"
+schema_version = 1
+name_key = "skill.vanguard_shield_bash.name"
+description_key = "skill.vanguard_shield_bash.description"
+discipline = "vanguard"
+tier = 2
+node_index = 0
+max_rank = 3
+prerequisites = Array[StringName]([&"skill.vanguard_iron_hide"])
+kind = "active"
+cooldown_sec = 6.0
+resource = "stamina"
+resource_cost = 15
+effects = {"melee_damage_pct_per_rank": 0.08}

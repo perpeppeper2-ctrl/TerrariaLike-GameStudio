@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"item.barkbound_chest"
+schema_version = 1
+name_key = "item.barkbound_chest.name"
+description_key = "item.barkbound_chest.description"
+category = "armor"
+max_stack = 1
+rarity = "uncommon"
+value = 48
+armor_data = {"defense": 8, "equip_slot": "body", "set_id": &"set.barkbound"}

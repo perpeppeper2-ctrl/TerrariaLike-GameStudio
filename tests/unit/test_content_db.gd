@@ -35,8 +35,13 @@ func test_loads_project_data(t) -> void:
 	var errors: PackedStringArray = db.load_all("res://data")
 	t.eq(errors.size(), 0, "no data errors: %s" % ", ".join(errors))
 	t.eq(db.is_valid(), true)
-	t.eq(db.tiles.size(), 11)
-	t.eq(db.items.size(), 8)
+	t.eq(db.tiles.size(), 13)
+	t.eq(db.items.size(), 19)
+	t.eq(db.recipes.size(), 6)
+	t.eq(db.statuses.size(), 6)
+	t.eq(db.skills.size(), 5)
+	t.eq(db.enemies.size(), 1)
+	t.eq(db.loot_tables.size(), 1)
 	var stone: TileDef = db.get_tile(&"tile.stone")
 	t.check(stone != null, "tile.stone registered")
 	t.eq(stone.solid, true)
@@ -124,6 +129,81 @@ func test_item_validation_rules(t) -> void:
 	item.max_stack = 1
 	t.eq(db.validate_item(item), "")
 	t.ne(db.validate_item(TileDef.new()), "")
+	# Category payload validation
+	var sword := _valid_item()
+	sword.category = "weapon"
+	sword.max_stack = 1
+	t.ne(db.validate_item(sword), "weapon requires weapon_data")
+	sword.weapon_data = {
+		"discipline": "vanguard", "damage": 10, "damage_type": "physical",
+		"attack_kind": "melee_arc", "windup_sec": 0.1, "active_sec": 0.1,
+		"recovery_sec": 0.1, "resource": "stamina", "resource_cost": 5.0,
+	}
+	t.eq(db.validate_item(sword), "")
+	sword.tool_data = {"tool_kind": "pickaxe", "tier": 0, "use_stamina": 1.0, "use_time_sec": 0.2}
+	t.ne(db.validate_item(sword), "non-tool must not define tool_data")
+	var qitem := _valid_item()
+	qitem.category = "quest"
+	qitem.sellable = true
+	t.ne(db.validate_item(qitem), "quest item must not be sellable")
+	db.free()
+
+
+func test_phase4_validators_reject_invalid_data(t) -> void:
+	var db = load("res://core/content_db.gd").new()
+	var rec := RecipeDef.new()
+	rec.id = &"recipe.bad"
+	rec.schema_version = 1
+	rec.name_key = "recipe.bad.name"
+	rec.station_id = &"station.hand"
+	rec.category = "misc"
+	rec.inputs = [{"item_id": &"item.a", "count": 1}, {"item_id": &"item.a", "count": 2}]
+	rec.outputs = [{"item_id": &"item.b", "count": 1}]
+	t.ne(db.validate_recipe(rec), "duplicate recipe input rejected")
+
+	var st := StatusEffectDef.new()
+	st.id = &"status.bad"
+	st.schema_version = 1
+	st.name_key = "status.bad.name"
+	st.description_key = "status.bad.desc"
+	st.duration_default_sec = 5.0
+	st.stack_rule = "invalid_rule"
+	t.ne(db.validate_status(st), "invalid stack_rule rejected")
+
+	var sk := SkillDef.new()
+	sk.id = &"skill.bad"
+	sk.schema_version = 1
+	sk.name_key = "skill.bad.name"
+	sk.description_key = "skill.bad.desc"
+	sk.discipline = "vanguard"
+	sk.tier = 1
+	sk.node_index = 0
+	sk.max_rank = 3
+	sk.kind = "passive"
+	sk.cooldown_sec = -1.0
+	t.ne(db.validate_skill(sk), "negative skill cooldown rejected")
+
+	var lt := LootTableDef.new()
+	lt.id = &"loot.bad"
+	lt.schema_version = 1
+	lt.rolls_min = 1
+	lt.rolls_max = 1
+	lt.entries = [{"item_id": &"item.a", "weight": 10.0, "min_count": 3, "max_count": 1, "chance": 1.0}]
+	t.ne(db.validate_loot_table(lt), "max_count < min_count rejected")
+
+	var en := EnemyDef.new()
+	en.id = &"enemy.bad"
+	en.schema_version = 1
+	en.name_key = "enemy.bad.name"
+	en.threat_tier = 1
+	en.max_hp = 10
+	en.move_speed = 20.0
+	en.hurtbox = Vector2(10, 10)
+	en.behavior_id = &"unknown_ai"
+	en.spawn_weight = 1.0
+	en.max_alive = 2
+	en.attacks = [{"damage": 5, "damage_type": "physical", "windup_sec": 0.2, "active_sec": 0.1, "recovery_sec": 0.1, "cooldown_sec": 0.5, "range": 10.0, "knockback": 10.0}]
+	t.ne(db.validate_enemy(en), "unknown behavior_id rejected")
 	db.free()
 
 

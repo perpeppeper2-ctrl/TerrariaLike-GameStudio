@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"item.minor_healing_potion"
+schema_version = 1
+name_key = "item.minor_healing_potion.name"
+description_key = "item.minor_healing_potion.description"
+category = "consumable"
+max_stack = 200
+value = 20
+consumable_data = {"cooldown_group": "heal", "cooldown_sec": 8.0, "effect_id": &"", "heal_hp": 30, "restore_mana": 0}

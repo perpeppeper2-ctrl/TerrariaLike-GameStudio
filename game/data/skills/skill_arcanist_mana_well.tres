@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://player/skill_def.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"skill.arcanist_mana_well"
+schema_version = 1
+name_key = "skill.arcanist_mana_well.name"
+description_key = "skill.arcanist_mana_well.description"
+discipline = "arcanist"
+tier = 1
+node_index = 0
+max_rank = 3
+kind = "passive"
+effects = {"magic_damage_pct_per_rank": 0.06}

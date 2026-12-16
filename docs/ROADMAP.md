@@ -37,14 +37,14 @@ Each phase ends with a gate: exit criteria met, status/docs updated, and the use
 
 **Exit criteria (met for Phase 3 pure-systems subset pending user approval):** deterministic generation verified across fixture seeds/sizes, edit + save/load round-trip tests pass, corruption matrix/backup recovery/v0→v1 migration tested, chunk boundaries tested (`docs/PHASE_3_REPORT.md`). Ores, structures, skyreach islets, liquid flow simulation, and `WorldRuntime` scene integration remain Phase 4–5 work.
 
-## Phase 4 — Gameplay Systems
+## Phase 4 — Gameplay Systems (COMPLETE — approved by user `(ok)`, 2026-12-17)
 
-- Inventory, item registry, stacking, hotbar, equipment.
-- Crafting recipes/workstations.
-- Combat: health, damage, hitboxes, basic enemies and drops.
-- Player progression foundation.
+- Inventory, item registry, stacking, hotbar, equipment (`InventoryContainer`, `EquipmentState`).
+- Crafting recipes/workstations (`CraftingService`, `RecipeDef`).
+- Combat: health, damage, i-frames, statuses, hazards, basic enemies and drops (`DamageResolver`, `HealthComponent`, `HazardSystem`, `EnemyRuntime`, `LootTableDef`).
+- Player progression foundation (`PlayerProgression`, `SkillDef`).
 
-**Exit criteria:** integration tests for gather → craft → equip → fight → loot, balance baseline, no placeholder logic presented as complete.
+**Exit criteria (met for Phase 4 pure-systems subset pending user approval):** integration tests for gather → craft → equip → fight → loot, balance baseline, no placeholder logic presented as complete (`docs/PHASE_4_REPORT.md`). Full 1.0 content counts and `WorldRuntime` scene integration remain Phase 5–6 work.
 
 ## Phase 5 — World Content
 

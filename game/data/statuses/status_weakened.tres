@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StatusEffectDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://combat/status_effect_def.gd" id="1_status"]
+
+[resource]
+script = ExtResource("1_status")
+id = &"status.weakened"
+schema_version = 1
+name_key = "status.weakened.name"
+description_key = "status.weakened.description"
+duration_default_sec = 60.0
+stack_rule = "refresh"
+tick_interval_sec = 0.0
+hp_delta_per_tick = 0
+stat_modifiers = {"damage_dealt_pct": -0.1}
+tags = Array[String](["debuff"])

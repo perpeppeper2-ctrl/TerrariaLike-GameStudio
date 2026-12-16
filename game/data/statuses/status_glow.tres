@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StatusEffectDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://combat/status_effect_def.gd" id="1_status"]
+
+[resource]
+script = ExtResource("1_status")
+id = &"status.glow"
+schema_version = 1
+name_key = "status.glow.name"
+description_key = "status.glow.description"
+duration_default_sec = 180.0
+stack_rule = "refresh"
+tick_interval_sec = 0.0
+hp_delta_per_tick = 0
+stat_modifiers = {}
+tags = Array[String](["buff", "light"])

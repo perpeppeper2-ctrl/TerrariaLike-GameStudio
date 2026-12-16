@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://player/skill_def.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = &"skill.wayfarer_swift_stride"
+schema_version = 1
+name_key = "skill.wayfarer_swift_stride.name"
+description_key = "skill.wayfarer_swift_stride.description"
+discipline = "wayfarer"
+tier = 1
+node_index = 0
+max_rank = 3
+kind = "passive"
+effects = {"move_speed_pct_per_rank": 0.05}

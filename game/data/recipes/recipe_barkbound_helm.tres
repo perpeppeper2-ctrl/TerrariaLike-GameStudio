@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_rec"]
+
+[resource]
+script = ExtResource("1_rec")
+id = &"recipe.barkbound_helm"
+schema_version = 1
+name_key = "recipe.barkbound_helm.name"
+station_id = &"station.workbench"
+inputs = Array[Dictionary]([{"count": 5, "item_id": &"item.wood_block"}])
+outputs = Array[Dictionary]([{"count": 1, "item_id": &"item.barkbound_helm"}])
+category = "armor"
+sort_order = 40

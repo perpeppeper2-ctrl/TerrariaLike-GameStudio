@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_rec"]
+
+[resource]
+script = ExtResource("1_rec")
+id = &"recipe.trail_rations"
+schema_version = 1
+name_key = "recipe.trail_rations.name"
+station_id = &"station.campfire"
+inputs = Array[Dictionary]([{"count": 2, "item_id": &"item.moss_fiber"}])
+outputs = Array[Dictionary]([{"count": 1, "item_id": &"item.trail_rations"}])
+category = "cooking"
+sort_order = 50

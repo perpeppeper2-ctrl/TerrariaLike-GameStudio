@@ -31,7 +31,7 @@ static func default_state() -> Dictionary:
 			"velocity": {"x": 0.0, "y": 0.0},
 			"hp": 100,
 			"stamina": 100,
-			"mana": 100,
+			"mana": 50,
 			"level": 1,
 			"xp": 0,
 			"discipline": "wayfarer",
@@ -286,11 +286,15 @@ static func _validate_player(player: Dictionary, known_item_ids: Dictionary) -> 
 		return _err("INVALID_STATE", "state.player.skill_points must be non-negative")
 	if not _is_non_negative_int(player.get("lumen")):
 		return _err("INVALID_STATE", "state.player.lumen must be non-negative")
-	for key: String in [
-		"allocated_skills", "respawn_point", "progression_flags",
-	]:
+	for key: String in ["respawn_point", "progression_flags"]:
 		if typeof(player.get(key)) != TYPE_DICTIONARY:
 			return _err("INVALID_STATE", "state.player.%s must be an object" % key)
+	var alloc_raw: Variant = player.get("allocated_skills")
+	if typeof(alloc_raw) != TYPE_DICTIONARY:
+		return _err("INVALID_STATE", "state.player.allocated_skills must be an object")
+	for skill_key: Variant in (alloc_raw as Dictionary):
+		if not _is_int_in_range((alloc_raw as Dictionary)[skill_key], 0, 3):
+			return _err("INVALID_STATE", "allocated_skills rank must be 0..3")
 	for key: String in ["active_statuses"]:
 		if typeof(player.get(key)) != TYPE_ARRAY:
 			return _err("INVALID_STATE", "state.player.%s must be an array" % key)

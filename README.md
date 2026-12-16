@@ -10,9 +10,10 @@ An original 2D pixel-art sandbox survival, crafting, building, exploration, and 
 - **Phase 1 (Game Design & Architecture): COMPLETE — approved by user `(ok)` at the Phase 1 gate (2026-12-16); ADR-0001–0007 accepted.**
 - **Phase 2 (Core Foundation): COMPLETE — continued into Phase 3.** Evidence in [`docs/PHASE_2_REPORT.md`](docs/PHASE_2_REPORT.md).
 - **Phase 3 (World Systems): COMPLETE — approved by user `(ok)` (2026-12-17).** Evidence in [`docs/PHASE_3_REPORT.md`](docs/PHASE_3_REPORT.md).
-- **Phase 4 (Gameplay Systems): IN PROGRESS.** Inventory, crafting, combat, basic enemies/loot, progression.
-- **Playable build:** no exported/release build and no display-verified gameplay yet. The Godot `4.8-stable` project in `game/` boots headless into a minimal movement/collision test map with placeholder art, and includes Phase 3 pure world systems (`TerrainGenerator`, `ChunkStreamer`, `InteractionService`, `SaveService`/`ChunkCodec`). `WorldRuntime` scene wiring, inventory, crafting, combat, UI, and 1.0 content are not implemented yet.
-- **Tests:** 62 headless unit tests (511,451 assertions across 13 files) pass via the engine-native runner; see [`docs/PHASE_3_REPORT.md`](docs/PHASE_3_REPORT.md) for exact commands and environment limits.
+- **Phase 4 (Gameplay Systems): COMPLETE — approved by user `(ok)` (2026-12-17).** Evidence in [`docs/PHASE_4_REPORT.md`](docs/PHASE_4_REPORT.md).
+- **Phase 5 (World Content): IN PROGRESS.** Biomes, ores, structures, skyreach, time/weather, spawning, 20 enemies, 5 bosses, 6 NPCs, quests, crops/fish, ≥50 recipes.
+- **Playable build:** no exported/release build and no display-verified gameplay yet. The Godot `4.8-stable` project in `game/` boots headless into a minimal movement/collision test map with placeholder art, and includes Phase 3 pure world systems and Phase 4 pure gameplay systems (`InventoryContainer`, `EquipmentState`, `CraftingService`, `DamageResolver`/`HealthComponent`/`HazardSystem`, `EnemyRuntime`/`LootTableDef`, `PlayerProgression`). `WorldRuntime` scene wiring, UI, and full 1.0 content counts remain Phase 5–6 work.
+- **Tests:** 71 headless unit tests (511,699 assertions across 17 files) pass via the engine-native runner; see [`docs/PHASE_4_REPORT.md`](docs/PHASE_4_REPORT.md) for exact commands and environment limits.
 
 Nothing in this repository should be read as implemented gameplay unless it exists in `game/` and has passing tests.
 
@@ -81,6 +82,7 @@ TerrariaLike-GameStudio/
 | [`docs/PHASE_2_PLAN.md`](docs/PHASE_2_PLAN.md) | Phase 2 core-foundation plan (complete pending gate) |
 | [`docs/PHASE_2_REPORT.md`](docs/PHASE_2_REPORT.md) | Phase 2 results, commands, baseline numbers, limitations |
 | [`docs/PHASE_3_REPORT.md`](docs/PHASE_3_REPORT.md) | Phase 3 results, commands, review findings, limitations |
+| [`docs/PHASE_4_REPORT.md`](docs/PHASE_4_REPORT.md) | Phase 4 results, commands, balance baseline, review findings, limitations |
 | [`docs/PHASE_0_REPORT.md`](docs/PHASE_0_REPORT.md) | Phase 0 environment inspection and evidence |
 | [`docs/ASSET_LICENSES.md`](docs/ASSET_LICENSES.md) | Asset provenance and license registry (generated placeholder tileset; no production art yet) |
 | [`docs/decisions/`](docs/decisions/) | Architecture Decision Records ADR-0001–0007 |

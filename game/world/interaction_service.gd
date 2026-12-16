@@ -8,18 +8,30 @@ const REACH_TILES := 4
 
 var world: WorldState
 var tile_defs: Dictionary = {}
+var item_defs: Dictionary = {}
+var inventory: InventoryContainer = null
 var collected_items: Dictionary = {}
 var rng_seed: int = 0
 
 
-func setup(p_world: WorldState, p_tile_defs: Dictionary, p_rng_seed: int = 0) -> void:
+func setup(
+	p_world: WorldState,
+	p_tile_defs: Dictionary,
+	p_rng_seed: int = 0,
+	p_inventory: InventoryContainer = null,
+	p_item_defs: Dictionary = {}
+) -> void:
 	world = p_world
 	tile_defs = p_tile_defs
 	rng_seed = p_rng_seed
+	inventory = p_inventory
+	item_defs = p_item_defs
 	collected_items.clear()
 
 
 func get_collected_count(item_id: StringName) -> int:
+	if inventory != null:
+		return inventory.count_item(item_id)
 	return int(collected_items.get(item_id, 0))
 
 
@@ -72,7 +84,12 @@ func mine_tile(
 			var unit := _drop_roll(pos, index + 1009)
 			count = mini(max_count, min_count + int(floor(unit * float(max_count - min_count + 1))))
 		result.drops[item_id] = int(result.drops.get(item_id, 0)) + count
-		collected_items[item_id] = int(collected_items.get(item_id, 0)) + count
+		if inventory != null:
+			var rem := inventory.add_item(item_id, count, item_defs)
+			if rem > 0:
+				collected_items[item_id] = int(collected_items.get(item_id, 0)) + rem
+		else:
+			collected_items[item_id] = int(collected_items.get(item_id, 0)) + count
 	return result
 
 
@@ -109,9 +126,12 @@ func place_tile(
 	var edit := world.set_tile(pos, tile_id)
 	if not edit.ok:
 		return InteractionResult.new(false, edit.error)
-	collected_items[item_id] = get_collected_count(item_id) - 1
-	if int(collected_items[item_id]) <= 0:
-		collected_items.erase(item_id)
+	if inventory != null:
+		inventory.remove_item(item_id, 1)
+	else:
+		collected_items[item_id] = get_collected_count(item_id) - 1
+		if int(collected_items[item_id]) <= 0:
+			collected_items.erase(item_id)
 	var result := InteractionResult.new(true)
 	result.tile_id = tile_id
 	return result

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StatusEffectDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://combat/status_effect_def.gd" id="1_status"]
+
+[resource]
+script = ExtResource("1_status")
+id = &"status.chilled"
+schema_version = 1
+name_key = "status.chilled.name"
+description_key = "status.chilled.description"
+duration_default_sec = 5.0
+stack_rule = "refresh"
+tick_interval_sec = 1.0
+hp_delta_per_tick = -2
+stat_modifiers = {"move_speed_pct": -0.1}
+tags = Array[String](["debuff", "cold"])

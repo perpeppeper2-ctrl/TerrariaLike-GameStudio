@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"item.sunbask_mantle"
+schema_version = 1
+name_key = "item.sunbask_mantle.name"
+description_key = "item.sunbask_mantle.description"
+category = "accessory"
+max_stack = 1
+rarity = "rare"
+value = 120
+accessory_data = {"effects": {"cold_immune": true, "heat_immune": false, "health_regen_per_sec": 0.5, "knockback_resist_pct": 0.1, "move_speed_pct": 0.05}}

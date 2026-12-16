@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"item.workbench"
+schema_version = 1
+name_key = "item.workbench.name"
+description_key = "item.workbench.description"
+category = "placeable"
+max_stack = 200
+value = 10
+placeable_data = {"tile_id": &"tile.workbench"}

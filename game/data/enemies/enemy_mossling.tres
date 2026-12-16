@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_def.gd" id="1_enemy"]
+
+[resource]
+script = ExtResource("1_enemy")
+id = &"enemy.mossling"
+schema_version = 1
+name_key = "enemy.mossling.name"
+biomes = Array[StringName]([&"biome.verdant_woods"])
+threat_tier = 1
+max_hp = 24
+defense = 2
+move_speed = 48.0
+hurtbox = Vector2(14, 14)
+behavior_id = &"hopper"
+attacks = Array[Dictionary]([{"active_sec": 0.15, "cooldown_sec": 1.1, "damage": 8, "damage_type": "physical", "id": &"atk.hop", "knockback": 90.0, "range": 20.0, "recovery_sec": 0.25, "windup_sec": 0.3}])
+loot_table_id = &"loot.mossling"
+spawn_weight = 1.0
+max_alive = 4
+tags = Array[String](["surface", "verdant"])

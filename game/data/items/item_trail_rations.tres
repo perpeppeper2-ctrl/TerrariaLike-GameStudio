@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"item.trail_rations"
+schema_version = 1
+name_key = "item.trail_rations.name"
+description_key = "item.trail_rations.description"
+category = "consumable"
+max_stack = 200
+value = 16
+consumable_data = {"cooldown_group": "none", "cooldown_sec": 0.0, "effect_id": &"status.well_fed_rations", "heal_hp": 10, "restore_mana": 0}
