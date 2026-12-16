@@ -59,9 +59,9 @@ Project placeholders and GitHub templates:
 
 - Checked engine/tool availability and versions with shell commands (results in section 1).
 - Verified GitHub auth, account identity, scopes, and target-repo state before creating the repo.
-- Verified repo creation and push with GitHub CLI/`git ls-remote` after pushing.
-- Ran a local documentation check: all relative Markdown links resolve to existing files, agent/skill/command/template frontmatter passes structure validation (custom subset validator; PyYAML is not installed), expected agents (13), skills (2), commands (2), license, and required docs exist, and no secret patterns (`ghp_`, `github_pat_`, `gho_`, private key headers) were found.
-- Confirmed OpenCode loads all 13 project agent definitions with `opencode debug agents` from the repository directory.
+- Verified repo creation with GitHub CLI and verified the initial push with `git ls-remote`/`gh repo view` after pushing.
+- Ran a local documentation check: all 21 relative Markdown links resolve to existing files; agent/skill/command/template frontmatter structure passed a custom subset validator (PyYAML is not installed); expected files exist; no secret patterns, CRLF, or trailing whitespace found.
+- Confirmed OpenCode project agent discovery with `opencode debug agents`: all 13 project agents load with expected IDs/modes, and `senior-code-reviewer` has edit denied. Skills/commands were checked statically, not loaded in a live session.
 - `git status` clean after commit; branch `main` tracks `origin/main`.
 
 **Not executed / not applicable:**
