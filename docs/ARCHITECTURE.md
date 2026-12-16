@@ -39,7 +39,7 @@ game/
 ├── quests/                    # QuestDef, QuestLog, objective tracking, notice board
 ├── ui/                        # UIRouter, screens, HUD, widgets, theme, touch controls, localization helpers
 ├── audio/                     # AudioDirector, buses, SFX pool, music/ambience
-├── save_system/               # SaveRepository, SaveCodec, atomic/backup/migration, snapshot serializers
+├── save_system/               # SaveService (autoload facade), SaveRepository, SaveCodec, atomic/backup/migration, snapshot serializers
 ├── networking/                # placeholder only in 1.0 (README; no protocol code)
 └── assets/                    # font/, sprites/, tilesets/, backgrounds/, ui/, vfx/, audio/ (license-tracked)
 tests/

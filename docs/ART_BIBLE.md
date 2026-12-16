@@ -1,6 +1,6 @@
 # Art Bible — Original Pixel-Art Visual Identity
 
-**Status:** Phase 0 direction baseline. No production art assets exist yet. Concept/reference images shared in chat are guidance only and must not be committed as game assets unless their origin and license are documented.
+**Status:** Phase 1 direction baseline — proposed for approval at the Phase 1 gate. No production art assets exist yet. Concept/reference images shared in chat are guidance only and must not be committed as game assets unless their origin and license are documented.
 
 ## 1. Identity
 

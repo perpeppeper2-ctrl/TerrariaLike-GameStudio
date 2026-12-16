@@ -50,8 +50,8 @@ Each phase ends with a gate: exit criteria met, status/docs updated, and the use
 
 - Biomes, caves, structures, hazards, day/night/weather.
 - Enemy variety, spawn management, NPC foundation (schedules/trade).
-- Quests/events/living-world hooks as scoped for the release slice.
-- Multiplayer scope decision applied: if in current scope, foundation and loopback tests; if deferred, documented.
+- Quest/notice-board content, NPC schedules/trade, and progression flags as scoped in `docs/GDD.md`.
+- Multiplayer, world events/disasters, and other post-1.0 systems remain out of 1.0 scope per ADR-0006; no hooks are built for them.
 
 **Exit criteria:** content data validated, biome generation tested, enemies/NPCs run within CPU budgets, scope matches approved GDD.
 

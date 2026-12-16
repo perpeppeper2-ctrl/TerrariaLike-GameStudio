@@ -67,21 +67,30 @@ An independent read-only reviewer examined the Phase 1 documents before this rep
 - ADR-0001 status, CraftingService draft text, respec venue/fee, weather units, AC cross-references, SFX voice budgets, stress-benchmark wording, palette overflow behavior, enemy behavior wording, traceability gaps, Art Bible backlog markers, item categories, folder/ownership gaps, and inventory-grid wording corrected.
 - Presentation delivery (AC-29) and tool-tier gathering (AC-28) criteria added.
 
-A second independent re-review was attempted twice, but both attempts ended before the reviewer could produce findings: the first was stopped by the provider limit (`Free usage limit reached`), the second was cancelled before completion. Therefore **no second independent sign-off exists**; this is recorded as an open verification limitation, not as a passed review. The fixes were re-checked by the documentation script and by a manual cross-document audit in the working tree.
+A second independent read-only re-review was later completed by a fresh `explore` reviewer. Verdict: **APPROVE** with no blocker or major findings, 5 minor and 2 nit findings. All were addressed:
+
+- "18 implemented state machines" in `DATA_SCHEMAS.md` → "specified".
+- `projectile_id`, `telegraph_id`, `music_id`, `ambience_id` reference targets defined in `DATA_SCHEMAS.md` §1 (ID prefixes `projectile`/`telegraph`, minimal `ProjectileDef`/`TelegraphDef` fields, asset-manifest refs).
+- Stale Phase 0 conditional wording in `ROADMAP.md` Phase 5 replaced with ADR-0006 scope (quests/notice board only; multiplayer and world events out of 1.0).
+- `PHASE_2_PLAN.md` P2-04 dependency on P2-05 added.
+- `ART_BIBLE.md` status updated from Phase 0 to Phase 1.
+- AC-28 reference to `SAVE_FORMAT.md` §5 replaced with `ARCHITECTURE.md` §6; `SaveService` added to the `save_system/` layout comment.
+
+The initial two re-review attempts failed before producing findings (provider usage limit, then cancellation); the successful third attempt is the recorded second review. The reviewer also re-verified links, AC rows, content counts/IDs, chunk math, save parameters, and that no code/tests/assets/CI are claimed.
 
 ## 4. Known limitations, unresolved issues, and risks
 
 1. **No engine verification.** Godot `4.8-stable` is not installed; no project, scene, script, or headless test has run. Engine/runtime compatibility in this aarch64 Android userspace and Android export tooling remain Phase 2/8 risks.
 2. **No runtime tests or builds.** No automated game tests, builds, exports, installs, device tests, or performance measurements exist. All acceptance criteria are `planned`, not `passed`.
 3. **No assets.** No art, audio, VFX, fonts, or third-party assets exist; licenses/provenance remain future gates.
-4. **Second independent review not completed.** The Phase 1 document set was reviewed once and all findings were fixed; both attempted re-reviews ended before producing findings (provider limit, then cancellation). User approval can accept this limitation, or a fresh independent review can be required before Phase 2.
+4. **Independent review is closed.** The first round raised 5 major / 10 minor / 5 nit findings and all were fixed; the second independent read-only review returned APPROVE (5 minor / 2 nit) and all were fixed. No open review finding remains.
 5. **Performance budgets are targets, not measurements.** FPS/memory/load/save numbers are unverified until Phase 7/8.
 6. **Pre-release save compatibility** is not guaranteed; migration fixtures begin in Phase 3 and release policy is finalized later.
 7. **Content scope is large.** The 1.0 minimums (20 enemies, 5 bosses, 6 NPCs, ≥50 recipes, full presentation/localization) require strict scope control in Phases 4–6.
 
 ## 5. Final checks and repository state
 
-Final documentation checks are run after this report is written and before the gate commit is pushed. The Phase 1 gate commit will contain this report, the design/architecture set, ADR updates, and status files; the exact commit hash is reported in the completion message and visible in `git log`.
+The Phase 1 gate was first committed and pushed as `ca0c4b2`; the second-review corrections listed in §3.2 were then applied on `main`. After those corrections, the static documentation check was re-run on 2026-12-16 (inline Python script run from the repo root checking required files, relative Markdown links, AC rows, ADR status lines, CRLF/trailing whitespace/secret patterns, absence of runtime/CI files, and cross-document counts): **PASS** — `files=56 links=34 ac_rows=29 chunk_max_payload=39808`. `git diff --check` reported no errors. The correction commit hash is visible in `git log` and reported in the gate message.
 
 No Phase 2 work has started. No runtime code, asset, test, or CI file was added during Phase 1.
 
@@ -95,4 +104,4 @@ No Phase 2 work has started. No runtime code, asset, test, or CI file was added 
 
 ## 7. Gate request
 
-Phase 1 is presented for approval with the limitation that a second independent review could not be completed (the first attempt hit the provider usage limit, the second was cancelled). On user `(ok)`, Phase 2 will begin per `docs/PHASE_2_PLAN.md`: install/verify Godot, initialize the project, deliver the first movement/collision slice, establish the headless test command, and stop for the next gate.
+Phase 1 is presented for approval: independent review is closed (second review verdict APPROVE; all findings fixed). On user `(ok)`, Phase 2 will begin per `docs/PHASE_2_PLAN.md`: install/verify Godot, initialize the project, deliver the first movement/collision slice, establish the headless test command, and stop for the next gate.
