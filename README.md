@@ -8,10 +8,11 @@ An original 2D pixel-art sandbox survival, crafting, building, exploration, and 
 
 - **Phase 0 (Project Initialization): COMPLETE — approved by user `(ok)`.**
 - **Phase 1 (Game Design & Architecture): COMPLETE — approved by user `(ok)` at the Phase 1 gate (2026-12-16); ADR-0001–0007 accepted.**
-- **Phase 2 (Core Foundation): COMPLETE — awaiting user `(ok)` at the Phase 2 gate.** Evidence in [`docs/PHASE_2_REPORT.md`](docs/PHASE_2_REPORT.md).
-- **Phase 3 (World Systems): NOT STARTED — blocked by the Phase 2 gate.**
-- **Playable build:** no exported/release build and no display-verified gameplay yet. The Godot `4.8-stable` project in `game/` boots headless into a minimal movement/collision test map with placeholder art. Save/load, world generation, inventory, crafting, combat, UI, and 1.0 content are not implemented.
-- **Tests:** 34 headless unit tests (468 assertions) pass via the engine-native runner; see [`docs/PHASE_2_REPORT.md`](docs/PHASE_2_REPORT.md) for exact commands and environment limits.
+- **Phase 2 (Core Foundation): COMPLETE — continued into Phase 3.** Evidence in [`docs/PHASE_2_REPORT.md`](docs/PHASE_2_REPORT.md).
+- **Phase 3 (World Systems): COMPLETE — approved by user `(ok)` (2026-12-17).** Evidence in [`docs/PHASE_3_REPORT.md`](docs/PHASE_3_REPORT.md).
+- **Phase 4 (Gameplay Systems): IN PROGRESS.** Inventory, crafting, combat, basic enemies/loot, progression.
+- **Playable build:** no exported/release build and no display-verified gameplay yet. The Godot `4.8-stable` project in `game/` boots headless into a minimal movement/collision test map with placeholder art, and includes Phase 3 pure world systems (`TerrainGenerator`, `ChunkStreamer`, `InteractionService`, `SaveService`/`ChunkCodec`). `WorldRuntime` scene wiring, inventory, crafting, combat, UI, and 1.0 content are not implemented yet.
+- **Tests:** 62 headless unit tests (511,451 assertions across 13 files) pass via the engine-native runner; see [`docs/PHASE_3_REPORT.md`](docs/PHASE_3_REPORT.md) for exact commands and environment limits.
 
 Nothing in this repository should be read as implemented gameplay unless it exists in `game/` and has passing tests.
 
@@ -19,7 +20,7 @@ Nothing in this repository should be read as implemented gameplay unless it exis
 
 Accepted engine (ADR-0001): **Godot 4.8-stable** (non-mono) with **typed GDScript** (ADR-0002). The official Linux arm64 release archive was downloaded and its SHA-512 verified on 2026-12-16; the extracted binary runs headless in this environment through the glibc loader (a proot Ubuntu import attempt crashed). Editor import and GUI rendering could not be verified here; archive/binary hashes, source URL, and limitations are in [`docs/PHASE_2_REPORT.md`](docs/PHASE_2_REPORT.md).
 
-### Run Phase 2 headless checks (normal desktop checkout)
+### Run headless checks (normal desktop checkout)
 
 ```sh
 godot --headless --path game --import                          # once per checkout (or open the project in the editor)
@@ -79,6 +80,7 @@ TerrariaLike-GameStudio/
 | [`docs/PHASE_1_REPORT.md`](docs/PHASE_1_REPORT.md) | Phase 1 gate report, checks, decisions, risks |
 | [`docs/PHASE_2_PLAN.md`](docs/PHASE_2_PLAN.md) | Phase 2 core-foundation plan (complete pending gate) |
 | [`docs/PHASE_2_REPORT.md`](docs/PHASE_2_REPORT.md) | Phase 2 results, commands, baseline numbers, limitations |
+| [`docs/PHASE_3_REPORT.md`](docs/PHASE_3_REPORT.md) | Phase 3 results, commands, review findings, limitations |
 | [`docs/PHASE_0_REPORT.md`](docs/PHASE_0_REPORT.md) | Phase 0 environment inspection and evidence |
 | [`docs/ASSET_LICENSES.md`](docs/ASSET_LICENSES.md) | Asset provenance and license registry (generated placeholder tileset; no production art yet) |
 | [`docs/decisions/`](docs/decisions/) | Architecture Decision Records ADR-0001–0007 |

@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="TerrariaLike-GameStudio"
+config/version="0.3.0"
 run/main_scene="res://world/test_map.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.09, 0.1, 0.13, 1)
@@ -21,6 +22,7 @@ boot_splash/show_image=false
 SettingsStore="*res://core/settings_store.gd"
 ContentDB="*res://core/content_db.gd"
 GameEvents="*res://core/game_events.gd"
+SaveService="*res://save_system/save_service.gd"
 
 [display]
 

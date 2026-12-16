@@ -1,4 +1,4 @@
-# tests/ — Headless Test Runner (Phase 2)
+# tests/ — Headless Test Runner (Phase 3)
 
 Engine-native headless GDScript tests (ADR-0007, `docs/TEST_PLAN.md`). No third-party test addon.
 
@@ -29,6 +29,14 @@ On this Android device use the glibc-loader command and class-cache note in
 | `unit/test_content_db.gd` | Project `.tres` data loads, TileDef/ItemDef validation rules, omitted-required-field sentinel tests, duplicate/invalid/missing-key fixture errors |
 | `unit/test_settings_store.gd` | Defaults, commit/signal behavior, round-trip save/load, overwrite/failed-save safety, interrupted-swap `.bak` recovery, corrupt/out-of-range fallback, int→float coercion, NaN/infinite rejection |
 | `unit/test_project_config.gd` | Project settings, autoload config, placeholder image load, chunk renderer setup (no per-tile nodes), camera offset |
+| `unit/test_stable_hash.gd` | Deterministic SHA-256 fixtures, seed stream independence, 31-bit mix, 1D/2D value noise bounds |
+| `unit/test_terrain_generator.gd` | Standard/Large dimensions, determinism across seeds/versions, biome regions, depth bands, unbreakable borders, caves & bounded liquids |
+| `unit/test_chunk_streamer.gd` | Load 3 / unload 5 hysteresis, budget, order independence, unloaded solidity, dirty pending memory, revert-to-pristine, chunk boundaries |
+| `unit/test_interaction_service.gd` | 4-tile reach, `required_tool`/`required_tier` gating, unbreakable guard, deterministic drops, placement occupancy & signal emission |
+| `unit/test_chunk_codec.gd` | `USAC` zstd round-trip, palette order independence, writer `PALETTE_OVERFLOW`, decode corruption matrix & UTF-8 checks |
+| `unit/test_save_system.gd` | World+streamer+interaction save/load round-trip, slot/mode isolation, rotation/recovery, corruption matrix, v0→v1 migration, reentrant queue/load block |
+| `fixtures/saves/legacy_v0/` | Synthetic v0 save fixture (`save_version = 0`) for migration testing |
+| `fixtures/saves/corrupt_bad_magic/` | Synthetic v1 save fixture with bad chunk magic bytes (`BSAC`) |
 | `fixtures/content/duplicate/` | Duplicate tile ID fixture (expected 1 error) |
 | `fixtures/content/invalid/` | Invalid tile + item fixture (expected 2 errors) |
 | `fixtures/content/missing_keys/` | Tile + item omitting required fields (expected 2 errors) |

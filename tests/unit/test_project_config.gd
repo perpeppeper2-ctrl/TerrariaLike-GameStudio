@@ -12,6 +12,8 @@ func test_project_settings(t) -> void:
 	t.check(ProjectSettings.has_setting("autoload/SettingsStore"), "SettingsStore autoload configured")
 	t.check(ProjectSettings.has_setting("autoload/ContentDB"), "ContentDB autoload configured")
 	t.check(ProjectSettings.has_setting("autoload/GameEvents"), "GameEvents autoload configured")
+	t.check(ProjectSettings.has_setting("autoload/SaveService"), "SaveService autoload configured")
+	t.eq(ProjectSettings.get_setting("application/config/version"), "0.3.0")
 
 
 func test_placeholder_image_and_chunk_renderer(t) -> void:

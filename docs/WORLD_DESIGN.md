@@ -1,6 +1,6 @@
 # World Design Specification — 1.0
 
-**Status:** Phase 1 design approved at the Phase 1 gate (2026-12-16). Nothing here is implemented; world generation code starts in Phase 3.
+**Status:** Phase 1 design approved at the Phase 1 gate (2026-12-16). Phase 3 implements the deterministic terrain baseline (`game/terrain/terrain_generator.gd`, `game/core/stable_hash.gd`, `game/chunks/chunk_streamer.gd`: Standard/Large sizes, boundaries, 4 surface biomes, depth bands, caves, bounded water/lava pockets, streaming load 3/unload 5). Ores, structures, skyreach islets, Hollow Deep arena, surface decor, liquid flow simulation, time/weather, and spawning remain Phase 4–5 work.
 
 ## 1. World model
 

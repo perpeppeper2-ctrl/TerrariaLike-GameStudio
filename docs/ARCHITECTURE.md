@@ -77,7 +77,7 @@ Exactly five autoloads, app-level only:
 
 Autoload order: `SettingsStore`, `ContentDB`, `GameEvents`, `SaveService`, `App`.
 
-**Phase 2 deviation (documented):** only the first three autoloads (`SettingsStore`, `ContentDB`, `GameEvents`) are registered now; `SaveService` and `App` are added with the save/app shell in Phase 3+. The five-autoload maximum and final order remain unchanged.
+**Phase 3 implementation note:** `SettingsStore`, `ContentDB`, `GameEvents`, and `SaveService` (first four of the five autoloads) are registered in `game/project.godot`; `App` remains for Phase 4+. `SaveService` reads `/root/ContentDB` and emits to `/root/GameEvents` only when `is_inside_tree()` is true so pure/standalone unit tests remain decoupled.
 
 Any additional singleton requires an architecture update and Lead approval. World/runtime systems (`WorldRuntime`, `AudioDirector`, `UIRouter`) are nodes owned by the active game scene, not autoloads.
 

@@ -1,6 +1,6 @@
 # Test Strategy and CI Plan — 1.0
 
-**Status:** Phase 1 plan approved. Phase 2 established the working headless runner (`tests/run_tests.gd`, 34 tests passing) and content validator start; remaining test levels and CI remain planned. No CI workflow is active. Tests are written with the code they verify.
+**Status:** Phase 1 plan approved. Phase 2 established the working headless runner (`tests/run_tests.gd`, 34 tests passing) and content validator; Phase 3 expanded unit/integration coverage to **62 tests (511,451 assertions across 13 files)** covering deterministic generation, chunk streaming, mining/placing interaction, and save/recovery/migration. Remaining Phase 4–8 test levels and CI remain planned; no CI workflow is active.
 
 ## 1. Principles
 

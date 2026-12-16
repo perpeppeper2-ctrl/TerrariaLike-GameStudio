@@ -14,7 +14,7 @@ func _initialize() -> void:
 	print("Content validation: tiles=%d items=%d errors=%d" % [tile_count, item_count, errors.size()])
 	for message: String in errors:
 		printerr("INVALID: " + message)
-	print("1.0 content minimum: NOT YET MET (Phase 2 subset only; full content is a Phase 5/7 gate)")
+	print("1.0 content minimum: NOT YET MET (Phase 3 subset only; full content is a Phase 5/7 gate)")
 	var failed := not errors.is_empty() or tile_count == 0 or item_count == 0
 	if failed:
 		printerr("Content validation FAILED")

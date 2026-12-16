@@ -12,5 +12,11 @@ solid = true
 hardness = 0.3
 required_tool = "pickaxe"
 required_tier = 0
+drops = Array[Dictionary]([{
+"chance": 1.0,
+"item_id": &"item.dirt_block",
+"max_count": 1,
+"min_count": 1
+}])
 tags = Array[String](["natural", "soil"])
 atlas_ref = &"tileset.placeholder"

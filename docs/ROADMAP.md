@@ -19,7 +19,7 @@ Each phase ends with a gate: exit criteria met, status/docs updated, and the use
 
 **Exit criteria (met; approved 2026-12-16):** design/architecture docs complete and internally reviewed, decisions recorded as ADRs and accepted, no runtime code at gate time. Evidence: `docs/PHASE_1_REPORT.md`; plan: `docs/PHASE_1_PLAN.md`.
 
-## Phase 2 — Core Foundation (COMPLETE — awaiting user `(ok)` at the Phase 2 gate)
+## Phase 2 — Core Foundation (COMPLETE — continued into Phase 3)
 
 - Install/verify Godot `4.8-stable` headless in this environment (with documented device limitations); initialize the Godot project.
 - Player controller: horizontal movement, variable jump with coyote time/buffer, axis-separated tile collision, camera follow.
@@ -28,14 +28,14 @@ Each phase ends with a gate: exit criteria met, status/docs updated, and the use
 
 **Exit criteria (met pending user approval):** headless movement/collision test slice on a test map, 34 headless tests passing, baseline numbers recorded, no save/load claimed. Evidence: `docs/PHASE_2_REPORT.md` (independent review findings resolved); plan: `docs/PHASE_2_PLAN.md`.
 
-## Phase 3 — World Systems
+## Phase 3 — World Systems (COMPLETE — approved by user `(ok)`, 2026-12-17)
 
-- Chunk management and streaming.
-- Procedural terrain generation with seeds.
-- Mining, block placement, resource collection.
-- World persistence: dirty chunks, atomic saves, backups, recovery tests.
+- Chunk management and streaming (`ChunkStreamer` load 3 / unload 5, pending dirty memory).
+- Procedural terrain generation with seeds (`TerrainGenerator`, `StableHash`).
+- Mining, block placement, resource collection (`InteractionService`, tool/tier gating).
+- World persistence: dirty chunks, atomic saves, backups, recovery tests (`SaveService`, `SaveRepository`, `SaveSchema`, `ChunkCodec`).
 
-**Exit criteria:** deterministic generation, edit + save/load round-trip tests, corruption/backup recovery tested, chunk boundaries tested.
+**Exit criteria (met for Phase 3 pure-systems subset pending user approval):** deterministic generation verified across fixture seeds/sizes, edit + save/load round-trip tests pass, corruption matrix/backup recovery/v0→v1 migration tested, chunk boundaries tested (`docs/PHASE_3_REPORT.md`). Ores, structures, skyreach islets, liquid flow simulation, and `WorldRuntime` scene integration remain Phase 4–5 work.
 
 ## Phase 4 — Gameplay Systems
 

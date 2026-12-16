@@ -1,0 +1,89 @@
+{
+  "player": {
+    "active_statuses": [],
+    "allocated_skills": {},
+    "discipline": "wayfarer",
+    "equipment_slots": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "hp": 85,
+    "inventory_slots": [
+      {
+        "count": 12,
+        "id": "item.dirt_block"
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "level": 1,
+    "lumen": 0,
+    "mana": 100,
+    "position": {
+      "x": 160.0,
+      "y": 320.0
+    },
+    "progression_flags": {},
+    "respawn_point": {},
+    "skill_points": 0,
+    "stamina": 100,
+    "velocity": {
+      "x": 55.0,
+      "y": -120.0
+    },
+    "xp": 0
+  },
+  "statistics": {},
+  "world": {
+    "boss_defeated": {},
+    "containers": {},
+    "crops": [],
+    "day": 4,
+    "discovered_shrines": [],
+    "notice_board": {},
+    "npc_states": {},
+    "quests": {},
+    "time_of_day_sec": 240.0,
+    "weather": {}
+  }
+}

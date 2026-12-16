@@ -12,5 +12,12 @@ solid = true
 hardness = 0.8
 required_tool = "pickaxe"
 required_tier = 0
+drops = Array[Dictionary]([{
+"chance": 1.0,
+"item_id": &"item.stone_block",
+"max_count": 1,
+"min_count": 1
+}])
+place_item_id = &"item.stone_block"
 tags = Array[String](["natural"])
 atlas_ref = &"tileset.placeholder"

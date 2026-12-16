@@ -51,6 +51,11 @@ func load_all(data_root: String = "res://data") -> PackedStringArray:
 			items[def.id] = def
 		else:
 			errors.append("%s: %s" % [def.resource_path, message])
+	for id: StringName in tiles:
+		var tile: TileDef = tiles[id]
+		var reference_error := _validate_tile_references(tile)
+		if not reference_error.is_empty():
+			errors.append("%s: %s" % [tile.resource_path, reference_error])
 	return errors
 
 
@@ -89,7 +94,55 @@ func validate_tile(def: Resource) -> String:
 		return "required_tier must be 0..4"
 	if tile.atlas_ref.is_empty():
 		return "missing atlas_ref"
+	for drop: Variant in tile.drops:
+		var drop_error := _validate_drop(drop)
+		if not drop_error.is_empty():
+			return drop_error
+	if not tile.place_item_id.is_empty() and not _matches(tile.place_item_id, "^item\\.[a-z][a-z0-9_]*$"):
+		return "invalid place_item_id '%s'" % tile.place_item_id
 	return ""
+
+
+func _validate_drop(raw: Variant) -> String:
+	if typeof(raw) != TYPE_DICTIONARY:
+		return "drop entry must be a dictionary"
+	var drop: Dictionary = raw
+	var item_id: Variant = drop.get("item_id")
+	if typeof(item_id) != TYPE_STRING and typeof(item_id) != TYPE_STRING_NAME:
+		return "drop item_id must be a string"
+	if not _matches(StringName(item_id), "^item\\.[a-z][a-z0-9_]*$"):
+		return "invalid drop item_id '%s'" % str(item_id)
+	var min_count: Variant = drop.get("min_count")
+	var max_count: Variant = drop.get("max_count")
+	if not _is_int_number(min_count) or not _is_int_number(max_count):
+		return "drop counts must be integers"
+	if int(min_count) < 1 or int(max_count) < int(min_count):
+		return "invalid drop count range"
+	var chance: Variant = drop.get("chance")
+	if typeof(chance) != TYPE_FLOAT and typeof(chance) != TYPE_INT:
+		return "drop chance must be numeric"
+	var chance_value := float(chance)
+	if is_nan(chance_value) or is_inf(chance_value) or chance_value < 0.0 or chance_value > 1.0:
+		return "drop chance must be 0..1"
+	return ""
+
+
+func _validate_tile_references(tile: TileDef) -> String:
+	for drop: Variant in tile.drops:
+		var item_id := StringName(str((drop as Dictionary).get("item_id")))
+		if not items.has(item_id):
+			return "drop references unknown item '%s'" % item_id
+	if not tile.place_item_id.is_empty() and not items.has(tile.place_item_id):
+		return "place_item_id references unknown item '%s'" % tile.place_item_id
+	return ""
+
+
+static func _is_int_number(value: Variant) -> bool:
+	if typeof(value) == TYPE_INT:
+		return true
+	if typeof(value) == TYPE_FLOAT:
+		return is_finite(value) and floor(value) == value
+	return false
 
 
 func validate_item(def: Resource) -> String:

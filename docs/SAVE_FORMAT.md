@@ -1,6 +1,6 @@
 # Save Format and Recovery Specification — 1.0
 
-**Status:** Phase 1 design approved at the Phase 1 gate (2026-12-16) and recorded in ADR-0004. No save code exists yet; implementation and tests start in Phase 3.
+**Status:** Phase 1 design approved at the Phase 1 gate (2026-12-16) and recorded in ADR-0004. Phase 3 implements the core 4-slot format, `USAC` zstd dirty-chunk codec, staging validation, atomic rotation, 2 backups, recovery, v0→v1 migration, and per-slot synchronous queuing (`game/save_system/*`, tested in `tests/unit/test_chunk_codec.gd` and `tests/unit/test_save_system.gd`). Autosave 300 s timers, worker-thread background encoding, and Android pause hooks remain Phase 6–8 work.
 
 ## 1. Goals and scope
 

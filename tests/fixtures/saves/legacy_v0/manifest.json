@@ -1,0 +1,27 @@
+{
+  "created_at_unix": 1700000000,
+  "dirty_chunks": [
+    {
+      "cx": 5,
+      "cy": 4,
+      "file": "chunks/c_5_4.bin",
+      "sha256": "f75a942b9add103ad747215c5e41dd224ca83e1862d5724fd1ac30b3f26810c9",
+      "size": 112
+    }
+  ],
+  "game_version": "0.2.0",
+  "generator_version": 1,
+  "mode": "survival",
+  "play_time_sec": 42.5,
+  "save_version": 0,
+  "state": {
+    "file": "state.json",
+    "sha256": "ca8cc4666cf6c023e56e4484a05d51e0fea9ae67d545dbfb13b080ebeb7c7e83",
+    "size": 1317
+  },
+  "updated_at_unix": 1700000100,
+  "world_height": 512,
+  "world_seed": "phase1-alpha",
+  "world_size": "standard",
+  "world_width": 2048
+}

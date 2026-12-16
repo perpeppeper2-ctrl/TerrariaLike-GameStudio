@@ -32,8 +32,34 @@ func create_chunk(chunk_coord: Vector2i) -> ChunkData:
 	return chunk
 
 
+func set_chunk(chunk: ChunkData) -> bool:
+	if chunk == null:
+		return false
+	var coord := Vector2i(chunk.tile_x, chunk.tile_y)
+	if not chunk_in_world(coord):
+		return false
+	chunks[coord] = chunk
+	return true
+
+
+func remove_chunk(chunk_coord: Vector2i) -> ChunkData:
+	var chunk: ChunkData = chunks.get(chunk_coord)
+	chunks.erase(chunk_coord)
+	return chunk
+
+
 func has_chunk(chunk_coord: Vector2i) -> bool:
 	return chunks.has(chunk_coord)
+
+
+func chunk_in_world(chunk_coord: Vector2i) -> bool:
+	if world_size == Vector2i.ZERO:
+		return true
+	if chunk_coord.x < 0 or chunk_coord.y < 0:
+		return false
+	var chunks_x := ceili(float(world_size.x) / CHUNK_SIZE)
+	var chunks_y := ceili(float(world_size.y) / CHUNK_SIZE)
+	return chunk_coord.x < chunks_x and chunk_coord.y < chunks_y
 
 
 func chunk_coord_of(pos: Vector2i) -> Vector2i:
@@ -128,17 +154,33 @@ func get_liquid(pos: Vector2i) -> StringName:
 	return chunk.get_liquid(local.x, local.y)
 
 
-func set_liquid(pos: Vector2i, liquid_id: StringName) -> EditResult:
+func get_liquid_level(pos: Vector2i) -> int:
+	var coord := chunk_coord_of(pos)
+	var chunk: ChunkData = chunks.get(coord)
+	if chunk == null:
+		return 0
+	var local := local_of(pos, coord)
+	return chunk.get_liquid_level(local.x, local.y)
+
+
+func set_liquid(pos: Vector2i, liquid_id: StringName, level: int = ChunkData.MAX_LIQUID_LEVEL) -> EditResult:
 	if not in_world_bounds(pos):
 		return EditResult.new(false, "out_of_bounds")
 	var coord := chunk_coord_of(pos)
 	var chunk: ChunkData = chunks.get(coord)
 	if chunk == null:
 		return EditResult.new(false, "chunk_not_loaded")
+	var resolved_level := 0
+	if liquid_id != ChunkData.NO_LIQUID:
+		if level < 1 or level > ChunkData.MAX_LIQUID_LEVEL:
+			return EditResult.new(false, "invalid_liquid_level")
+		resolved_level = level
 	var local := local_of(pos, coord)
-	if chunk.get_liquid(local.x, local.y) == liquid_id:
+	if chunk.get_liquid(local.x, local.y) == liquid_id \
+		and chunk.get_liquid_level(local.x, local.y) == resolved_level:
 		return EditResult.new(true)
-	chunk.set_liquid(local.x, local.y, liquid_id)
+	if not chunk.set_liquid(local.x, local.y, liquid_id, level):
+		return EditResult.new(false, "invalid_liquid_level")
 	chunk.mark_dirty()
 	return EditResult.new(true)
 
