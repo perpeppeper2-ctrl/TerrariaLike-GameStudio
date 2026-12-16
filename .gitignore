@@ -1,0 +1,39 @@
+# Godot 4
+.godot/
+*.translation
+export_presets.cfg
+*.tmp
+
+# Build outputs and packages
+build/
+dist/
+*.apk
+*.aab
+*.pck
+*.exe
+*.x86_64
+*.arm64
+*.dmg
+
+# Signing material and local secrets — never commit
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+keystore.properties
+local.properties
+.env
+.env.*
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+*.log
+
+# Godot import cache inside source folders
+**/.import/

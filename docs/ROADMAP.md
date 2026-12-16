@@ -1,0 +1,94 @@
+# Roadmap — Phases 0–9
+
+Each phase ends with a gate: exit criteria met, status/docs updated, and the user replies `(ok)` before the next phase starts. No phase may skip its gate; if a phase is skipped or reordered, the reason must be documented and approved.
+
+## Phase 0 — Project Initialization (COMPLETE, awaiting `(ok)`)
+
+- Inspect environment, tools, GitHub connection, and existing repository state.
+- Evaluate Godot 4 vs Unity; recommend an engine with technical justification.
+- Prepare local/public repository structure, license, contributor docs, agent definitions, skills, commands, and initial documentation.
+
+**Exit criteria:** environment/decision records written, repository initialized with Phase 0 bootstrap commit, docs reflect that no gameplay exists. See `docs/PHASE_0_REPORT.md`.
+
+## Phase 1 — Game Design & Architecture (NEXT — requires `(ok)`)
+
+- Finalize GDD: core loop, vertical-slice scope, progression, combat/crafting, content taxonomy, boss roster design approach.
+- Finalize technical specification, module architecture, data schemas, save schema, performance budgets, test strategy.
+- ADRs for language, data format, save format, input abstraction, multiplayer scope.
+- Define phase/milestone acceptance criteria and requirement traceability.
+
+**Exit criteria:** approved design/architecture docs, resolved or explicitly deferred open decisions, no runtime code. Plan: `docs/PHASE_1_PLAN.md`.
+
+## Phase 2 — Core Foundation
+
+- Install/verify Godot on the environment; initialize the Godot project.
+- Player controller: movement, jump, collision, camera.
+- Tile system foundation and basic world rendering.
+- Headless smoke tests and first CI-ready test command.
+
+**Exit criteria:** playable movement/collision on a test map, tests pass, performance baseline recorded, no save/load claimed yet.
+
+## Phase 3 — World Systems
+
+- Chunk management and streaming.
+- Procedural terrain generation with seeds.
+- Mining, block placement, resource collection.
+- World persistence: dirty chunks, atomic saves, backups, recovery tests.
+
+**Exit criteria:** deterministic generation, edit + save/load round-trip tests, corruption/backup recovery tested, chunk boundaries tested.
+
+## Phase 4 — Gameplay Systems
+
+- Inventory, item registry, stacking, hotbar, equipment.
+- Crafting recipes/workstations.
+- Combat: health, damage, hitboxes, basic enemies and drops.
+- Player progression foundation.
+
+**Exit criteria:** integration tests for gather → craft → equip → fight → loot, balance baseline, no placeholder logic presented as complete.
+
+## Phase 5 — World Content
+
+- Biomes, caves, structures, hazards, day/night/weather.
+- Enemy variety, spawn management, NPC foundation (schedules/trade).
+- Quests/events/living-world hooks as scoped for the release slice.
+- Multiplayer scope decision applied: if in current scope, foundation and loopback tests; if deferred, documented.
+
+**Exit criteria:** content data validated, biome generation tested, enemies/NPCs run within CPU budgets, scope matches approved GDD.
+
+## Phase 6 — UI and Presentation
+
+- Main/pause/settings menus, HUD, inventory/crafting/equipment/map UI.
+- Responsive touch controls, safe areas, keyboard/mouse/controller input.
+- Animation integration, audio system, VFX/lighting/weather polish.
+- Localization scaffolding (English/Thai at minimum) and accessibility options.
+
+**Exit criteria:** full UI flow tested on PC and Android sizes, input modes verified, accessibility settings work, audio/VFX budgets measured.
+
+## Phase 7 — Quality Assurance
+
+- Automated unit/integration/regression tests expanded and run.
+- Gameplay test passes, bug fixing, performance profiling and optimization.
+- Memory-leak/long-session checks, thermal/battery checks on Android, save recovery stress tests.
+- Record measured before/after results and device details.
+
+**Exit criteria:** no open blocker/critical bugs, acceptance criteria traceability passes, performance results measured (not assumed), known issues documented.
+
+## Phase 8 — Platform Support
+
+- PC export builds (Windows/Linux as agreed).
+- Android export/APK/AAB builds, signing via secure environment, install/run verification.
+- Input/UI adaptation across screen sizes/aspect ratios; performance verification on target hardware tiers.
+
+**Exit criteria:** successful installs and smoke tests on target platforms, package sizes/performance recorded, signing secrets excluded from git.
+
+## Phase 9 — Release Preparation
+
+- Release builds, versioning, changelog, documentation, license/dependency audit.
+- Final QA and known-issues list, GitHub release preparation.
+- Confirm no placeholder is presented as final, assets have provenance, backups/migrations tested.
+
+**Exit criteria:** release checklist complete, approval obtained, release artifacts reproducible/documented. Do not publish a release without approval.
+
+## Post-1.0 / expansion backlog
+
+These are part of the long-term vision but not automatically in the first release: full multiplayer/PvP/guilds, cloud save/marketplace, automation factories and power networks, vehicles/space exploration/space stations, multi-dimension/time travel, large-scale civilization/economy simulation, mod support, custom dungeon sharing, photo mode, replay, full 136-boss roster, console/controller-specific expansions. Scope for 1.0 is decided in Phase 1 and documented honestly.
