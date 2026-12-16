@@ -1,6 +1,6 @@
 # Phase 1 Implementation Plan — Game Design & Architecture
 
-**Status:** Complete — results and evidence in `docs/PHASE_1_REPORT.md`; awaiting user `(ok)` at the Phase 1 gate. Phase 1 produced design/architecture documentation and decisions only — no runtime game code. Phase 2 plan: `docs/PHASE_2_PLAN.md`.
+**Status:** Complete — approved by user `(ok)` at the Phase 1 gate (2026-12-16); results and evidence in `docs/PHASE_1_REPORT.md`. Phase 1 produced design/architecture documentation and decisions only — no runtime game code. Phase 2 plan: `docs/PHASE_2_PLAN.md`.
 
 ## Objectives
 

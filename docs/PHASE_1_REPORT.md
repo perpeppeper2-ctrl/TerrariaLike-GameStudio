@@ -1,7 +1,7 @@
 # Phase 1 Report — Game Design & Architecture
 
 **Date:** 2026-12-16
-**Phase status:** COMPLETE — awaiting user `(ok)` at the Phase 1 gate
+**Phase status:** COMPLETE — approved by user `(ok)` at the Phase 1 gate (2026-12-16)
 **Scope executed:** Finalized 1.0 game design, world design, technical architecture, data and save schemas, UI/UX, art/audio/VFX plans, test strategy, acceptance criteria, and ADR-0002–0007. No runtime game code, assets, tests, builds, or CI workflows were created.
 
 ## 1. Outcome summary

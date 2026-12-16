@@ -1,6 +1,6 @@
 # ADR-0006: 1.0 Release Scope and Multiplayer Deferral
 
-- **Status:** Proposed — pending Phase 1 gate (`(ok)`)
+- **Status:** Accepted — approved by user `(ok)` at the Phase 1 gate (2026-12-16)
 - **Date:** 2026-12-16
 - **Decision owner:** Game Director + Technical Architect
 - **Related:** `docs/GDD.md`, `docs/ROADMAP.md`, `docs/ACCEPTANCE_CRITERIA.md`, `docs/TECHNICAL_SPEC.md`

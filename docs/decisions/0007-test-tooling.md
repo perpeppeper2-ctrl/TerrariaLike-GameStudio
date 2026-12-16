@@ -1,6 +1,6 @@
 # ADR-0007: Test Tooling — Engine-Native Headless GDScript Runner
 
-- **Status:** Proposed — pending Phase 1 gate (`(ok)`)
+- **Status:** Accepted — approved by user `(ok)` at the Phase 1 gate (2026-12-16)
 - **Date:** 2026-12-16
 - **Decision owner:** QA Engineer + Technical Architect
 - **Related:** `docs/TEST_PLAN.md`, `docs/TECHNICAL_SPEC.md`, `docs/CODING_STANDARDS.md`

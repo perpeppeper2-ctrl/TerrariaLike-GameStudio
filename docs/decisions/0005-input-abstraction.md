@@ -1,6 +1,6 @@
 # ADR-0005: Input Abstraction — Device-Independent `InputIntent`
 
-- **Status:** Proposed — pending Phase 1 gate (`(ok)`)
+- **Status:** Accepted — approved by user `(ok)` at the Phase 1 gate (2026-12-16)
 - **Date:** 2026-12-16
 - **Decision owner:** Technical Architect + Gameplay Programmer
 - **Related:** `docs/UI_UX_SPEC.md`, `docs/ARCHITECTURE.md`, `docs/TECHNICAL_SPEC.md`

@@ -1,6 +1,6 @@
 # ADR-0004: Save Format and Recovery — JSON Metadata + Binary zstd Dirty Chunks
 
-- **Status:** Proposed — pending Phase 1 gate (`(ok)`)
+- **Status:** Accepted — approved by user `(ok)` at the Phase 1 gate (2026-12-16)
 - **Date:** 2026-12-16
 - **Decision owner:** Technical Architect
 - **Related:** `docs/SAVE_FORMAT.md`, `docs/TECHNICAL_SPEC.md`, `docs/ARCHITECTURE.md`

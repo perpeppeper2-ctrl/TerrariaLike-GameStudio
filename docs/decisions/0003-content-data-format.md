@@ -1,6 +1,6 @@
 # ADR-0003: Content Data Format — Typed Godot `.tres` Resources with Stable IDs
 
-- **Status:** Proposed — pending Phase 1 gate (`(ok)`)
+- **Status:** Accepted — approved by user `(ok)` at the Phase 1 gate (2026-12-16)
 - **Date:** 2026-12-16
 - **Decision owner:** Technical Architect
 - **Related:** `docs/DATA_SCHEMAS.md`, `docs/ARCHITECTURE.md`, `docs/TECHNICAL_SPEC.md`, `docs/CODING_STANDARDS.md`

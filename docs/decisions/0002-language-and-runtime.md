@@ -1,6 +1,6 @@
 # ADR-0002: Language and Runtime — Typed GDScript on Godot Non-Mono
 
-- **Status:** Proposed — pending Phase 1 gate (`(ok)`)
+- **Status:** Accepted — approved by user `(ok)` at the Phase 1 gate (2026-12-16)
 - **Date:** 2026-12-16
 - **Decision owner:** Technical Architect
 - **Related:** ADR-0001, `docs/ARCHITECTURE.md`, `docs/TECHNICAL_SPEC.md`, `docs/CODING_STANDARDS.md`

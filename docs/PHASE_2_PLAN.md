@@ -1,6 +1,6 @@
 # Phase 2 Implementation Plan — Core Foundation
 
-**Status:** Proposed — **NOT STARTED**. Requires user `(ok)` after the Phase 1 gate. This plan is written now only as a gate deliverable.
+**Status:** In progress — started 2026-12-16 after user `(ok)` at the Phase 1 gate.
 
 ## Objectives
 
