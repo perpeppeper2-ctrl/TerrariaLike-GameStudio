@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_2qd4u"]
+
+[resource]
+script = ExtResource("1_2qd4u")
+id = &"recipe.barkbound_bow"
+schema_version = 1
+name_key = "recipe.barkbound_bow.name"
+station_id = &"station.workbench"
+inputs = Array[Dictionary]([{
+"count": 3,
+"item_id": &"item.wood_block"
+}, {
+"count": 2,
+"item_id": &"item.stone_block"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.barkbound_bow"
+}])
+category = "weapons"
+sort_order = 130

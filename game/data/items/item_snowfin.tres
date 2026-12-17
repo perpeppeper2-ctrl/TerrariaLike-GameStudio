@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_hoo7w"]
+
+[resource]
+script = ExtResource("1_hoo7w")
+id = &"item.snowfin"
+schema_version = 1
+name_key = "item.snowfin.name"
+description_key = "item.snowfin.description"
+category = "fish"
+max_stack = 200
+value = 14

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_ovnob"]
+
+[resource]
+script = ExtResource("1_ovnob")
+id = &"recipe.healing_potion"
+schema_version = 1
+name_key = "recipe.healing_potion.name"
+station_id = &"station.alchemy_table"
+inputs = Array[Dictionary]([{
+"count": 2,
+"item_id": &"item.glowcap"
+}, {
+"count": 1,
+"item_id": &"item.sunroot"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.healing_potion"
+}])
+category = "alchemy"
+sort_order = 239

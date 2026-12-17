@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_c6khd"]
+
+[resource]
+script = ExtResource("1_c6khd")
+id = &"recipe.cindersteel_chest"
+schema_version = 1
+name_key = "recipe.cindersteel_chest.name"
+station_id = &"station.cinder_forge"
+inputs = Array[Dictionary]([{
+"count": 3,
+"item_id": &"item.cindersteel_bar"
+}, {
+"count": 2,
+"item_id": &"item.ember_ore"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.cindersteel_chest"
+}])
+category = "armor"
+sort_order = 160

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_i822e"]
+
+[resource]
+script = ExtResource("1_i822e")
+id = &"item.sunforge"
+schema_version = 1
+name_key = "item.sunforge.name"
+description_key = "item.sunforge.description"
+category = "placeable"
+max_stack = 200
+value = 45
+placeable_data = {
+"tile_id": &"tile.sunforge"
+}

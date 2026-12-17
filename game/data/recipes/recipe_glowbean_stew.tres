@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_3fbr1"]
+
+[resource]
+script = ExtResource("1_3fbr1")
+id = &"recipe.glowbean_stew"
+schema_version = 1
+name_key = "recipe.glowbean_stew.name"
+station_id = &"station.campfire"
+inputs = Array[Dictionary]([{
+"count": 2,
+"item_id": &"item.glowbean"
+}, {
+"count": 1,
+"item_id": &"item.glowcap"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.glowbean_stew"
+}])
+category = "cooking"
+sort_order = 203

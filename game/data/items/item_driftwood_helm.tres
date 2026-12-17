@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_772yi"]
+
+[resource]
+script = ExtResource("1_772yi")
+id = &"item.driftwood_helm"
+schema_version = 1
+name_key = "item.driftwood_helm.name"
+description_key = "item.driftwood_helm.description"
+category = "armor"
+max_stack = 1
+value = 22
+armor_data = {
+"defense": 1,
+"equip_slot": "head",
+"set_id": &"set.driftwood"
+}

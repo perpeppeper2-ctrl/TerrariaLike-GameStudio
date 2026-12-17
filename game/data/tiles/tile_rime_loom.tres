@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TileDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/tile_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"tile.rime_loom"
+schema_version = 1
+name_key = "tile.rime_loom.name"
+kind = "station"
+solid = false
+collision_shape = "none"
+blocks_light = false
+hardness = 0.8
+required_tool = "hammer"
+required_tier = 0
+drops = Array[Dictionary]([{"chance": 1.0, "item_id": &"item.rime_loom", "max_count": 1, "min_count": 1}])
+place_item_id = &"item.rime_loom"
+station_id = &"station.rime_loom"
+interact_action = &"craft"
+tags = Array[String](["station"])
+atlas_ref = &"tileset.placeholder"

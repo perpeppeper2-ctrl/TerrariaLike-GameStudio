@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_ld360"]
+
+[resource]
+script = ExtResource("1_ld360")
+id = &"item.glowbean_seed"
+schema_version = 1
+name_key = "item.glowbean_seed.name"
+description_key = "item.glowbean_seed.description"
+category = "seed"
+max_stack = 200
+value = 4
+tags = Array[String](["seed"])
+seed_data = {
+"crop_id": &"crop.glowbean"
+}

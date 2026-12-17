@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TelegraphDef" format=3]
+
+[ext_resource type="Script" path="res://combat/telegraph_def.gd" id="1_np6pr"]
+
+[resource]
+script = ExtResource("1_np6pr")
+id = &"telegraph.enemy_cactid"
+schema_version = 1
+vfx_id = &"vfx.enemy_cactid"
+sfx_id = &"sfx.enemy_cactid"
+shape = "circle"
+length_px = 36.0
+width_px = 36.0

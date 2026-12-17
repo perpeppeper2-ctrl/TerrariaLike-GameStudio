@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_fma6n"]
+
+[resource]
+script = ExtResource("1_fma6n")
+id = &"recipe.sunbask_mantle"
+schema_version = 1
+name_key = "recipe.sunbask_mantle.name"
+station_id = &"station.sunforge"
+inputs = Array[Dictionary]([{
+"count": 2,
+"item_id": &"item.sunbrass_bar"
+}, {
+"count": 2,
+"item_id": &"item.sand_block"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.sunbask_mantle"
+}])
+category = "armor"
+sort_order = 186

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://npc/npc_def.gd" id="1_frl0a"]
+
+[resource]
+script = ExtResource("1_frl0a")
+id = &"npc.bryn"
+schema_version = 1
+name_key = "npc.bryn.name"
+role = "blacksmith"
+cabin_id = &"cabin.sunscar_2"
+cabin_biome_id = &"biome.sunscar_desert"
+recruit_dialogue_keys = Array[String](["npc.bryn.recruit.0", "npc.bryn.recruit.1"])
+side_quest_id = &"quest.side_bryn_ore"
+dialogue_keys = {
+"greeting_boss": "npc.bryn.dialogue.greeting_boss",
+"greeting_day": "npc.bryn.dialogue.greeting_day",
+"greeting_night": "npc.bryn.dialogue.greeting_night",
+"greeting_rain": "npc.bryn.dialogue.greeting_rain"
+}
+shop_entries = Array[Dictionary]([{
+"buy_price": 18,
+"item_id": &"item.driftwood_pickaxe",
+"stock": 4
+}, {
+"buy_price": 60,
+"item_id": &"item.barkbound_sword",
+"stock": 5
+}, {
+"buy_price": 50,
+"item_id": &"item.barkbound_helm",
+"stock": 5
+}, {
+"buy_price": 70,
+"item_id": &"item.barkbound_chest",
+"stock": 5
+}, {
+"buy_price": 5,
+"item_id": &"item.stone_block",
+"stock": 30
+}])
+tags = Array[String](["npc", "blacksmith"])

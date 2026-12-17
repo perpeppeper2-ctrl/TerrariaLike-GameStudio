@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://npc/npc_def.gd" id="1_ad2de"]
+
+[resource]
+script = ExtResource("1_ad2de")
+id = &"npc.orin"
+schema_version = 1
+name_key = "npc.orin.name"
+role = "botanist"
+cabin_id = &"cabin.verdant_2"
+cabin_biome_id = &"biome.verdant_woods"
+recruit_dialogue_keys = Array[String](["npc.orin.recruit.0", "npc.orin.recruit.1"])
+side_quest_id = &"quest.side_orin_harvest"
+dialogue_keys = {
+"greeting_boss": "npc.orin.dialogue.greeting_boss",
+"greeting_day": "npc.orin.dialogue.greeting_day",
+"greeting_night": "npc.orin.dialogue.greeting_night",
+"greeting_rain": "npc.orin.dialogue.greeting_rain"
+}
+shop_entries = Array[Dictionary]([{
+"buy_price": 4,
+"item_id": &"item.sunroot_seed",
+"stock": 20
+}, {
+"buy_price": 6,
+"item_id": &"item.glowbean_seed",
+"stock": 20
+}, {
+"buy_price": 6,
+"item_id": &"item.frostberry_seed",
+"stock": 20
+}, {
+"buy_price": 8,
+"item_id": &"item.emberpepper_seed",
+"stock": 20
+}, {
+"buy_price": 14,
+"item_id": &"item.planter_box",
+"stock": 10
+}, {
+"buy_price": 3,
+"item_id": &"item.moss_fiber",
+"stock": 30
+}])
+tags = Array[String](["npc", "botanist"])

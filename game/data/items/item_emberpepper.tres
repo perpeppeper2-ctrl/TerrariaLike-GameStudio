@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_ouakb"]
+
+[resource]
+script = ExtResource("1_ouakb")
+id = &"item.emberpepper"
+schema_version = 1
+name_key = "item.emberpepper.name"
+description_key = "item.emberpepper.description"
+category = "material"
+max_stack = 200
+value = 14

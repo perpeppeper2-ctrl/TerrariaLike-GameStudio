@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_es3ri"]
+
+[resource]
+script = ExtResource("1_es3ri")
+id = &"item.barkbound_bow"
+schema_version = 1
+name_key = "item.barkbound_bow.name"
+description_key = "item.barkbound_bow.description"
+category = "weapon"
+max_stack = 1
+rarity = "uncommon"
+value = 65
+weapon_data = {
+"active_sec": 0.15,
+"attack_kind": "projectile",
+"damage": 14,
+"damage_type": "physical",
+"discipline": "wayfarer",
+"knockback": 110.0,
+"reach_px": 220.0,
+"recovery_sec": 0.2,
+"resource": "stamina",
+"resource_cost": 6.0,
+"speed_px_s": 360.0,
+"windup_sec": 0.13999999999999999
+}

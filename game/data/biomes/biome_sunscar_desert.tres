@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BiomeDef" format=3]
+
+[ext_resource type="Script" path="res://world/biome_def.gd" id="1_08v2j"]
+
+[resource]
+script = ExtResource("1_08v2j")
+id = &"biome.sunscar_desert"
+schema_version = 1
+name_key = "biome.sunscar_desert.name"
+layer = "surface"
+surface_tile_id = &"tile.sand"
+subsurface_tile_id = &"tile.sand"
+stone_tile_id = &"tile.stone"
+decor_ids = Array[StringName]([&"tile.torch"])
+water_fish_table_id = &"fish_table.sunscar"
+enemy_spawn_entries = Array[Dictionary]([{
+"enemy_id": &"enemy.sandskitter",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 10.0
+}, {
+"enemy_id": &"enemy.cactid",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 5.0
+}, {
+"enemy_id": &"enemy.glasswing",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 5.0
+}, {
+"enemy_id": &"enemy.dune_marauder",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 5.0
+}])
+music_id = &"music.biome.sunscar"
+ambience_id = &"ambience.sunscar_desert"
+weather_ids = Array[StringName]([&"weather.clear_sunscar", &"weather.sandstorm"])
+surface_color = Color(0.83, 0.68, 0.35, 1)
+parallax_ref = &"parallax.sunscar_desert"
+tags = Array[String](["surface"])

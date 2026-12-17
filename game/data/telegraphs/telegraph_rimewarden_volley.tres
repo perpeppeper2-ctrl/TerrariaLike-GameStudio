@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TelegraphDef" format=3]
+
+[ext_resource type="Script" path="res://combat/telegraph_def.gd" id="1_n5dea"]
+
+[resource]
+script = ExtResource("1_n5dea")
+id = &"telegraph.rimewarden_volley"
+schema_version = 1
+vfx_id = &"vfx.rimewarden_volley"
+sfx_id = &"sfx.rimewarden_volley"
+shape = "line"
+length_px = 208.0
+width_px = 28.0

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://player/skill_def.gd" id="1_ubcay"]
+
+[resource]
+script = ExtResource("1_ubcay")
+id = &"skill.arcanist_arcane_ward"
+schema_version = 1
+name_key = "skill.arcanist_arcane_ward.name"
+description_key = "skill.arcanist_arcane_ward.description"
+discipline = "arcanist"
+tier = 2
+node_index = 0
+max_rank = 3
+prerequisites = Array[StringName]([&"skill.arcanist_mana_well"])
+kind = "active"
+cooldown_sec = 10.0
+resource = "mana"
+resource_cost = 14
+effects = {
+"power_per_rank": 3
+}

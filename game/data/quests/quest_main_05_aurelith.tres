@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_def.gd" id="1_qw4ca"]
+
+[resource]
+script = ExtResource("1_qw4ca")
+id = &"quest.main_05_aurelith"
+schema_version = 1
+title_key = "quest.main_05_aurelith.title"
+description_key = "quest.main_05_aurelith.description"
+kind = "main"
+chapter = 5
+objectives = Array[Dictionary]([{
+"count": 1,
+"description_key": "quest.main_05_aurelith.objective.0",
+"target_id": &"biome.hollow_deep",
+"type": "reach"
+}, {
+"count": 1,
+"description_key": "quest.main_05_aurelith.objective.1",
+"target_id": &"recipe.hollowforged_sword",
+"type": "craft"
+}, {
+"count": 1,
+"description_key": "quest.main_05_aurelith.objective.2",
+"target_id": &"boss.aurelith",
+"type": "kill"
+}])
+rewards = Array[Dictionary]([{
+"amount": 400,
+"type": "lumen"
+}, {
+"amount": 320,
+"type": "xp"
+}])
+prerequisites = Array[StringName]([&"quest.main_04_frost_and_cinder"])
+available_from = "auto"
+sort_order = 5

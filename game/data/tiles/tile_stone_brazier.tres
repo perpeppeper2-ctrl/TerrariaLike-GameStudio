@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="TileDef" format=3]
+
+[ext_resource type="Script" path="res://world/tile_def.gd" id="1_85ai1"]
+
+[resource]
+script = ExtResource("1_85ai1")
+id = &"tile.stone_brazier"
+schema_version = 1
+name_key = "tile.stone_brazier.name"
+kind = "furniture"
+solid = false
+collision_shape = "none"
+blocks_light = false
+hardness = 0.5
+required_tool = "hammer"
+required_tier = 0
+drops = Array[Dictionary]([{
+"chance": 1.0,
+"item_id": &"item.stone_brazier",
+"max_count": 1,
+"min_count": 1
+}])
+place_item_id = &"item.stone_brazier"
+light_emission = 12
+tags = Array[String](["light", "brazier"])
+atlas_ref = &"tileset.placeholder"

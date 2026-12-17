@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="BossDef" format=3]
+
+[ext_resource type="Script" path="res://enemies/boss_def.gd" id="1_y0qjl"]
+
+[resource]
+script = ExtResource("1_y0qjl")
+id = &"boss.aurelith"
+schema_version = 1
+name_key = "boss.aurelith.name"
+biomes = Array[StringName]([&"biome.hollow_deep"])
+threat_tier = 4
+difficulty = 4
+max_hp = 980
+defense = 14
+move_speed = 54.0
+hurtbox = Vector2(32, 32)
+behavior_id = &"boss_basic"
+attacks = Array[Dictionary]([{
+"active_sec": 0.2,
+"cooldown_sec": 2.0,
+"damage": 30,
+"damage_type": "physical",
+"id": &"atk.aurelith_0",
+"knockback": 160.0,
+"range": 64.0,
+"recovery_sec": 0.35,
+"telegraph_id": &"telegraph.aurelith_slash",
+"windup_sec": 0.5
+}, {
+"active_sec": 0.2,
+"cooldown_sec": 2.0,
+"damage": 34,
+"damage_type": "arcane",
+"id": &"atk.aurelith_1",
+"knockback": 160.0,
+"range": 64.0,
+"recovery_sec": 0.35,
+"telegraph_id": &"telegraph.aurelith_echo",
+"windup_sec": 0.5
+}])
+loot_table_id = &"loot.aurelith"
+xp_override = 1000
+phases = Array[Dictionary]([{
+"banner_key": "boss.aurelith.phase_0.banner",
+"behavior_ids": [&"boss_phase_0"],
+"invulnerable": false,
+"threshold": 1.0
+}, {
+"banner_key": "boss.aurelith.phase_1.banner",
+"behavior_ids": [&"boss_phase_1"],
+"invulnerable": false,
+"threshold": 0.66
+}, {
+"banner_key": "boss.aurelith.phase_2.banner",
+"behavior_ids": [&"boss_phase_2"],
+"invulnerable": false,
+"threshold": 0.33
+}])
+arena_kind = "hollow_vault"
+intro_key = "boss.aurelith.intro"
+defeat_flag = &"flag.boss.aurelith_defeated"
+rewards = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.hollow_crown"
+}, {
+"count": 1,
+"item_id": &"item.aurelith_legend"
+}])
+music_id = &"music.boss.aurelith"
+max_adds = 4

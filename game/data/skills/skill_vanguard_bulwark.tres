@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://player/skill_def.gd" id="1_fabn1"]
+
+[resource]
+script = ExtResource("1_fabn1")
+id = &"skill.vanguard_bulwark"
+schema_version = 1
+name_key = "skill.vanguard_bulwark.name"
+description_key = "skill.vanguard_bulwark.description"
+discipline = "vanguard"
+tier = 2
+node_index = 1
+max_rank = 3
+prerequisites = Array[StringName]([&"skill.vanguard_cleave"])
+kind = "passive"
+effects = {
+"power_per_rank": 3
+}

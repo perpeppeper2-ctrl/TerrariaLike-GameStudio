@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="TileDef" format=3]
+
+[ext_resource type="Script" path="res://world/tile_def.gd" id="1_g3ahc"]
+
+[resource]
+script = ExtResource("1_g3ahc")
+id = &"tile.glass_window"
+schema_version = 1
+name_key = "tile.glass_window.name"
+kind = "decor"
+solid = false
+collision_shape = "none"
+blocks_light = false
+hardness = 0.2
+required_tool = "none"
+required_tier = 0
+drops = Array[Dictionary]([{
+"chance": 1.0,
+"item_id": &"item.glass_window",
+"max_count": 1,
+"min_count": 1
+}])
+place_item_id = &"item.glass_window"
+tags = Array[String](["window"])
+atlas_ref = &"tileset.placeholder"

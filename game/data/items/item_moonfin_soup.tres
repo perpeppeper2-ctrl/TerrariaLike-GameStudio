@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_ij05k"]
+
+[resource]
+script = ExtResource("1_ij05k")
+id = &"item.moonfin_soup"
+schema_version = 1
+name_key = "item.moonfin_soup.name"
+description_key = "item.moonfin_soup.description"
+category = "consumable"
+max_stack = 200
+value = 26
+tags = Array[String](["meal"])
+consumable_data = {
+"cooldown_group": "none",
+"cooldown_sec": 0.0,
+"effect_id": &"status.well_fed_moonfin_soup",
+"heal_hp": 36,
+"restore_mana": 20
+}

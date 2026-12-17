@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_77kgi"]
+
+[resource]
+script = ExtResource("1_77kgi")
+id = &"recipe.dirt_wall"
+schema_version = 1
+name_key = "recipe.dirt_wall.name"
+station_id = &"station.workbench"
+inputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.dirt_block"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.dirt_wall"
+}])
+category = "building"
+sort_order = 75

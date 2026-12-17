@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://npc/npc_def.gd" id="1_spffg"]
+
+[resource]
+script = ExtResource("1_spffg")
+id = &"npc.marlow"
+schema_version = 1
+name_key = "npc.marlow.name"
+role = "innkeeper"
+cabin_id = &"cabin.verdant_1"
+cabin_biome_id = &"biome.verdant_woods"
+recruit_dialogue_keys = Array[String](["npc.marlow.recruit.0", "npc.marlow.recruit.1"])
+side_quest_id = &"quest.side_marlow_meals"
+dialogue_keys = {
+"greeting_boss": "npc.marlow.dialogue.greeting_boss",
+"greeting_day": "npc.marlow.dialogue.greeting_day",
+"greeting_night": "npc.marlow.dialogue.greeting_night",
+"greeting_rain": "npc.marlow.dialogue.greeting_rain"
+}
+shop_entries = Array[Dictionary]([{
+"buy_price": 8,
+"item_id": &"item.trail_rations",
+"stock": 12
+}, {
+"buy_price": 10,
+"item_id": &"item.grilled_skipper",
+"stock": 10
+}, {
+"buy_price": 4,
+"item_id": &"item.sunroot_seed",
+"stock": 20
+}, {
+"buy_price": 12,
+"item_id": &"item.campfire",
+"stock": 8
+}, {
+"buy_price": 4,
+"item_id": &"item.torch",
+"stock": 20
+}])
+tags = Array[String](["npc", "innkeeper"])

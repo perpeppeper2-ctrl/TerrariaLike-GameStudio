@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_ilbs2"]
+
+[resource]
+script = ExtResource("1_ilbs2")
+id = &"item.stone_brazier"
+schema_version = 1
+name_key = "item.stone_brazier.name"
+description_key = "item.stone_brazier.description"
+category = "placeable"
+max_stack = 200
+value = 16
+tags = Array[String](["furniture"])
+placeable_data = {
+"tile_id": &"tile.stone_brazier"
+}

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_def.gd" id="1_boxcd"]
+
+[resource]
+script = ExtResource("1_boxcd")
+id = &"quest.notice_cook_meal"
+schema_version = 1
+title_key = "quest.notice_cook_meal.title"
+description_key = "quest.notice_cook_meal.description"
+kind = "notice"
+objectives = Array[Dictionary]([{
+"count": 1,
+"description_key": "quest.notice_cook_meal.objective.0",
+"target_id": &"recipe.trail_rations",
+"type": "craft"
+}])
+rewards = Array[Dictionary]([{
+"amount": 30,
+"type": "lumen"
+}, {
+"amount": 20,
+"type": "xp"
+}])
+repeatable = true
+available_from = "board"
+sort_order = 22

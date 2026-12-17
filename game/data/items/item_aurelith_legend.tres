@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_lvfxt"]
+
+[resource]
+script = ExtResource("1_lvfxt")
+id = &"item.aurelith_legend"
+schema_version = 1
+name_key = "item.aurelith_legend.name"
+description_key = "item.aurelith_legend.description"
+category = "weapon"
+max_stack = 1
+rarity = "legendary"
+value = 400
+weapon_data = {
+"active_sec": 0.16,
+"attack_kind": "melee_arc",
+"damage": 46,
+"damage_type": "arcane",
+"discipline": "vanguard",
+"knockback": 150.0,
+"reach_px": 44.0,
+"recovery_sec": 0.22,
+"resource": "stamina",
+"resource_cost": 10.0,
+"speed_px_s": 0.0,
+"windup_sec": 0.18
+}

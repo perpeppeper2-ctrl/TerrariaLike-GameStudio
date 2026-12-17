@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TelegraphDef" format=3]
+
+[ext_resource type="Script" path="res://combat/telegraph_def.gd" id="1_gioei"]
+
+[resource]
+script = ExtResource("1_gioei")
+id = &"telegraph.enemy_glacier_crab"
+schema_version = 1
+vfx_id = &"vfx.enemy_glacier_crab"
+sfx_id = &"sfx.enemy_glacier_crab"
+shape = "circle"
+length_px = 36.0
+width_px = 36.0

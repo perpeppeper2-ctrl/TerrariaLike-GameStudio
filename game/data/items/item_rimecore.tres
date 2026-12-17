@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_52pog"]
+
+[resource]
+script = ExtResource("1_52pog")
+id = &"item.rimecore"
+schema_version = 1
+name_key = "item.rimecore.name"
+description_key = "item.rimecore.description"
+category = "accessory"
+max_stack = 1
+rarity = "rare"
+value = 220
+accessory_data = {
+"effects": {
+"cold_immune": true,
+"health_regen_per_sec": 0.5,
+"knockback_resist_pct": 0.0,
+"move_speed_pct": 0.0
+}
+}

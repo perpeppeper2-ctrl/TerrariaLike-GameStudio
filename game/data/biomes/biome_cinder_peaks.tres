@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="BiomeDef" format=3]
+
+[ext_resource type="Script" path="res://world/biome_def.gd" id="1_fk7ab"]
+
+[resource]
+script = ExtResource("1_fk7ab")
+id = &"biome.cinder_peaks"
+schema_version = 1
+name_key = "biome.cinder_peaks.name"
+layer = "surface"
+surface_tile_id = &"tile.ash"
+subsurface_tile_id = &"tile.ash"
+stone_tile_id = &"tile.basalt"
+decor_ids = Array[StringName]([&"tile.ember_vent", &"tile.torch"])
+enemy_spawn_entries = Array[Dictionary]([{
+"enemy_id": &"enemy.cinder_imp",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 10.0
+}, {
+"enemy_id": &"enemy.magma_tortoise",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 5.0
+}, {
+"enemy_id": &"enemy.ash_wraith",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 5.0
+}, {
+"enemy_id": &"enemy.obsidian_hound",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 5.0
+}])
+music_id = &"music.biome.cinder"
+ambience_id = &"ambience.cinder_peaks"
+weather_ids = Array[StringName]([&"weather.clear_cinder", &"weather.ashfall"])
+surface_color = Color(0.42, 0.2, 0.24, 1)
+parallax_ref = &"parallax.cinder_peaks"
+tags = Array[String](["surface", "heat"])

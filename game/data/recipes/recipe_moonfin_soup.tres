@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_lemx7"]
+
+[resource]
+script = ExtResource("1_lemx7")
+id = &"recipe.moonfin_soup"
+schema_version = 1
+name_key = "recipe.moonfin_soup.name"
+station_id = &"station.campfire"
+inputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.moonfin"
+}, {
+"count": 1,
+"item_id": &"item.glow_moss"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.moonfin_soup"
+}])
+category = "cooking"
+sort_order = 206

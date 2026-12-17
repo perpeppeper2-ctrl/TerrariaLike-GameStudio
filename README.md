@@ -11,9 +11,9 @@ An original 2D pixel-art sandbox survival, crafting, building, exploration, and 
 - **Phase 2 (Core Foundation): COMPLETE — continued into Phase 3.** Evidence in [`docs/PHASE_2_REPORT.md`](docs/PHASE_2_REPORT.md).
 - **Phase 3 (World Systems): COMPLETE — approved by user `(ok)` (2026-12-17).** Evidence in [`docs/PHASE_3_REPORT.md`](docs/PHASE_3_REPORT.md).
 - **Phase 4 (Gameplay Systems): COMPLETE — approved by user `(ok)` (2026-12-17).** Evidence in [`docs/PHASE_4_REPORT.md`](docs/PHASE_4_REPORT.md).
-- **Phase 5 (World Content): IN PROGRESS.** Biomes, ores, structures, skyreach, time/weather, spawning, 20 enemies, 5 bosses, 6 NPCs, quests, crops/fish, ≥50 recipes.
-- **Playable build:** no exported/release build and no display-verified gameplay yet. The Godot `4.8-stable` project in `game/` boots headless into a minimal movement/collision test map with placeholder art, and includes Phase 3 pure world systems and Phase 4 pure gameplay systems (`InventoryContainer`, `EquipmentState`, `CraftingService`, `DamageResolver`/`HealthComponent`/`HazardSystem`, `EnemyRuntime`/`LootTableDef`, `PlayerProgression`). `WorldRuntime` scene wiring, UI, and full 1.0 content counts remain Phase 5–6 work.
-- **Tests:** 71 headless unit tests (511,699 assertions across 17 files) pass via the engine-native runner; see [`docs/PHASE_4_REPORT.md`](docs/PHASE_4_REPORT.md) for exact commands and environment limits.
+- **Phase 5 (World Content): COMPLETE — pending user gate review (2026-12-17).** Evidence in [`docs/PHASE_5_REPORT.md`](docs/PHASE_5_REPORT.md).
+- **Playable build:** no exported/release build and no display-verified gameplay yet. The Godot `4.8-stable` project in `game/` boots headless into a minimal movement/collision test map with placeholder art. It includes Phase 3 pure world systems, Phase 4 pure gameplay systems (`InventoryContainer`, `EquipmentState`, `CraftingService`, `DamageResolver`/`HealthComponent`/`HazardSystem`, `EnemyRuntime`/`LootTableDef`, `PlayerProgression`), and Phase 5 world content + simulation modules (`TimeWeather`, `SpawnDirector`, `LiquidSimulator`, `HousingValidator`, `CropSystem`, `FishingSystem`, `BossRuntime`, `NpcRuntime`, `TradeService`, `QuestLog`, `WorldStructures`) with the complete 1.0 `.tres` content dataset (`tiles=42 walls=4 items=141 recipes=99 statuses=15 skills=18 biomes=5 weather=10 enemies=20 bosses=5 loot=25 npcs=6 quests=17 crops=4 fish_tables=4`; validator `errors=0 min_errors=0`, 30 telegraphs). `WorldRuntime` scene wiring, UI, rendering/display verification, worker-thread chunk generation, and PC/Android exports remain Phase 6–8 work.
+- **Tests:** 92 headless unit tests (540,266 assertions across 22 files) pass via the engine-native runner; see [`docs/PHASE_5_REPORT.md`](docs/PHASE_5_REPORT.md) for exact commands, measurements, and environment limits.
 
 Nothing in this repository should be read as implemented gameplay unless it exists in `game/` and has passing tests.
 
@@ -28,6 +28,7 @@ godot --headless --path game --import                          # once per checko
 godot --headless --path game --script ../tests/run_tests.gd    # tests → exit 0 on pass
 godot --headless --path game --script ../tools/validate_content.gd
 godot --headless --path game --script ../tools/benchmark_baseline.gd
+godot --headless --path game --script ../tools/benchmark_phase5.gd
 godot --headless --path game --fixed-fps 60 --quit-after 600   # boot smoke
 ```
 
@@ -50,7 +51,7 @@ TerrariaLike-GameStudio/
 ├── .opencode/                # OpenCode V2 agents, skills, and commands
 ├── docs/                     # Design, architecture, roadmap, workflow, decisions
 │   └── decisions/            # ADR-0001 … ADR-0007
-├── game/                     # Godot 4.8 project (Phase 2 headless foundation)
+├── game/                     # Godot 4.8 project (Phase 5 headless world content/simulation + data)
 ├── tests/                    # Headless runner, unit tests, fixtures (Phase 2+)
 ├── tools/                    # Content validator and baseline benchmark (Phase 2+)
 └── .github/                  # Issue/PR templates and future CI (no active workflow yet)
@@ -83,6 +84,8 @@ TerrariaLike-GameStudio/
 | [`docs/PHASE_2_REPORT.md`](docs/PHASE_2_REPORT.md) | Phase 2 results, commands, baseline numbers, limitations |
 | [`docs/PHASE_3_REPORT.md`](docs/PHASE_3_REPORT.md) | Phase 3 results, commands, review findings, limitations |
 | [`docs/PHASE_4_REPORT.md`](docs/PHASE_4_REPORT.md) | Phase 4 results, commands, balance baseline, review findings, limitations |
+| [`docs/PHASE_5_PLAN.md`](docs/PHASE_5_PLAN.md) | Phase 5 world-content plan |
+| [`docs/PHASE_5_REPORT.md`](docs/PHASE_5_REPORT.md) | Phase 5 results, commands, headless CPU measurements, review findings, limitations |
 | [`docs/PHASE_0_REPORT.md`](docs/PHASE_0_REPORT.md) | Phase 0 environment inspection and evidence |
 | [`docs/ASSET_LICENSES.md`](docs/ASSET_LICENSES.md) | Asset provenance and license registry (generated placeholder tileset; no production art yet) |
 | [`docs/decisions/`](docs/decisions/) | Architecture Decision Records ADR-0001–0007 |

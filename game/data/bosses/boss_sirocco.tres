@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="BossDef" format=3]
+
+[ext_resource type="Script" path="res://enemies/boss_def.gd" id="1_fn3yr"]
+
+[resource]
+script = ExtResource("1_fn3yr")
+id = &"boss.sirocco"
+schema_version = 1
+name_key = "boss.sirocco.name"
+biomes = Array[StringName]([&"biome.sunscar_desert"])
+threat_tier = 2
+difficulty = 2
+max_hp = 480
+defense = 5
+move_speed = 58.0
+hurtbox = Vector2(32, 32)
+behavior_id = &"boss_basic"
+attacks = Array[Dictionary]([{
+"active_sec": 0.2,
+"cooldown_sec": 2.0,
+"damage": 20,
+"damage_type": "physical",
+"id": &"atk.sirocco_0",
+"knockback": 160.0,
+"range": 64.0,
+"recovery_sec": 0.35,
+"telegraph_id": &"telegraph.sirocco_dash",
+"windup_sec": 0.5
+}, {
+"active_sec": 0.2,
+"cooldown_sec": 2.0,
+"damage": 24,
+"damage_type": "physical",
+"id": &"atk.sirocco_1",
+"knockback": 160.0,
+"range": 64.0,
+"recovery_sec": 0.35,
+"telegraph_id": &"telegraph.sirocco_ripple",
+"windup_sec": 0.5
+}])
+loot_table_id = &"loot.sirocco"
+xp_override = 400
+phases = Array[Dictionary]([{
+"banner_key": "boss.sirocco.phase_0.banner",
+"behavior_ids": [&"boss_phase_0"],
+"invulnerable": false,
+"threshold": 1.0
+}, {
+"banner_key": "boss.sirocco.phase_1.banner",
+"behavior_ids": [&"boss_phase_1"],
+"invulnerable": false,
+"threshold": 0.55
+}])
+arena_kind = "desert_flat"
+intro_key = "boss.sirocco.intro"
+defeat_flag = &"flag.boss.sirocco_defeated"
+rewards = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.sunbrass_talon"
+}])
+music_id = &"music.boss.sirocco"
+max_adds = 2

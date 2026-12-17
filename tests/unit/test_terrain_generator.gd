@@ -148,15 +148,40 @@ func test_unbreakable_boundaries_and_strata(t) -> void:
 				t.eq(sky_chunk.get_liquid(lx, ly), ChunkData.NO_LIQUID, "no liquid in sky")
 				t.eq(sky_chunk.get_liquid_level(lx, ly), 0, "no liquid level in sky")
 
-		# Verify surface tiles match biome and hollow deep uses gloam_rock (or cave air).
+		# Verify surface tiles match biome (sampling outside stamped structure footprints).
 		var regions := TerrainGenerator.biome_regions("phase1-alpha", size_key, 1)
+		var plan := WorldStructures.plan_world("phase1-alpha", size_key, 1)
+		var feature_rects: Array[Rect2i] = []
+		for f: Dictionary in plan["features"]:
+			feature_rects.append((f["rect"] as Rect2i).grow(3))
 		for r: Dictionary in regions:
-			var mid_x := clampi((int(r["start"]) + int(r["end"])) / 2, 16, dims.x - 17)
-			var sy := TerrainGenerator.surface_y("phase1-alpha", size_key, 1, mid_x)
-			var cx := mid_x / ChunkData.CHUNK_SIZE
+			var r_start := int(r["start"])
+			var r_end := int(r["end"])
+			var mid_x := clampi((r_start + r_end) / 2, 16, dims.x - 17)
+			var sample_x := -1
+			for off in range(0, 128):
+				for cand: int in [mid_x + off, mid_x - off]:
+					if cand < r_start + 8 or cand >= r_end - 8:
+						continue
+					var cand_sy := TerrainGenerator.surface_y("phase1-alpha", size_key, 1, cand)
+					var covered := false
+					for fr: Rect2i in feature_rects:
+						if fr.has_point(Vector2i(cand, cand_sy)):
+							covered = true
+							break
+					if not covered:
+						sample_x = cand
+						break
+				if sample_x >= 0:
+					break
+			t.check(sample_x >= 0, "found unstructured surface sample for %s" % str(r["biome"]))
+			if sample_x < 0:
+				continue
+			var sy := TerrainGenerator.surface_y("phase1-alpha", size_key, 1, sample_x)
+			var cx := sample_x / ChunkData.CHUNK_SIZE
 			var cy := sy / ChunkData.CHUNK_SIZE
 			var chunk := TerrainGenerator.generate_chunk("phase1-alpha", size_key, 1, Vector2i(cx, cy))
-			var lx := mid_x % ChunkData.CHUNK_SIZE
+			var lx := sample_x % ChunkData.CHUNK_SIZE
 			var ly := sy % ChunkData.CHUNK_SIZE
 			var expected_surface := TerrainGenerator._surface_tile(r["biome"])
 			t.eq(chunk.get_tile(lx, ly), expected_surface, "surface tile matches biome")

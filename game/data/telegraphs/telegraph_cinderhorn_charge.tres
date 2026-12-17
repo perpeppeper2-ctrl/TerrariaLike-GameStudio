@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TelegraphDef" format=3]
+
+[ext_resource type="Script" path="res://combat/telegraph_def.gd" id="1_h4xhs"]
+
+[resource]
+script = ExtResource("1_h4xhs")
+id = &"telegraph.cinderhorn_charge"
+schema_version = 1
+vfx_id = &"vfx.cinderhorn_charge"
+sfx_id = &"sfx.cinderhorn_charge"
+shape = "line"
+length_px = 224.0
+width_px = 32.0

@@ -18,5 +18,5 @@ drops = Array[Dictionary]([{
 "max_count": 1,
 "min_count": 1
 }])
-tags = Array[String](["natural", "soil"])
+tags = Array[String](["natural", "soil", "tillable"])
 atlas_ref = &"tileset.placeholder"

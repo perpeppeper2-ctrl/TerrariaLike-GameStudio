@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_def.gd" id="1_hbqrm"]
+
+[resource]
+script = ExtResource("1_hbqrm")
+id = &"quest.main_03_sunscar"
+schema_version = 1
+title_key = "quest.main_03_sunscar.title"
+description_key = "quest.main_03_sunscar.description"
+kind = "main"
+chapter = 3
+objectives = Array[Dictionary]([{
+"count": 1,
+"description_key": "quest.main_03_sunscar.objective.0",
+"target_id": &"biome.sunscar_desert",
+"type": "reach"
+}, {
+"count": 1,
+"description_key": "quest.main_03_sunscar.objective.1",
+"target_id": &"recipe.sunbrass_sword",
+"type": "craft"
+}, {
+"count": 1,
+"description_key": "quest.main_03_sunscar.objective.2",
+"target_id": &"boss.sirocco",
+"type": "kill"
+}])
+rewards = Array[Dictionary]([{
+"amount": 180,
+"type": "lumen"
+}, {
+"amount": 140,
+"type": "xp"
+}])
+prerequisites = Array[StringName]([&"quest.main_02_grovetusk"])
+available_from = "auto"
+sort_order = 3

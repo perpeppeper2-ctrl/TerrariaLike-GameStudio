@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_def.gd" id="1_of46q"]
+
+[resource]
+script = ExtResource("1_of46q")
+id = &"enemy.obsidian_hound"
+schema_version = 1
+name_key = "enemy.obsidian_hound.name"
+biomes = Array[StringName]([&"biome.cinder_peaks"])
+threat_tier = 3
+max_hp = 56
+defense = 6
+move_speed = 78.0
+hurtbox = Vector2(16, 16)
+behavior_id = &"charger"
+attacks = Array[Dictionary]([{
+"active_sec": 0.15,
+"cooldown_sec": 1.4,
+"damage": 17,
+"damage_type": "fire",
+"id": &"atk.obsidian_hound",
+"knockback": 100.0,
+"range": 30.0,
+"recovery_sec": 0.25,
+"status_effect_id": &"status.scorched",
+"telegraph_id": &"telegraph.enemy_obsidian_hound",
+"windup_sec": 0.35
+}])
+loot_table_id = &"loot.obsidian_hound"
+spawn_weight = 1.0
+max_alive = 4
+tags = Array[String](["regular", "cinder"])

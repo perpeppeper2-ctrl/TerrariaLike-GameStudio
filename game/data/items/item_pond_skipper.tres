@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_8ppdw"]
+
+[resource]
+script = ExtResource("1_8ppdw")
+id = &"item.pond_skipper"
+schema_version = 1
+name_key = "item.pond_skipper.name"
+description_key = "item.pond_skipper.description"
+category = "fish"
+max_stack = 200
+value = 10

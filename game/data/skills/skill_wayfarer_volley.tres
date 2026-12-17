@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://player/skill_def.gd" id="1_1ruyd"]
+
+[resource]
+script = ExtResource("1_1ruyd")
+id = &"skill.wayfarer_volley"
+schema_version = 1
+name_key = "skill.wayfarer_volley.name"
+description_key = "skill.wayfarer_volley.description"
+discipline = "wayfarer"
+tier = 2
+node_index = 1
+max_rank = 3
+prerequisites = Array[StringName]([&"skill.wayfarer_trail_kit"])
+kind = "passive"
+effects = {
+"power_per_rank": 3
+}

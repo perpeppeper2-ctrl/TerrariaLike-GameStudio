@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_def.gd" id="1_ef52v"]
+
+[resource]
+script = ExtResource("1_ef52v")
+id = &"quest.main_01_first_night"
+schema_version = 1
+title_key = "quest.main_01_first_night.title"
+description_key = "quest.main_01_first_night.description"
+kind = "main"
+chapter = 1
+objectives = Array[Dictionary]([{
+"count": 1,
+"description_key": "quest.main_01_first_night.objective.0",
+"target_id": &"recipe.barkbound_sword",
+"type": "craft"
+}, {
+"count": 6,
+"description_key": "quest.main_01_first_night.objective.1",
+"target_id": &"item.wood_block",
+"type": "gather"
+}])
+rewards = Array[Dictionary]([{
+"amount": 60,
+"type": "lumen"
+}, {
+"amount": 40,
+"type": "xp"
+}])
+available_from = "auto"
+sort_order = 1

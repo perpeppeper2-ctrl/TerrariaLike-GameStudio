@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_31kaf"]
+
+[resource]
+script = ExtResource("1_31kaf")
+id = &"item.frostforged_legs"
+schema_version = 1
+name_key = "item.frostforged_legs.name"
+description_key = "item.frostforged_legs.description"
+category = "armor"
+max_stack = 1
+rarity = "rare"
+value = 82
+armor_data = {
+"defense": 3,
+"equip_slot": "legs",
+"set_id": &"set.frostforged"
+}

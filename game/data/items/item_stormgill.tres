@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_35ky6"]
+
+[resource]
+script = ExtResource("1_35ky6")
+id = &"item.stormgill"
+schema_version = 1
+name_key = "item.stormgill.name"
+description_key = "item.stormgill.description"
+category = "fish"
+max_stack = 200
+value = 18

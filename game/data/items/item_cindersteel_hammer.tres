@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_xnsef"]
+
+[resource]
+script = ExtResource("1_xnsef")
+id = &"item.cindersteel_hammer"
+schema_version = 1
+name_key = "item.cindersteel_hammer.name"
+description_key = "item.cindersteel_hammer.description"
+category = "tool"
+max_stack = 1
+value = 110
+tool_data = {
+"tier": 3,
+"tool_kind": "hammer",
+"use_stamina": 10.0,
+"use_time_sec": 0.65
+}

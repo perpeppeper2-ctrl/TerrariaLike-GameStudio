@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_def.gd" id="1_yjvx3"]
+
+[resource]
+script = ExtResource("1_yjvx3")
+id = &"quest.main_02_grovetusk"
+schema_version = 1
+title_key = "quest.main_02_grovetusk.title"
+description_key = "quest.main_02_grovetusk.description"
+kind = "main"
+chapter = 2
+objectives = Array[Dictionary]([{
+"count": 1,
+"description_key": "quest.main_02_grovetusk.objective.0",
+"target_id": &"boss.grovetusk",
+"type": "kill"
+}])
+rewards = Array[Dictionary]([{
+"amount": 120,
+"type": "lumen"
+}, {
+"amount": 90,
+"type": "xp"
+}])
+prerequisites = Array[StringName]([&"quest.main_01_first_night"])
+available_from = "auto"
+sort_order = 2

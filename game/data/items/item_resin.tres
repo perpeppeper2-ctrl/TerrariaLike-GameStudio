@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_708nv"]
+
+[resource]
+script = ExtResource("1_708nv")
+id = &"item.resin"
+schema_version = 1
+name_key = "item.resin.name"
+description_key = "item.resin.description"
+category = "material"
+max_stack = 200
+value = 6

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_q3qwv"]
+
+[resource]
+script = ExtResource("1_q3qwv")
+id = &"item.emberpepper_skewer"
+schema_version = 1
+name_key = "item.emberpepper_skewer.name"
+description_key = "item.emberpepper_skewer.description"
+category = "consumable"
+max_stack = 200
+value = 22
+tags = Array[String](["meal"])
+consumable_data = {
+"cooldown_group": "none",
+"cooldown_sec": 0.0,
+"effect_id": &"status.well_fed_emberpepper_skewer",
+"heal_hp": 28,
+"restore_mana": 0
+}

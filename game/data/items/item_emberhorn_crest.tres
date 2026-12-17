@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_8a5j3"]
+
+[resource]
+script = ExtResource("1_8a5j3")
+id = &"item.emberhorn_crest"
+schema_version = 1
+name_key = "item.emberhorn_crest.name"
+description_key = "item.emberhorn_crest.description"
+category = "accessory"
+max_stack = 1
+rarity = "rare"
+value = 260
+accessory_data = {
+"effects": {
+"heat_immune": true,
+"knockback_resist_pct": 0.2,
+"move_speed_pct": 0.0
+}
+}

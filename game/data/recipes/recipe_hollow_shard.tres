@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_p304p"]
+
+[resource]
+script = ExtResource("1_p304p")
+id = &"recipe.hollow_shard"
+schema_version = 1
+name_key = "recipe.hollow_shard.name"
+station_id = &"station.hollow_altar"
+inputs = Array[Dictionary]([{
+"count": 2,
+"item_id": &"item.gloamite_ore"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.hollow_shard"
+}])
+category = "misc"
+sort_order = 85

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_mmasv"]
+
+[resource]
+script = ExtResource("1_mmasv")
+id = &"item.sunbrass_bar"
+schema_version = 1
+name_key = "item.sunbrass_bar.name"
+description_key = "item.sunbrass_bar.description"
+category = "material"
+max_stack = 200
+value = 36

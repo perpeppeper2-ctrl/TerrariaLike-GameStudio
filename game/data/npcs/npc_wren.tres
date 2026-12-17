@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://npc/npc_def.gd" id="1_b4mpa"]
+
+[resource]
+script = ExtResource("1_b4mpa")
+id = &"npc.wren"
+schema_version = 1
+name_key = "npc.wren.name"
+role = "cartographer"
+cabin_id = &"cabin.cinder_1"
+cabin_biome_id = &"biome.cinder_peaks"
+recruit_dialogue_keys = Array[String](["npc.wren.recruit.0", "npc.wren.recruit.1"])
+side_quest_id = &"quest.side_wren_shrine"
+dialogue_keys = {
+"greeting_boss": "npc.wren.dialogue.greeting_boss",
+"greeting_day": "npc.wren.dialogue.greeting_day",
+"greeting_night": "npc.wren.dialogue.greeting_night",
+"greeting_rain": "npc.wren.dialogue.greeting_rain"
+}
+shop_entries = Array[Dictionary]([{
+"buy_price": 24,
+"item_id": &"item.lantern",
+"stock": 10
+}, {
+"buy_price": 4,
+"item_id": &"item.torch",
+"stock": 30
+}, {
+"buy_price": 8,
+"item_id": &"item.sign",
+"stock": 10
+}, {
+"buy_price": 16,
+"item_id": &"item.glass_window",
+"stock": 10
+}, {
+"buy_price": 20,
+"item_id": &"item.stone_brazier",
+"stock": 6
+}])
+tags = Array[String](["npc", "cartographer"])

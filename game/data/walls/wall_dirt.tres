@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WallDef" format=3]
+
+[ext_resource type="Script" path="res://world/wall_def.gd" id="1_tpb4r"]
+
+[resource]
+script = ExtResource("1_tpb4r")
+id = &"wall.dirt"
+schema_version = 1
+name_key = "wall.dirt.name"
+hardness = 0.5
+required_tool = "hammer"
+required_tier = 0
+drops = Array[Dictionary]([{
+"chance": 1.0,
+"item_id": &"item.dirt_wall",
+"max_count": 1,
+"min_count": 1
+}])
+tags = Array[String](["natural"])
+atlas_ref = &"tileset.placeholder"

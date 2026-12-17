@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://player/skill_def.gd" id="1_h5oo1"]
+
+[resource]
+script = ExtResource("1_h5oo1")
+id = &"skill.vanguard_cleave"
+schema_version = 1
+name_key = "skill.vanguard_cleave.name"
+description_key = "skill.vanguard_cleave.description"
+discipline = "vanguard"
+tier = 1
+node_index = 1
+max_rank = 3
+kind = "active"
+cooldown_sec = 8.0
+resource = "stamina"
+resource_cost = 12
+effects = {
+"power_per_rank": 2
+}

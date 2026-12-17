@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BiomeDef" format=3]
+
+[ext_resource type="Script" path="res://world/biome_def.gd" id="1_pvqq2"]
+
+[resource]
+script = ExtResource("1_pvqq2")
+id = &"biome.frostpeak_range"
+schema_version = 1
+name_key = "biome.frostpeak_range.name"
+layer = "surface"
+surface_tile_id = &"tile.ice"
+subsurface_tile_id = &"tile.ice"
+stone_tile_id = &"tile.stone"
+decor_ids = Array[StringName]([&"tile.ice_slick", &"tile.torch"])
+water_fish_table_id = &"fish_table.frostpeak"
+enemy_spawn_entries = Array[Dictionary]([{
+"enemy_id": &"enemy.rimefang",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 10.0
+}, {
+"enemy_id": &"enemy.glacier_crab",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 5.0
+}, {
+"enemy_id": &"enemy.snowshade",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 5.0
+}, {
+"enemy_id": &"enemy.icicle_bat",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 5.0
+}])
+music_id = &"music.biome.frostpeak"
+ambience_id = &"ambience.frostpeak_range"
+weather_ids = Array[StringName]([&"weather.clear_frostpeak", &"weather.snowfall", &"weather.blizzard"])
+surface_color = Color(0.75, 0.86, 0.95, 1)
+parallax_ref = &"parallax.frostpeak_range"
+tags = Array[String](["surface", "cold"])

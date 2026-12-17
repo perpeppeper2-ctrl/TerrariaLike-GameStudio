@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_tiyxg"]
+
+[resource]
+script = ExtResource("1_tiyxg")
+id = &"recipe.cindersteel_pickaxe"
+schema_version = 1
+name_key = "recipe.cindersteel_pickaxe.name"
+station_id = &"station.cinder_forge"
+inputs = Array[Dictionary]([{
+"count": 3,
+"item_id": &"item.cindersteel_bar"
+}, {
+"count": 2,
+"item_id": &"item.ember_ore"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.cindersteel_pickaxe"
+}])
+category = "tools"
+sort_order = 103

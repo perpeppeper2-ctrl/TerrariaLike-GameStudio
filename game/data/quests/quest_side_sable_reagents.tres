@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_def.gd" id="1_n1tl5"]
+
+[resource]
+script = ExtResource("1_n1tl5")
+id = &"quest.side_sable_reagents"
+schema_version = 1
+title_key = "quest.side_sable_reagents.title"
+description_key = "quest.side_sable_reagents.description"
+kind = "side"
+objectives = Array[Dictionary]([{
+"count": 3,
+"description_key": "quest.side_sable_reagents.objective.0",
+"target_id": &"item.glowcap",
+"type": "gather"
+}])
+rewards = Array[Dictionary]([{
+"count": 2,
+"item_id": &"item.minor_healing_potion",
+"type": "item"
+}, {
+"amount": 55,
+"type": "xp"
+}])
+turn_in_npc_id = &"npc.sable"
+available_from = "npc"
+sort_order = 14

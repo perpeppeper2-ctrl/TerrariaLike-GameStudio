@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_xcdr3"]
+
+[resource]
+script = ExtResource("1_xcdr3")
+id = &"item.hollowforged_legs"
+schema_version = 1
+name_key = "item.hollowforged_legs.name"
+description_key = "item.hollowforged_legs.description"
+category = "armor"
+max_stack = 1
+rarity = "legendary"
+value = 142
+armor_data = {
+"defense": 5,
+"equip_slot": "legs",
+"set_id": &"set.hollowforged"
+}

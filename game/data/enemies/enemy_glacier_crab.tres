@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_def.gd" id="1_ukeiq"]
+
+[resource]
+script = ExtResource("1_ukeiq")
+id = &"enemy.glacier_crab"
+schema_version = 1
+name_key = "enemy.glacier_crab.name"
+biomes = Array[StringName]([&"biome.frostpeak_range"])
+threat_tier = 3
+max_hp = 70
+defense = 9
+move_speed = 28.0
+hurtbox = Vector2(16, 16)
+behavior_id = &"armored_walker"
+attacks = Array[Dictionary]([{
+"active_sec": 0.15,
+"cooldown_sec": 1.4,
+"damage": 16,
+"damage_type": "frost",
+"id": &"atk.glacier_crab",
+"knockback": 100.0,
+"range": 30.0,
+"recovery_sec": 0.25,
+"status_effect_id": &"status.chilled",
+"telegraph_id": &"telegraph.enemy_glacier_crab",
+"windup_sec": 0.35
+}])
+loot_table_id = &"loot.glacier_crab"
+spawn_weight = 1.0
+max_alive = 4
+tags = Array[String](["regular", "frost"])

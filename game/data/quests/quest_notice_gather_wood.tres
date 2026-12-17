@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_def.gd" id="1_fc552"]
+
+[resource]
+script = ExtResource("1_fc552")
+id = &"quest.notice_gather_wood"
+schema_version = 1
+title_key = "quest.notice_gather_wood.title"
+description_key = "quest.notice_gather_wood.description"
+kind = "notice"
+objectives = Array[Dictionary]([{
+"count": 10,
+"description_key": "quest.notice_gather_wood.objective.0",
+"target_id": &"item.wood_block",
+"type": "gather"
+}])
+rewards = Array[Dictionary]([{
+"amount": 25,
+"type": "lumen"
+}, {
+"amount": 20,
+"type": "xp"
+}])
+repeatable = true
+available_from = "board"
+sort_order = 21

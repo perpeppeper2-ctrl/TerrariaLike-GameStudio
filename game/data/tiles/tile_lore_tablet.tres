@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TileDef" format=3]
+
+[ext_resource type="Script" path="res://world/tile_def.gd" id="1_8yspf"]
+
+[resource]
+script = ExtResource("1_8yspf")
+id = &"tile.lore_tablet"
+schema_version = 1
+name_key = "tile.lore_tablet.name"
+kind = "furniture"
+solid = false
+collision_shape = "none"
+blocks_light = false
+hardness = 0.4
+required_tool = "hammer"
+required_tier = 0
+tags = Array[String](["lore", "tablet", "interact"])
+atlas_ref = &"tileset.placeholder"

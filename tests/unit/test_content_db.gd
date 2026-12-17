@@ -35,13 +35,22 @@ func test_loads_project_data(t) -> void:
 	var errors: PackedStringArray = db.load_all("res://data")
 	t.eq(errors.size(), 0, "no data errors: %s" % ", ".join(errors))
 	t.eq(db.is_valid(), true)
-	t.eq(db.tiles.size(), 13)
-	t.eq(db.items.size(), 19)
-	t.eq(db.recipes.size(), 6)
-	t.eq(db.statuses.size(), 6)
-	t.eq(db.skills.size(), 5)
-	t.eq(db.enemies.size(), 1)
-	t.eq(db.loot_tables.size(), 1)
+	t.eq(db.tiles.size(), 42)
+	t.eq(db.walls.size(), 4)
+	t.eq(db.items.size(), 141)
+	t.eq(db.recipes.size(), 99)
+	t.eq(db.statuses.size(), 15)
+	t.eq(db.skills.size(), 18)
+	t.eq(db.biomes.size(), 5)
+	t.eq(db.weather.size(), 10)
+	t.eq(db.enemies.size(), 20)
+	t.eq(db.bosses.size(), 5)
+	t.eq(db.loot_tables.size(), 25)
+	t.eq(db.npcs.size(), 6)
+	t.eq(db.quests.size(), 17)
+	t.eq(db.crops.size(), 4)
+	t.eq(db.fish_tables.size(), 4)
+	t.eq(db.validate_1_0_minimums().size(), 0, "1.0 content minimums met: %s" % ", ".join(db.validate_1_0_minimums()))
 	var stone: TileDef = db.get_tile(&"tile.stone")
 	t.check(stone != null, "tile.stone registered")
 	t.eq(stone.solid, true)
@@ -120,6 +129,12 @@ func test_item_validation_rules(t) -> void:
 	item.category = "bogus"
 	t.ne(db.validate_item(item), "")
 	item.category = "placeable"
+	t.eq(db.validate_item(item), "placeable category requires placeable_data")
+	item.placeable_data = {"tile_id": &"tile.torch", "wall_id": &""}
+	t.eq(db.validate_item(item), "", "placeable_data with tile_id valid")
+	item.placeable_data = {"tile_id": &"tile.torch", "wall_id": &"wall.stone"}
+	t.ne(db.validate_item(item), "", "placeable_data with both tile_id and wall_id rejected")
+	item.placeable_data = {"tile_id": &"tile.torch"}
 	item.max_stack = 0
 	t.ne(db.validate_item(item), "")
 	item.max_stack = 201

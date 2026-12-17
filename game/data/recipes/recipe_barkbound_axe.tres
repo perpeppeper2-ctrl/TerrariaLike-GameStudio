@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_1heu3"]
+
+[resource]
+script = ExtResource("1_1heu3")
+id = &"recipe.barkbound_axe"
+schema_version = 1
+name_key = "recipe.barkbound_axe.name"
+station_id = &"station.workbench"
+inputs = Array[Dictionary]([{
+"count": 3,
+"item_id": &"item.wood_block"
+}, {
+"count": 2,
+"item_id": &"item.stone_block"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.barkbound_axe"
+}])
+category = "tools"
+sort_order = 117

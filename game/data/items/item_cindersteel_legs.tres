@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_cr3v6"]
+
+[resource]
+script = ExtResource("1_cr3v6")
+id = &"item.cindersteel_legs"
+schema_version = 1
+name_key = "item.cindersteel_legs.name"
+description_key = "item.cindersteel_legs.description"
+category = "armor"
+max_stack = 1
+rarity = "epic"
+value = 112
+armor_data = {
+"defense": 4,
+"equip_slot": "legs",
+"set_id": &"set.cindersteel"
+}

@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_def.gd" id="1_ra01c"]
+
+[resource]
+script = ExtResource("1_ra01c")
+id = &"quest.main_04_frost_and_cinder"
+schema_version = 1
+title_key = "quest.main_04_frost_and_cinder.title"
+description_key = "quest.main_04_frost_and_cinder.description"
+kind = "main"
+chapter = 4
+objectives = Array[Dictionary]([{
+"count": 1,
+"description_key": "quest.main_04_frost_and_cinder.objective.0",
+"target_id": &"biome.frostpeak_range",
+"type": "reach"
+}, {
+"count": 1,
+"description_key": "quest.main_04_frost_and_cinder.objective.1",
+"target_id": &"biome.cinder_peaks",
+"type": "reach"
+}, {
+"count": 1,
+"description_key": "quest.main_04_frost_and_cinder.objective.2",
+"target_id": &"recipe.sunbask_mantle",
+"type": "craft"
+}, {
+"count": 1,
+"description_key": "quest.main_04_frost_and_cinder.objective.3",
+"target_id": &"recipe.frostward_charm",
+"type": "craft"
+}, {
+"count": 1,
+"description_key": "quest.main_04_frost_and_cinder.objective.4",
+"target_id": &"recipe.frostforged_helm",
+"type": "craft"
+}, {
+"count": 1,
+"description_key": "quest.main_04_frost_and_cinder.objective.5",
+"target_id": &"recipe.cindersteel_helm",
+"type": "craft"
+}, {
+"count": 1,
+"description_key": "quest.main_04_frost_and_cinder.objective.6",
+"target_id": &"boss.rimewarden_colossus",
+"type": "kill"
+}, {
+"count": 1,
+"description_key": "quest.main_04_frost_and_cinder.objective.7",
+"target_id": &"boss.cinderhorn_magmaw",
+"type": "kill"
+}])
+rewards = Array[Dictionary]([{
+"amount": 260,
+"type": "lumen"
+}, {
+"amount": 220,
+"type": "xp"
+}])
+prerequisites = Array[StringName]([&"quest.main_03_sunscar"])
+available_from = "auto"
+sort_order = 4

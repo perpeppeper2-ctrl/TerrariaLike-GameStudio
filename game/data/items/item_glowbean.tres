@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_2lne5"]
+
+[resource]
+script = ExtResource("1_2lne5")
+id = &"item.glowbean"
+schema_version = 1
+name_key = "item.glowbean.name"
+description_key = "item.glowbean.description"
+category = "material"
+max_stack = 200
+value = 12

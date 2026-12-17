@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="FishTableDef" format=3]
+
+[ext_resource type="Script" path="res://world/fish_table_def.gd" id="1_tygit"]
+
+[resource]
+script = ExtResource("1_tygit")
+id = &"fish_table.verdant"
+schema_version = 1
+biome_id = &"biome.verdant_woods"
+enabled_weather_ids = Array[StringName]([&"weather.clear_verdant", &"weather.rain"])
+entries = Array[Dictionary]([{
+"item_id": &"item.pond_skipper",
+"time": "any",
+"weather_ids": Array[StringName]([]),
+"weight": 70.0
+}, {
+"item_id": &"item.stormgill",
+"time": "any",
+"weather_ids": Array[StringName]([&"weather.rain"]),
+"weight": 25.0
+}, {
+"item_id": &"item.moonfin",
+"time": "night",
+"weather_ids": Array[StringName]([]),
+"weight": 20.0
+}])

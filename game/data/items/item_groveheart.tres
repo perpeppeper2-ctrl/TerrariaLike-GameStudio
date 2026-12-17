@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_w3q2v"]
+
+[resource]
+script = ExtResource("1_w3q2v")
+id = &"item.groveheart"
+schema_version = 1
+name_key = "item.groveheart.name"
+description_key = "item.groveheart.description"
+category = "accessory"
+max_stack = 1
+rarity = "rare"
+value = 160
+accessory_data = {
+"effects": {
+"health_regen_per_sec": 0.75,
+"knockback_resist_pct": 0.3,
+"move_speed_pct": 0.0
+}
+}

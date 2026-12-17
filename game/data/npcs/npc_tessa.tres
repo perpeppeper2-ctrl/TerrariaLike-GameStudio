@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://npc/npc_def.gd" id="1_f6jsg"]
+
+[resource]
+script = ExtResource("1_f6jsg")
+id = &"npc.tessa"
+schema_version = 1
+name_key = "npc.tessa.name"
+role = "trader"
+cabin_id = &"cabin.sunscar_1"
+cabin_biome_id = &"biome.sunscar_desert"
+recruit_dialogue_keys = Array[String](["npc.tessa.recruit.0", "npc.tessa.recruit.1"])
+side_quest_id = &"quest.side_tessa_caravan"
+dialogue_keys = {
+"greeting_boss": "npc.tessa.dialogue.greeting_boss",
+"greeting_day": "npc.tessa.dialogue.greeting_day",
+"greeting_night": "npc.tessa.dialogue.greeting_night",
+"greeting_rain": "npc.tessa.dialogue.greeting_rain"
+}
+shop_entries = Array[Dictionary]([{
+"buy_price": 5,
+"item_id": &"item.wood_block",
+"stock": 50
+}, {
+"buy_price": 5,
+"item_id": &"item.stone_block",
+"stock": 50
+}, {
+"buy_price": 24,
+"item_id": &"item.chest",
+"stock": 10
+}, {
+"buy_price": 16,
+"item_id": &"item.table",
+"stock": 10
+}, {
+"buy_price": 10,
+"item_id": &"item.chair",
+"stock": 10
+}, {
+"buy_price": 12,
+"item_id": &"item.door",
+"stock": 10
+}])
+tags = Array[String](["npc", "trader"])

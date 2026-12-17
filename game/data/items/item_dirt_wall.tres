@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_7bwc2"]
+
+[resource]
+script = ExtResource("1_7bwc2")
+id = &"item.dirt_wall"
+schema_version = 1
+name_key = "item.dirt_wall.name"
+description_key = "item.dirt_wall.description"
+category = "placeable"
+max_stack = 200
+value = 2
+tags = Array[String](["wall"])
+placeable_data = {
+"wall_id": &"wall.dirt"
+}

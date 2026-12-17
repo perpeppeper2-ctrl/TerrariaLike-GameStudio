@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_1y3sm"]
+
+[resource]
+script = ExtResource("1_1y3sm")
+id = &"recipe.chest"
+schema_version = 1
+name_key = "recipe.chest.name"
+station_id = &"station.workbench"
+inputs = Array[Dictionary]([{
+"count": 6,
+"item_id": &"item.wood_block"
+}, {
+"count": 1,
+"item_id": &"item.resin"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.chest"
+}])
+category = "building"
+sort_order = 65

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TileDef" format=3]
+
+[ext_resource type="Script" path="res://world/tile_def.gd" id="1_4tikc"]
+
+[resource]
+script = ExtResource("1_4tikc")
+id = &"tile.ember_vent"
+schema_version = 1
+name_key = "tile.ember_vent.name"
+kind = "decor"
+solid = false
+collision_shape = "none"
+blocks_light = false
+hardness = 0.5
+required_tool = "hammer"
+required_tier = 0
+light_emission = 4
+tags = Array[String](["trap", "ember", "telegraph"])
+atlas_ref = &"tileset.placeholder"

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_siktp"]
+
+[resource]
+script = ExtResource("1_siktp")
+id = &"recipe.driftwood_rod"
+schema_version = 1
+name_key = "recipe.driftwood_rod.name"
+station_id = &"station.workbench"
+inputs = Array[Dictionary]([{
+"count": 2,
+"item_id": &"item.wood_block"
+}, {
+"count": 2,
+"item_id": &"item.moss_fiber"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.driftwood_rod"
+}])
+category = "tools"
+sort_order = 120

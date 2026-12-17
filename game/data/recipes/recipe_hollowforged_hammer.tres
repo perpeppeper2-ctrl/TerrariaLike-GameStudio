@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_vvm4k"]
+
+[resource]
+script = ExtResource("1_vvm4k")
+id = &"recipe.hollowforged_hammer"
+schema_version = 1
+name_key = "recipe.hollowforged_hammer.name"
+station_id = &"station.hollow_altar"
+inputs = Array[Dictionary]([{
+"count": 3,
+"item_id": &"item.hollow_shard"
+}, {
+"count": 2,
+"item_id": &"item.gloamite_ore"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.hollowforged_hammer"
+}])
+category = "tools"
+sort_order = 114

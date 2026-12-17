@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_woert"]
+
+[resource]
+script = ExtResource("1_woert")
+id = &"recipe.cooling_tonic"
+schema_version = 1
+name_key = "recipe.cooling_tonic.name"
+station_id = &"station.alchemy_table"
+inputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.rimebloom"
+}, {
+"count": 1,
+"item_id": &"item.sand_block"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.cooling_tonic"
+}])
+category = "alchemy"
+sort_order = 242

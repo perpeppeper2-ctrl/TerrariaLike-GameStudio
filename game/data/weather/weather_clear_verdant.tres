@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeatherDef" format=3]
+
+[ext_resource type="Script" path="res://world/weather_def.gd" id="1_yytrh"]
+
+[resource]
+script = ExtResource("1_yytrh")
+id = &"weather.clear_verdant"
+schema_version = 1
+name_key = "weather.clear_verdant.name"
+biome_ids = Array[StringName]([&"biome.verdant_woods"])
+weight = 70.0
+duration_min_sec = 240.0
+duration_max_sec = 480.0
+vfx_id = &"vfx.clear_verdant"
+sfx_id = &"sfx.clear_verdant"
+tags = Array[String](["clear"])

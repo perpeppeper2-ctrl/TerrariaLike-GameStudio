@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeatherDef" format=3]
+
+[ext_resource type="Script" path="res://world/weather_def.gd" id="1_emdg8"]
+
+[resource]
+script = ExtResource("1_emdg8")
+id = &"weather.sandstorm"
+schema_version = 1
+name_key = "weather.sandstorm.name"
+biome_ids = Array[StringName]([&"biome.sunscar_desert"])
+weight = 30.0
+duration_min_sec = 240.0
+duration_max_sec = 360.0
+visibility_modifier = 0.6
+vfx_id = &"vfx.sandstorm"
+sfx_id = &"sfx.sandstorm"
+tags = Array[String](["sandstorm"])

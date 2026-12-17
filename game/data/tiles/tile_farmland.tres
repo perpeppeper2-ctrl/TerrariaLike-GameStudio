@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TileDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/tile_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"tile.farmland"
+schema_version = 1
+name_key = "tile.farmland.name"
+kind = "block"
+solid = true
+collision_shape = "full"
+blocks_light = true
+hardness = 0.5
+required_tool = "pickaxe"
+required_tier = 0
+drops = Array[Dictionary]([{"chance": 1.0, "item_id": &"item.dirt_block", "max_count": 1, "min_count": 1}])
+place_item_id = &"item.dirt_block"
+tags = Array[String](["farmland", "soil"])
+atlas_ref = &"tileset.placeholder"

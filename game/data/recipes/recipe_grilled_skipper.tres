@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_gd6f5"]
+
+[resource]
+script = ExtResource("1_gd6f5")
+id = &"recipe.grilled_skipper"
+schema_version = 1
+name_key = "recipe.grilled_skipper.name"
+station_id = &"station.campfire"
+inputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.pond_skipper"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.grilled_skipper"
+}])
+category = "cooking"
+sort_order = 201

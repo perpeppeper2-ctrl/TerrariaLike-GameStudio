@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="TileDef" format=3]
+
+[ext_resource type="Script" path="res://world/tile_def.gd" id="1_n3s17"]
+
+[resource]
+script = ExtResource("1_n3s17")
+id = &"tile.table"
+schema_version = 1
+name_key = "tile.table.name"
+kind = "furniture"
+solid = false
+collision_shape = "none"
+blocks_light = false
+hardness = 0.4
+required_tool = "hammer"
+required_tier = 0
+drops = Array[Dictionary]([{
+"chance": 1.0,
+"item_id": &"item.table",
+"max_count": 1,
+"min_count": 1
+}])
+place_item_id = &"item.table"
+tags = Array[String](["table", "furniture"])
+atlas_ref = &"tileset.placeholder"

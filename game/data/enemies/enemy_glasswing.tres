@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_def.gd" id="1_my35l"]
+
+[resource]
+script = ExtResource("1_my35l")
+id = &"enemy.glasswing"
+schema_version = 1
+name_key = "enemy.glasswing.name"
+biomes = Array[StringName]([&"biome.sunscar_desert"])
+threat_tier = 2
+max_hp = 26
+defense = 1
+move_speed = 76.0
+hurtbox = Vector2(16, 16)
+behavior_id = &"ranged_flyer"
+attacks = Array[Dictionary]([{
+"active_sec": 0.15,
+"cooldown_sec": 1.4,
+"damage": 10,
+"damage_type": "physical",
+"id": &"atk.glasswing",
+"knockback": 100.0,
+"range": 30.0,
+"recovery_sec": 0.25,
+"telegraph_id": &"telegraph.enemy_glasswing",
+"windup_sec": 0.35
+}])
+loot_table_id = &"loot.glasswing"
+spawn_weight = 1.0
+max_alive = 4
+tags = Array[String](["regular", "desert"])

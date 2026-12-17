@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_l0snn"]
+
+[resource]
+script = ExtResource("1_l0snn")
+id = &"item.rimewarden_frostbow"
+schema_version = 1
+name_key = "item.rimewarden_frostbow.name"
+description_key = "item.rimewarden_frostbow.description"
+category = "weapon"
+max_stack = 1
+rarity = "legendary"
+value = 400
+weapon_data = {
+"active_sec": 0.16,
+"attack_kind": "projectile",
+"damage": 34,
+"damage_type": "frost",
+"discipline": "wayfarer",
+"knockback": 150.0,
+"reach_px": 240.0,
+"recovery_sec": 0.22,
+"resource": "stamina",
+"resource_cost": 10.0,
+"speed_px_s": 380.0,
+"windup_sec": 0.18
+}

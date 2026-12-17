@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_a6443"]
+
+[resource]
+script = ExtResource("1_a6443")
+id = &"item.glow_moss"
+schema_version = 1
+name_key = "item.glow_moss.name"
+description_key = "item.glow_moss.description"
+category = "material"
+max_stack = 200
+value = 4

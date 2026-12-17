@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="BossDef" format=3]
+
+[ext_resource type="Script" path="res://enemies/boss_def.gd" id="1_hp7yn"]
+
+[resource]
+script = ExtResource("1_hp7yn")
+id = &"boss.cinderhorn_magmaw"
+schema_version = 1
+name_key = "boss.cinderhorn_magmaw.name"
+biomes = Array[StringName]([&"biome.cinder_peaks"])
+threat_tier = 3
+difficulty = 3
+max_hp = 760
+defense = 10
+move_speed = 48.0
+hurtbox = Vector2(32, 32)
+behavior_id = &"boss_basic"
+attacks = Array[Dictionary]([{
+"active_sec": 0.2,
+"cooldown_sec": 2.0,
+"damage": 26,
+"damage_type": "physical",
+"id": &"atk.cinderhorn_magmaw_0",
+"knockback": 160.0,
+"range": 64.0,
+"recovery_sec": 0.35,
+"telegraph_id": &"telegraph.cinderhorn_charge",
+"windup_sec": 0.5
+}, {
+"active_sec": 0.2,
+"cooldown_sec": 2.0,
+"damage": 30,
+"damage_type": "fire",
+"id": &"atk.cinderhorn_magmaw_1",
+"knockback": 160.0,
+"range": 64.0,
+"recovery_sec": 0.35,
+"status_effect_id": &"status.scorched",
+"telegraph_id": &"telegraph.cinderhorn_vents",
+"windup_sec": 0.5
+}])
+loot_table_id = &"loot.cinderhorn_magmaw"
+xp_override = 700
+phases = Array[Dictionary]([{
+"banner_key": "boss.cinderhorn_magmaw.phase_0.banner",
+"behavior_ids": [&"boss_phase_0"],
+"invulnerable": false,
+"threshold": 1.0
+}, {
+"banner_key": "boss.cinderhorn_magmaw.phase_1.banner",
+"behavior_ids": [&"boss_phase_1"],
+"invulnerable": false,
+"threshold": 0.66
+}, {
+"banner_key": "boss.cinderhorn_magmaw.phase_2.banner",
+"behavior_ids": [&"boss_phase_2"],
+"invulnerable": false,
+"threshold": 0.33
+}])
+arena_kind = "cinder_caldera"
+intro_key = "boss.cinderhorn_magmaw.intro"
+defeat_flag = &"flag.boss.cinderhorn_defeated"
+rewards = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.emberhorn_crest"
+}, {
+"count": 1,
+"item_id": &"item.cinderhorn_firestaff"
+}])
+music_id = &"music.boss.cinderhorn"
+max_adds = 3

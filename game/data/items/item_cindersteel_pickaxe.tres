@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_1cg6o"]
+
+[resource]
+script = ExtResource("1_1cg6o")
+id = &"item.cindersteel_pickaxe"
+schema_version = 1
+name_key = "item.cindersteel_pickaxe.name"
+description_key = "item.cindersteel_pickaxe.description"
+category = "tool"
+max_stack = 1
+value = 110
+tool_data = {
+"tier": 3,
+"tool_kind": "pickaxe",
+"use_stamina": 10.0,
+"use_time_sec": 0.65
+}

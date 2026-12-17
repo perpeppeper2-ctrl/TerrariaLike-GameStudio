@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://player/skill_def.gd" id="1_40b2l"]
+
+[resource]
+script = ExtResource("1_40b2l")
+id = &"skill.wayfarer_windstep"
+schema_version = 1
+name_key = "skill.wayfarer_windstep.name"
+description_key = "skill.wayfarer_windstep.description"
+discipline = "wayfarer"
+tier = 3
+node_index = 1
+max_rank = 3
+prerequisites = Array[StringName]([&"skill.wayfarer_volley"])
+kind = "active"
+cooldown_sec = 12.0
+resource = "stamina"
+resource_cost = 16
+effects = {
+"power_per_rank": 4
+}

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_def.gd" id="1_islsr"]
+
+[resource]
+script = ExtResource("1_islsr")
+id = &"enemy.sandskitter"
+schema_version = 1
+name_key = "enemy.sandskitter.name"
+biomes = Array[StringName]([&"biome.sunscar_desert"])
+threat_tier = 2
+max_hp = 34
+defense = 3
+move_speed = 70.0
+hurtbox = Vector2(16, 16)
+behavior_id = &"burrower"
+attacks = Array[Dictionary]([{
+"active_sec": 0.15,
+"cooldown_sec": 1.4,
+"damage": 12,
+"damage_type": "physical",
+"id": &"atk.sandskitter",
+"knockback": 100.0,
+"range": 30.0,
+"recovery_sec": 0.25,
+"telegraph_id": &"telegraph.enemy_sandskitter",
+"windup_sec": 0.35
+}])
+loot_table_id = &"loot.sandskitter"
+spawn_weight = 1.0
+max_alive = 4
+tags = Array[String](["regular", "desert"])

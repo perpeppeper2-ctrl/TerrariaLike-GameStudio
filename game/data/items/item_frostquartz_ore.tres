@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_yk2u1"]
+
+[resource]
+script = ExtResource("1_yk2u1")
+id = &"item.frostquartz_ore"
+schema_version = 1
+name_key = "item.frostquartz_ore.name"
+description_key = "item.frostquartz_ore.description"
+category = "material"
+max_stack = 200
+value = 18

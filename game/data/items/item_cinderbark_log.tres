@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_geash"]
+
+[resource]
+script = ExtResource("1_geash")
+id = &"item.cinderbark_log"
+schema_version = 1
+name_key = "item.cinderbark_log.name"
+description_key = "item.cinderbark_log.description"
+category = "material"
+max_stack = 200
+value = 7

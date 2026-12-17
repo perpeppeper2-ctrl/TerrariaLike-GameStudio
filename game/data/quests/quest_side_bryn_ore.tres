@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_def.gd" id="1_7xalr"]
+
+[resource]
+script = ExtResource("1_7xalr")
+id = &"quest.side_bryn_ore"
+schema_version = 1
+title_key = "quest.side_bryn_ore.title"
+description_key = "quest.side_bryn_ore.description"
+kind = "side"
+objectives = Array[Dictionary]([{
+"count": 4,
+"description_key": "quest.side_bryn_ore.objective.0",
+"target_id": &"item.sunstone_ore",
+"type": "gather"
+}])
+rewards = Array[Dictionary]([{
+"count": 2,
+"item_id": &"item.sunbrass_bar",
+"type": "item"
+}, {
+"amount": 60,
+"type": "xp"
+}])
+turn_in_npc_id = &"npc.bryn"
+available_from = "npc"
+sort_order = 13

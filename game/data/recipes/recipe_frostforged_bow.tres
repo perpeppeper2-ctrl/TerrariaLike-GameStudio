@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_m6gwo"]
+
+[resource]
+script = ExtResource("1_m6gwo")
+id = &"recipe.frostforged_bow"
+schema_version = 1
+name_key = "recipe.frostforged_bow.name"
+station_id = &"station.rime_loom"
+inputs = Array[Dictionary]([{
+"count": 3,
+"item_id": &"item.frost_silk"
+}, {
+"count": 2,
+"item_id": &"item.frostquartz_ore"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.frostforged_bow"
+}])
+category = "weapons"
+sort_order = 148

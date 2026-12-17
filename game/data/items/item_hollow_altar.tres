@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_jsuke"]
+
+[resource]
+script = ExtResource("1_jsuke")
+id = &"item.hollow_altar"
+schema_version = 1
+name_key = "item.hollow_altar.name"
+description_key = "item.hollow_altar.description"
+category = "placeable"
+max_stack = 200
+value = 60
+placeable_data = {
+"tile_id": &"tile.hollow_altar"
+}

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_s4el1"]
+
+[resource]
+script = ExtResource("1_s4el1")
+id = &"item.cindersteel_helm"
+schema_version = 1
+name_key = "item.cindersteel_helm.name"
+description_key = "item.cindersteel_helm.description"
+category = "armor"
+max_stack = 1
+rarity = "epic"
+value = 112
+armor_data = {
+"defense": 4,
+"equip_slot": "head",
+"set_id": &"set.cindersteel"
+}

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_n4op3"]
+
+[resource]
+script = ExtResource("1_n4op3")
+id = &"recipe.wood_wall"
+schema_version = 1
+name_key = "recipe.wood_wall.name"
+station_id = &"station.hand"
+inputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.wood_block"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.wood_wall"
+}])
+category = "building"
+sort_order = 61

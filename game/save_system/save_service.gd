@@ -26,7 +26,7 @@ func _ready() -> void:
 	if is_inside_tree() and repository.known_tile_ids.is_empty():
 		var db := get_node_or_null("/root/ContentDB")
 		if db != null:
-			configure_known_ids(db.tiles, {}, db.items)
+			configure_known_ids(db.tiles, db.walls, db.items)
 
 
 func configure_known_ids(

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_def.gd" id="1_fr77t"]
+
+[resource]
+script = ExtResource("1_fr77t")
+id = &"enemy.cactid"
+schema_version = 1
+name_key = "enemy.cactid.name"
+biomes = Array[StringName]([&"biome.sunscar_desert"])
+threat_tier = 2
+max_hp = 46
+defense = 5
+move_speed = 12.0
+hurtbox = Vector2(16, 16)
+behavior_id = &"stationary_ranged"
+attacks = Array[Dictionary]([{
+"active_sec": 0.15,
+"cooldown_sec": 1.4,
+"damage": 11,
+"damage_type": "physical",
+"id": &"atk.cactid",
+"knockback": 100.0,
+"range": 30.0,
+"recovery_sec": 0.25,
+"telegraph_id": &"telegraph.enemy_cactid",
+"windup_sec": 0.35
+}])
+loot_table_id = &"loot.cactid"
+spawn_weight = 1.0
+max_alive = 4
+tags = Array[String](["regular", "desert"])

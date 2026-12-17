@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FishTableDef" format=3]
+
+[ext_resource type="Script" path="res://world/fish_table_def.gd" id="1_amuhq"]
+
+[resource]
+script = ExtResource("1_amuhq")
+id = &"fish_table.sunscar"
+schema_version = 1
+biome_id = &"biome.sunscar_desert"
+enabled_weather_ids = Array[StringName]([&"weather.clear_sunscar", &"weather.sandstorm"])
+entries = Array[Dictionary]([{
+"item_id": &"item.dune_tetra",
+"time": "any",
+"weather_ids": Array[StringName]([]),
+"weight": 80.0
+}, {
+"item_id": &"item.moonfin",
+"time": "night",
+"weather_ids": Array[StringName]([]),
+"weight": 20.0
+}])

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TelegraphDef" format=3]
+
+[ext_resource type="Script" path="res://combat/telegraph_def.gd" id="1_q1xg4"]
+
+[resource]
+script = ExtResource("1_q1xg4")
+id = &"telegraph.aurelith_slash"
+schema_version = 1
+vfx_id = &"vfx.aurelith_slash"
+sfx_id = &"sfx.aurelith_slash"
+shape = "arc"
+length_px = 144.0
+width_px = 36.0

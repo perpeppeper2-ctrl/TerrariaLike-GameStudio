@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_d5nsb"]
+
+[resource]
+script = ExtResource("1_d5nsb")
+id = &"item.frostward_charm"
+schema_version = 1
+name_key = "item.frostward_charm.name"
+description_key = "item.frostward_charm.description"
+category = "accessory"
+max_stack = 1
+rarity = "rare"
+value = 150
+accessory_data = {
+"effects": {
+"heat_immune": true,
+"move_speed_pct": 0.05
+}
+}

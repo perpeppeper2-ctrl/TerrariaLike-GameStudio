@@ -46,14 +46,14 @@ Each phase ends with a gate: exit criteria met, status/docs updated, and the use
 
 **Exit criteria (met for Phase 4 pure-systems subset pending user approval):** integration tests for gather → craft → equip → fight → loot, balance baseline, no placeholder logic presented as complete (`docs/PHASE_4_REPORT.md`). Full 1.0 content counts and `WorldRuntime` scene integration remain Phase 5–6 work.
 
-## Phase 5 — World Content
+## Phase 5 — World Content (COMPLETE — pending user gate review)
 
 - Biomes, caves, structures, hazards, day/night/weather.
 - Enemy variety, spawn management, NPC foundation (schedules/trade).
 - Quest/notice-board content, NPC schedules/trade, and progression flags as scoped in `docs/GDD.md`.
 - Multiplayer, world events/disasters, and other post-1.0 systems remain out of 1.0 scope per ADR-0006; no hooks are built for them.
 
-**Exit criteria:** content data validated, biome generation tested, enemies/NPCs run within CPU budgets, scope matches approved GDD.
+**Exit criteria (met for Phase 5 pure systems/data, headless-verified pending user approval):** full 1.0 content dataset validated (`errors=0 min_errors=0`), biome/world generation and structures tested across 3 seeds × Standard/Large, 20 enemies/5 bosses/6 NPCs/quests/crops/fishing/time/weather/liquid/housing/spawning logic tested, headless CPU logic measurements recorded (`docs/PHASE_5_REPORT.md`), scope matches approved GDD. `WorldRuntime` scene wiring, rendering/UI, worker-thread chunk offload, and exports remain later phases.
 
 ## Phase 6 — UI and Presentation
 

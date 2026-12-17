@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BiomeDef" format=3]
+
+[ext_resource type="Script" path="res://world/biome_def.gd" id="1_mibbv"]
+
+[resource]
+script = ExtResource("1_mibbv")
+id = &"biome.verdant_woods"
+schema_version = 1
+name_key = "biome.verdant_woods.name"
+layer = "surface"
+surface_tile_id = &"tile.grass"
+subsurface_tile_id = &"tile.dirt"
+stone_tile_id = &"tile.stone"
+decor_ids = Array[StringName]([&"tile.torch"])
+plant_ids = Array[StringName]([&"tile.skybloom"])
+water_fish_table_id = &"fish_table.verdant"
+enemy_spawn_entries = Array[Dictionary]([{
+"enemy_id": &"enemy.mossling",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 10.0
+}, {
+"enemy_id": &"enemy.brambleback",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 5.0
+}, {
+"enemy_id": &"enemy.sporeling",
+"max_depth_band": "shallow",
+"min_depth_band": "surface",
+"time": "any",
+"weight": 5.0
+}, {
+"enemy_id": &"enemy.sunwillow_wisp",
+"max_depth_band": "surface",
+"min_depth_band": "surface",
+"time": "night",
+"weight": 5.0
+}])
+music_id = &"music.biome.verdant"
+ambience_id = &"ambience.verdant_woods"
+weather_ids = Array[StringName]([&"weather.clear_verdant", &"weather.rain"])
+surface_color = Color(0.35, 0.62, 0.3, 1)
+parallax_ref = &"parallax.verdant_woods"
+tags = Array[String](["surface", "starter"])

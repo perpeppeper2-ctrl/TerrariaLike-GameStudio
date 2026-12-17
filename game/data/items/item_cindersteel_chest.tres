@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_ol4gl"]
+
+[resource]
+script = ExtResource("1_ol4gl")
+id = &"item.cindersteel_chest"
+schema_version = 1
+name_key = "item.cindersteel_chest.name"
+description_key = "item.cindersteel_chest.description"
+category = "armor"
+max_stack = 1
+rarity = "epic"
+value = 112
+armor_data = {
+"defense": 5,
+"equip_slot": "body",
+"set_id": &"set.cindersteel"
+}

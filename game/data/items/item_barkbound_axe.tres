@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_qj3af"]
+
+[resource]
+script = ExtResource("1_qj3af")
+id = &"item.barkbound_axe"
+schema_version = 1
+name_key = "item.barkbound_axe.name"
+description_key = "item.barkbound_axe.description"
+category = "tool"
+max_stack = 1
+value = 50
+tool_data = {
+"tier": 1,
+"tool_kind": "axe",
+"use_stamina": 6.0,
+"use_time_sec": 0.45
+}

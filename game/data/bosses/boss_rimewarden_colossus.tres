@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="BossDef" format=3]
+
+[ext_resource type="Script" path="res://enemies/boss_def.gd" id="1_0yt0m"]
+
+[resource]
+script = ExtResource("1_0yt0m")
+id = &"boss.rimewarden_colossus"
+schema_version = 1
+name_key = "boss.rimewarden_colossus.name"
+biomes = Array[StringName]([&"biome.frostpeak_range"])
+threat_tier = 3
+difficulty = 3
+max_hp = 680
+defense = 9
+move_speed = 34.0
+hurtbox = Vector2(32, 32)
+behavior_id = &"boss_basic"
+attacks = Array[Dictionary]([{
+"active_sec": 0.2,
+"cooldown_sec": 2.0,
+"damage": 24,
+"damage_type": "physical",
+"id": &"atk.rimewarden_colossus_0",
+"knockback": 160.0,
+"range": 64.0,
+"recovery_sec": 0.35,
+"telegraph_id": &"telegraph.rimewarden_volley",
+"windup_sec": 0.5
+}, {
+"active_sec": 0.2,
+"cooldown_sec": 2.0,
+"damage": 28,
+"damage_type": "frost",
+"id": &"atk.rimewarden_colossus_1",
+"knockback": 160.0,
+"range": 64.0,
+"recovery_sec": 0.35,
+"status_effect_id": &"status.chilled",
+"telegraph_id": &"telegraph.rimewarden_ring",
+"windup_sec": 0.5
+}])
+loot_table_id = &"loot.rimewarden_colossus"
+xp_override = 550
+phases = Array[Dictionary]([{
+"banner_key": "boss.rimewarden_colossus.phase_0.banner",
+"behavior_ids": [&"boss_phase_0"],
+"invulnerable": false,
+"threshold": 1.0
+}, {
+"banner_key": "boss.rimewarden_colossus.phase_1.banner",
+"behavior_ids": [&"boss_phase_1"],
+"invulnerable": false,
+"threshold": 0.66
+}, {
+"banner_key": "boss.rimewarden_colossus.phase_2.banner",
+"behavior_ids": [&"boss_phase_2"],
+"invulnerable": false,
+"threshold": 0.33
+}])
+arena_kind = "frozen_plateau"
+intro_key = "boss.rimewarden_colossus.intro"
+defeat_flag = &"flag.boss.rimewarden_defeated"
+rewards = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.rimecore"
+}, {
+"count": 1,
+"item_id": &"item.rimewarden_frostbow"
+}])
+music_id = &"music.boss.rimewarden"
+max_adds = 3

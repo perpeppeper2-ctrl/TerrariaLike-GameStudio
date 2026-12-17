@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://npc/npc_def.gd" id="1_qobwl"]
+
+[resource]
+script = ExtResource("1_qobwl")
+id = &"npc.sable"
+schema_version = 1
+name_key = "npc.sable.name"
+role = "alchemist"
+cabin_id = &"cabin.frostpeak_1"
+cabin_biome_id = &"biome.frostpeak_range"
+recruit_dialogue_keys = Array[String](["npc.sable.recruit.0", "npc.sable.recruit.1"])
+side_quest_id = &"quest.side_sable_reagents"
+dialogue_keys = {
+"greeting_boss": "npc.sable.dialogue.greeting_boss",
+"greeting_day": "npc.sable.dialogue.greeting_day",
+"greeting_night": "npc.sable.dialogue.greeting_night",
+"greeting_rain": "npc.sable.dialogue.greeting_rain"
+}
+shop_entries = Array[Dictionary]([{
+"buy_price": 28,
+"item_id": &"item.minor_healing_potion",
+"stock": 10
+}, {
+"buy_price": 44,
+"item_id": &"item.mana_potion",
+"stock": 10
+}, {
+"buy_price": 52,
+"item_id": &"item.warming_tonic",
+"stock": 6
+}, {
+"buy_price": 52,
+"item_id": &"item.cooling_tonic",
+"stock": 6
+}, {
+"buy_price": 12,
+"item_id": &"item.glowcap",
+"stock": 20
+}, {
+"buy_price": 10,
+"item_id": &"item.rimebloom",
+"stock": 10
+}])
+tags = Array[String](["npc", "alchemist"])

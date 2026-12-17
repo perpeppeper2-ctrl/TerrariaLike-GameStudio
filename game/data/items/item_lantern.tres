@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_d2cs3"]
+
+[resource]
+script = ExtResource("1_d2cs3")
+id = &"item.lantern"
+schema_version = 1
+name_key = "item.lantern.name"
+description_key = "item.lantern.description"
+category = "placeable"
+max_stack = 200
+value = 18
+tags = Array[String](["furniture"])
+placeable_data = {
+"tile_id": &"tile.lantern"
+}

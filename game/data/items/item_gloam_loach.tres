@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_sxs76"]
+
+[resource]
+script = ExtResource("1_sxs76")
+id = &"item.gloam_loach"
+schema_version = 1
+name_key = "item.gloam_loach.name"
+description_key = "item.gloam_loach.description"
+category = "fish"
+max_stack = 200
+value = 26

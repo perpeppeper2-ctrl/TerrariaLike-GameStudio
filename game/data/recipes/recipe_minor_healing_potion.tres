@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_supo1"]
+
+[resource]
+script = ExtResource("1_supo1")
+id = &"recipe.minor_healing_potion"
+schema_version = 1
+name_key = "recipe.minor_healing_potion.name"
+station_id = &"station.alchemy_table"
+inputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.glowcap"
+}, {
+"count": 1,
+"item_id": &"item.moss_fiber"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.minor_healing_potion"
+}])
+category = "alchemy"
+sort_order = 238

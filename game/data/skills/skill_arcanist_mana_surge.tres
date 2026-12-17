@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://player/skill_def.gd" id="1_4wt5g"]
+
+[resource]
+script = ExtResource("1_4wt5g")
+id = &"skill.arcanist_mana_surge"
+schema_version = 1
+name_key = "skill.arcanist_mana_surge.name"
+description_key = "skill.arcanist_mana_surge.description"
+discipline = "arcanist"
+tier = 3
+node_index = 0
+max_rank = 3
+prerequisites = Array[StringName]([&"skill.arcanist_arcane_ward"])
+kind = "active"
+cooldown_sec = 12.0
+resource = "mana"
+resource_cost = 16
+effects = {
+"power_per_rank": 4
+}

@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="BossDef" format=3]
+
+[ext_resource type="Script" path="res://enemies/boss_def.gd" id="1_owmi7"]
+
+[resource]
+script = ExtResource("1_owmi7")
+id = &"boss.grovetusk"
+schema_version = 1
+name_key = "boss.grovetusk.name"
+biomes = Array[StringName]([&"biome.verdant_woods"])
+threat_tier = 1
+difficulty = 1
+max_hp = 320
+defense = 3
+move_speed = 44.0
+hurtbox = Vector2(32, 32)
+behavior_id = &"boss_basic"
+attacks = Array[Dictionary]([{
+"active_sec": 0.2,
+"cooldown_sec": 2.0,
+"damage": 16,
+"damage_type": "physical",
+"id": &"atk.grovetusk_0",
+"knockback": 160.0,
+"range": 64.0,
+"recovery_sec": 0.35,
+"telegraph_id": &"telegraph.grovetusk_slam",
+"windup_sec": 0.5
+}, {
+"active_sec": 0.2,
+"cooldown_sec": 2.0,
+"damage": 20,
+"damage_type": "physical",
+"id": &"atk.grovetusk_1",
+"knockback": 160.0,
+"range": 64.0,
+"recovery_sec": 0.35,
+"telegraph_id": &"telegraph.grovetusk_root",
+"windup_sec": 0.5
+}])
+loot_table_id = &"loot.grovetusk"
+xp_override = 250
+phases = Array[Dictionary]([{
+"banner_key": "boss.grovetusk.phase_0.banner",
+"behavior_ids": [&"boss_phase_0"],
+"invulnerable": false,
+"threshold": 1.0
+}, {
+"banner_key": "boss.grovetusk.phase_1.banner",
+"behavior_ids": [&"boss_phase_1"],
+"invulnerable": false,
+"threshold": 0.5
+}])
+arena_kind = "verdant_grove"
+intro_key = "boss.grovetusk.intro"
+defeat_flag = &"flag.boss.grovetusk_defeated"
+rewards = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.groveheart"
+}])
+music_id = &"music.boss.grovetusk"
+max_adds = 2

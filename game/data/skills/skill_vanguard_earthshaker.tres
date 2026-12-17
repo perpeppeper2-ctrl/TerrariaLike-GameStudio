@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://player/skill_def.gd" id="1_yrihl"]
+
+[resource]
+script = ExtResource("1_yrihl")
+id = &"skill.vanguard_earthshaker"
+schema_version = 1
+name_key = "skill.vanguard_earthshaker.name"
+description_key = "skill.vanguard_earthshaker.description"
+discipline = "vanguard"
+tier = 3
+node_index = 0
+max_rank = 3
+prerequisites = Array[StringName]([&"skill.vanguard_shield_bash"])
+kind = "active"
+cooldown_sec = 12.0
+resource = "stamina"
+resource_cost = 16
+effects = {
+"power_per_rank": 4
+}

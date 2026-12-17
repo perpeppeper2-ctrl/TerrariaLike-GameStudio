@@ -1,31 +1,40 @@
 extends SceneTree
-## Standalone content validation (docs/TEST_PLAN.md §3.3, Phase 2 scope).
+## Standalone content validation (docs/TEST_PLAN.md §3.3).
 ## Run from the repo root:
 ##   godot --headless --path game --script <abs>/tools/validate_content.gd
-## Phase 2 validates the schema subset implemented in ContentDB and reports the
-## 1.0 content minimum as not yet met (full counts are a Phase 5/7 gate).
 
 
 func _initialize() -> void:
 	var db = load("res://core/content_db.gd").new()
 	var errors: PackedStringArray = db.load_all("res://data")
-	var tile_count: int = db.tiles.size()
-	var item_count: int = db.items.size()
-	print("Content validation: tiles=%d items=%d recipes=%d statuses=%d skills=%d enemies=%d loot=%d errors=%d" % [
-		tile_count,
-		item_count,
+	var min_errors: PackedStringArray = db.validate_1_0_minimums()
+	print("Content validation: tiles=%d walls=%d items=%d recipes=%d statuses=%d skills=%d biomes=%d weather=%d enemies=%d bosses=%d loot=%d npcs=%d quests=%d crops=%d fish_tables=%d errors=%d min_errors=%d" % [
+		db.tiles.size(),
+		db.walls.size(),
+		db.items.size(),
 		db.recipes.size(),
 		db.statuses.size(),
 		db.skills.size(),
+		db.biomes.size(),
+		db.weather.size(),
 		db.enemies.size(),
+		db.bosses.size(),
 		db.loot_tables.size(),
+		db.npcs.size(),
+		db.quests.size(),
+		db.crops.size(),
+		db.fish_tables.size(),
 		errors.size(),
+		min_errors.size(),
 	])
 	for message: String in errors:
 		printerr("INVALID: " + message)
-	print("1.0 content minimum: NOT YET MET (Phase 4 subset only; full content is a Phase 5/7 gate)")
-	var failed := not errors.is_empty() or tile_count == 0 or item_count == 0
+	for message: String in min_errors:
+		printerr("MINIMUM_UNMET: " + message)
+	var failed: bool = not errors.is_empty() or not min_errors.is_empty() or db.tiles.is_empty() or db.items.is_empty()
 	if failed:
 		printerr("Content validation FAILED")
+	else:
+		print("1.0 content minimums: PASSED")
 	db.free()
 	quit(1 if failed else 0)

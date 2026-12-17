@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_def.gd" id="1_1cmqw"]
+
+[resource]
+script = ExtResource("1_1cmqw")
+id = &"quest.notice_fish_skipper"
+schema_version = 1
+title_key = "quest.notice_fish_skipper.title"
+description_key = "quest.notice_fish_skipper.description"
+kind = "notice"
+objectives = Array[Dictionary]([{
+"count": 2,
+"description_key": "quest.notice_fish_skipper.objective.0",
+"target_id": &"item.pond_skipper",
+"type": "fish"
+}])
+rewards = Array[Dictionary]([{
+"amount": 30,
+"type": "lumen"
+}, {
+"amount": 25,
+"type": "xp"
+}])
+repeatable = true
+available_from = "board"
+sort_order = 23

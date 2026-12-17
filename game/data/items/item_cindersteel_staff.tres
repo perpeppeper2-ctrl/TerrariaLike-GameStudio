@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_kn1ng"]
+
+[resource]
+script = ExtResource("1_kn1ng")
+id = &"item.cindersteel_staff"
+schema_version = 1
+name_key = "item.cindersteel_staff.name"
+description_key = "item.cindersteel_staff.description"
+category = "weapon"
+max_stack = 1
+rarity = "epic"
+value = 145
+weapon_data = {
+"active_sec": 0.15,
+"attack_kind": "cone",
+"damage": 26,
+"damage_type": "arcane",
+"discipline": "arcanist",
+"knockback": 110.0,
+"reach_px": 110.0,
+"recovery_sec": 0.2,
+"resource": "mana",
+"resource_cost": 8.0,
+"speed_px_s": 0.0,
+"windup_sec": 0.18
+}

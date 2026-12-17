@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FishTableDef" format=3]
+
+[ext_resource type="Script" path="res://world/fish_table_def.gd" id="1_5qplr"]
+
+[resource]
+script = ExtResource("1_5qplr")
+id = &"fish_table.hollow"
+schema_version = 1
+biome_id = &"biome.hollow_deep"
+entries = Array[Dictionary]([{
+"item_id": &"item.gloam_loach",
+"time": "any",
+"weather_ids": Array[StringName]([]),
+"weight": 100.0
+}])

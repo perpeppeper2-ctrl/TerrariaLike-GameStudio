@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_bl4yc"]
+
+[resource]
+script = ExtResource("1_bl4yc")
+id = &"recipe.sunbrass_staff"
+schema_version = 1
+name_key = "recipe.sunbrass_staff.name"
+station_id = &"station.sunforge"
+inputs = Array[Dictionary]([{
+"count": 3,
+"item_id": &"item.sunbrass_bar"
+}, {
+"count": 2,
+"item_id": &"item.sand_block"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.sunbrass_staff"
+}])
+category = "weapons"
+sort_order = 140

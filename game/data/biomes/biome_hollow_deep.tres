@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BiomeDef" format=3]
+
+[ext_resource type="Script" path="res://world/biome_def.gd" id="1_mh0gj"]
+
+[resource]
+script = ExtResource("1_mh0gj")
+id = &"biome.hollow_deep"
+schema_version = 1
+name_key = "biome.hollow_deep.name"
+layer = "underground"
+surface_tile_id = &"tile.gloam_rock"
+subsurface_tile_id = &"tile.gloam_rock"
+stone_tile_id = &"tile.gloam_rock"
+decor_ids = Array[StringName]([&"tile.waypoint", &"tile.torch"])
+plant_ids = Array[StringName]([&"tile.skybloom"])
+water_fish_table_id = &"fish_table.hollow"
+enemy_spawn_entries = Array[Dictionary]([{
+"enemy_id": &"enemy.gloam_crawler",
+"max_depth_band": "hollow",
+"min_depth_band": "hollow",
+"time": "any",
+"weight": 10.0
+}, {
+"enemy_id": &"enemy.crystal_sentinel",
+"max_depth_band": "hollow",
+"min_depth_band": "hollow",
+"time": "any",
+"weight": 5.0
+}, {
+"enemy_id": &"enemy.echo_moth",
+"max_depth_band": "hollow",
+"min_depth_band": "hollow",
+"time": "any",
+"weight": 5.0
+}, {
+"enemy_id": &"enemy.hollow_husk",
+"max_depth_band": "hollow",
+"min_depth_band": "hollow",
+"time": "any",
+"weight": 5.0
+}])
+music_id = &"music.biome.hollow"
+ambience_id = &"ambience.hollow_deep"
+weather_ids = Array[StringName]([&"weather.clear"])
+surface_color = Color(0.25, 0.22, 0.45, 1)
+parallax_ref = &"parallax.hollow_deep"
+tags = Array[String](["underground", "deep"])

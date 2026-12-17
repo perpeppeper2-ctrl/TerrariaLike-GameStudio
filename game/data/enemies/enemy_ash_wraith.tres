@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_def.gd" id="1_7o52p"]
+
+[resource]
+script = ExtResource("1_7o52p")
+id = &"enemy.ash_wraith"
+schema_version = 1
+name_key = "enemy.ash_wraith.name"
+biomes = Array[StringName]([&"biome.cinder_peaks"])
+threat_tier = 3
+max_hp = 48
+defense = 2
+move_speed = 42.0
+hurtbox = Vector2(16, 16)
+behavior_id = &"ranged_ground"
+attacks = Array[Dictionary]([{
+"active_sec": 0.15,
+"cooldown_sec": 1.4,
+"damage": 16,
+"damage_type": "fire",
+"id": &"atk.ash_wraith",
+"knockback": 100.0,
+"range": 30.0,
+"recovery_sec": 0.25,
+"status_effect_id": &"status.scorched",
+"telegraph_id": &"telegraph.enemy_ash_wraith",
+"windup_sec": 0.35
+}])
+loot_table_id = &"loot.ash_wraith"
+spawn_weight = 1.0
+max_alive = 4
+tags = Array[String](["regular", "cinder"])

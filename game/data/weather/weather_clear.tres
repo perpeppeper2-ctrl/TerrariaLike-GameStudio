@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeatherDef" format=3]
+
+[ext_resource type="Script" path="res://world/weather_def.gd" id="1_nckiv"]
+
+[resource]
+script = ExtResource("1_nckiv")
+id = &"weather.clear"
+schema_version = 1
+name_key = "weather.clear.name"
+biome_ids = Array[StringName]([&"biome.hollow_deep"])
+weight = 100.0
+duration_min_sec = 240.0
+duration_max_sec = 480.0
+vfx_id = &"vfx.clear"
+sfx_id = &"sfx.clear"
+tags = Array[String](["clear", "underground"])

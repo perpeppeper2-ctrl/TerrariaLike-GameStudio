@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TelegraphDef" format=3]
+
+[ext_resource type="Script" path="res://combat/telegraph_def.gd" id="1_ircsm"]
+
+[resource]
+script = ExtResource("1_ircsm")
+id = &"telegraph.cinderhorn_vents"
+schema_version = 1
+vfx_id = &"vfx.cinderhorn_vents"
+sfx_id = &"sfx.cinderhorn_vents"
+shape = "circle"
+length_px = 80.0
+width_px = 80.0

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TileDef" format=3]
+
+[ext_resource type="Script" path="res://world/tile_def.gd" id="1_46ffk"]
+
+[resource]
+script = ExtResource("1_46ffk")
+id = &"tile.ice_slick"
+schema_version = 1
+name_key = "tile.ice_slick.name"
+kind = "decor"
+solid = false
+collision_shape = "none"
+blocks_light = false
+hardness = 0.3
+required_tool = "hammer"
+required_tier = 0
+tags = Array[String](["trap", "ice", "telegraph"])
+atlas_ref = &"tileset.placeholder"

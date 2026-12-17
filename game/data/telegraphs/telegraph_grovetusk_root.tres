@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TelegraphDef" format=3]
+
+[ext_resource type="Script" path="res://combat/telegraph_def.gd" id="1_lv4fi"]
+
+[resource]
+script = ExtResource("1_lv4fi")
+id = &"telegraph.grovetusk_root"
+schema_version = 1
+vfx_id = &"vfx.grovetusk_root"
+sfx_id = &"sfx.grovetusk_root"
+shape = "line"
+length_px = 160.0
+width_px = 24.0

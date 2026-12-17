@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FishTableDef" format=3]
+
+[ext_resource type="Script" path="res://world/fish_table_def.gd" id="1_f82si"]
+
+[resource]
+script = ExtResource("1_f82si")
+id = &"fish_table.frostpeak"
+schema_version = 1
+biome_id = &"biome.frostpeak_range"
+enabled_weather_ids = Array[StringName]([&"weather.clear_frostpeak", &"weather.snowfall", &"weather.blizzard"])
+entries = Array[Dictionary]([{
+"item_id": &"item.snowfin",
+"time": "any",
+"weather_ids": Array[StringName]([]),
+"weight": 80.0
+}, {
+"item_id": &"item.moonfin",
+"time": "night",
+"weather_ids": Array[StringName]([]),
+"weight": 20.0
+}])

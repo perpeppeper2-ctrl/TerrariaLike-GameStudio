@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_mtpsf"]
+
+[resource]
+script = ExtResource("1_mtpsf")
+id = &"item.glowbean_stew"
+schema_version = 1
+name_key = "item.glowbean_stew.name"
+description_key = "item.glowbean_stew.description"
+category = "consumable"
+max_stack = 200
+value = 20
+tags = Array[String](["meal"])
+consumable_data = {
+"cooldown_group": "none",
+"cooldown_sec": 0.0,
+"effect_id": &"status.well_fed_glowbean_stew",
+"heal_hp": 30,
+"restore_mana": 20
+}

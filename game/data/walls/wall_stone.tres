@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WallDef" format=3]
+
+[ext_resource type="Script" path="res://world/wall_def.gd" id="1_a8w75"]
+
+[resource]
+script = ExtResource("1_a8w75")
+id = &"wall.stone"
+schema_version = 1
+name_key = "wall.stone.name"
+hardness = 1.0
+required_tool = "hammer"
+required_tier = 0
+drops = Array[Dictionary]([{
+"chance": 1.0,
+"item_id": &"item.stone_wall",
+"max_count": 1,
+"min_count": 1
+}])
+tags = Array[String](["crafted"])
+atlas_ref = &"tileset.placeholder"

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_def.gd" id="1_hwl8p"]
+
+[resource]
+script = ExtResource("1_hwl8p")
+id = &"quest.notice_scout_sunscar"
+schema_version = 1
+title_key = "quest.notice_scout_sunscar.title"
+description_key = "quest.notice_scout_sunscar.description"
+kind = "notice"
+objectives = Array[Dictionary]([{
+"count": 1,
+"description_key": "quest.notice_scout_sunscar.objective.0",
+"target_id": &"biome.sunscar_desert",
+"type": "reach"
+}])
+rewards = Array[Dictionary]([{
+"amount": 35,
+"type": "lumen"
+}, {
+"amount": 25,
+"type": "xp"
+}])
+repeatable = true
+available_from = "board"
+sort_order = 24

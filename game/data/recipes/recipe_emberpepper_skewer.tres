@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_l0hcc"]
+
+[resource]
+script = ExtResource("1_l0hcc")
+id = &"recipe.emberpepper_skewer"
+schema_version = 1
+name_key = "recipe.emberpepper_skewer.name"
+station_id = &"station.campfire"
+inputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.emberpepper"
+}, {
+"count": 1,
+"item_id": &"item.ember_ore"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.emberpepper_skewer"
+}])
+category = "cooking"
+sort_order = 205

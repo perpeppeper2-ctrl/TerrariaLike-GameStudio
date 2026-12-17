@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://player/skill_def.gd" id="1_1iakt"]
+
+[resource]
+script = ExtResource("1_1iakt")
+id = &"skill.arcanist_ember_bolt"
+schema_version = 1
+name_key = "skill.arcanist_ember_bolt.name"
+description_key = "skill.arcanist_ember_bolt.description"
+discipline = "arcanist"
+tier = 1
+node_index = 1
+max_rank = 3
+kind = "active"
+cooldown_sec = 8.0
+resource = "mana"
+resource_cost = 12
+effects = {
+"power_per_rank": 2
+}

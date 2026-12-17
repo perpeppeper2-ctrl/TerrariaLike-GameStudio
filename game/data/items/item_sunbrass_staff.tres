@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_mn1b1"]
+
+[resource]
+script = ExtResource("1_mn1b1")
+id = &"item.sunbrass_staff"
+schema_version = 1
+name_key = "item.sunbrass_staff.name"
+description_key = "item.sunbrass_staff.description"
+category = "weapon"
+max_stack = 1
+rarity = "rare"
+value = 105
+weapon_data = {
+"active_sec": 0.15,
+"attack_kind": "cone",
+"damage": 20,
+"damage_type": "arcane",
+"discipline": "arcanist",
+"knockback": 110.0,
+"reach_px": 110.0,
+"recovery_sec": 0.2,
+"resource": "mana",
+"resource_cost": 7.0,
+"speed_px_s": 0.0,
+"windup_sec": 0.16
+}

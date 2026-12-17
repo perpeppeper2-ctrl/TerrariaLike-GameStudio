@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LootTableDef" format=3]
+
+[ext_resource type="Script" path="res://enemies/loot_table_def.gd" id="1_drw45"]
+
+[resource]
+script = ExtResource("1_drw45")
+id = &"loot.glasswing"
+schema_version = 1
+rolls_min = 1
+rolls_max = 2
+entries = Array[Dictionary]([{
+"chance": 1.0,
+"item_id": &"item.sunstone_ore",
+"max_count": 200,
+"min_count": 1,
+"weight": 80.0
+}])
+guaranteed = Array[Dictionary]([{
+"item_id": &"item.sand_block",
+"max_count": 2,
+"min_count": 1
+}])

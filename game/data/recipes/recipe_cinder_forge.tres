@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_ru1do"]
+
+[resource]
+script = ExtResource("1_ru1do")
+id = &"recipe.cinder_forge"
+schema_version = 1
+name_key = "recipe.cinder_forge.name"
+station_id = &"station.workbench"
+inputs = Array[Dictionary]([{
+"count": 8,
+"item_id": &"item.stone_block"
+}, {
+"count": 4,
+"item_id": &"item.basalt_block"
+}, {
+"count": 2,
+"item_id": &"item.torch"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.cinder_forge"
+}])
+category = "stations"
+sort_order = 80

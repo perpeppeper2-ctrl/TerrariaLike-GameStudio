@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://player/skill_def.gd" id="1_dxpqd"]
+
+[resource]
+script = ExtResource("1_dxpqd")
+id = &"skill.arcanist_frost_nova"
+schema_version = 1
+name_key = "skill.arcanist_frost_nova.name"
+description_key = "skill.arcanist_frost_nova.description"
+discipline = "arcanist"
+tier = 2
+node_index = 1
+max_rank = 3
+prerequisites = Array[StringName]([&"skill.arcanist_ember_bolt"])
+kind = "passive"
+effects = {
+"power_per_rank": 3
+}

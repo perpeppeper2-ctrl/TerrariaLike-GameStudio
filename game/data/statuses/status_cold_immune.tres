@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusEffectDef" format=3]
+
+[ext_resource type="Script" path="res://combat/status_effect_def.gd" id="1_fc4fq"]
+
+[resource]
+script = ExtResource("1_fc4fq")
+id = &"status.cold_immune"
+schema_version = 1
+name_key = "status.cold_immune.name"
+description_key = "status.cold_immune.description"
+duration_default_sec = 120.0
+stack_rule = "refresh"
+tags = Array[String](["buff", "cold_immune"])

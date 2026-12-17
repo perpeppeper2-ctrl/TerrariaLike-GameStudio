@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_def.gd" id="1_7swj8"]
+
+[resource]
+script = ExtResource("1_7swj8")
+id = &"quest.side_wren_shrine"
+schema_version = 1
+title_key = "quest.side_wren_shrine.title"
+description_key = "quest.side_wren_shrine.description"
+kind = "side"
+objectives = Array[Dictionary]([{
+"count": 1,
+"description_key": "quest.side_wren_shrine.objective.0",
+"target_id": &"biome.cinder_peaks",
+"type": "reach"
+}])
+rewards = Array[Dictionary]([{
+"count": 2,
+"item_id": &"item.lantern",
+"type": "item"
+}, {
+"amount": 65,
+"type": "xp"
+}])
+turn_in_npc_id = &"npc.wren"
+available_from = "npc"
+sort_order = 15

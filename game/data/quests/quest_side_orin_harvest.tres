@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_def.gd" id="1_36vvf"]
+
+[resource]
+script = ExtResource("1_36vvf")
+id = &"quest.side_orin_harvest"
+schema_version = 1
+title_key = "quest.side_orin_harvest.title"
+description_key = "quest.side_orin_harvest.description"
+kind = "side"
+objectives = Array[Dictionary]([{
+"count": 3,
+"description_key": "quest.side_orin_harvest.objective.0",
+"target_id": &"item.sunroot",
+"type": "gather"
+}])
+rewards = Array[Dictionary]([{
+"count": 3,
+"item_id": &"item.glowbean_seed",
+"type": "item"
+}, {
+"amount": 50,
+"type": "xp"
+}])
+turn_in_npc_id = &"npc.orin"
+available_from = "npc"
+sort_order = 11

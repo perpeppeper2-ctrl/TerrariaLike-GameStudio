@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TelegraphDef" format=3]
+
+[ext_resource type="Script" path="res://combat/telegraph_def.gd" id="1_8pyyb"]
+
+[resource]
+script = ExtResource("1_8pyyb")
+id = &"telegraph.enemy_gloam_crawler"
+schema_version = 1
+vfx_id = &"vfx.enemy_gloam_crawler"
+sfx_id = &"sfx.enemy_gloam_crawler"
+shape = "circle"
+length_px = 36.0
+width_px = 36.0

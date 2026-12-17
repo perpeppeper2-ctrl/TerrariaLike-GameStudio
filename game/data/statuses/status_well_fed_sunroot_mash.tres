@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StatusEffectDef" format=3]
+
+[ext_resource type="Script" path="res://combat/status_effect_def.gd" id="1_damd0"]
+
+[resource]
+script = ExtResource("1_damd0")
+id = &"status.well_fed_sunroot_mash"
+schema_version = 1
+name_key = "status.well_fed_sunroot_mash.name"
+description_key = "status.well_fed_sunroot_mash.description"
+duration_default_sec = 300.0
+stack_rule = "replace"
+tick_interval_sec = 2.0
+hp_delta_per_tick = 1
+stat_modifiers = {
+"move_speed_pct": 0.05
+}
+tags = Array[String](["buff", "well_fed"])

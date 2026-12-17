@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="TileDef" format=3]
+
+[ext_resource type="Script" path="res://world/tile_def.gd" id="1_hsbya"]
+
+[resource]
+script = ExtResource("1_hsbya")
+id = &"tile.door"
+schema_version = 1
+name_key = "tile.door.name"
+kind = "door"
+solid = false
+collision_shape = "none"
+blocks_light = false
+hardness = 0.5
+required_tool = "hammer"
+required_tier = 0
+drops = Array[Dictionary]([{
+"chance": 1.0,
+"item_id": &"item.door",
+"max_count": 1,
+"min_count": 1
+}])
+place_item_id = &"item.door"
+interact_action = &"open_door"
+tags = Array[String](["door", "furniture"])
+atlas_ref = &"tileset.placeholder"

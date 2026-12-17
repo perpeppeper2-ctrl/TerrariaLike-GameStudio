@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_4ee8m"]
+
+[resource]
+script = ExtResource("1_4ee8m")
+id = &"item.hollow_crown"
+schema_version = 1
+name_key = "item.hollow_crown.name"
+description_key = "item.hollow_crown.description"
+category = "accessory"
+max_stack = 1
+rarity = "legendary"
+value = 500
+accessory_data = {
+"effects": {
+"cold_immune": true,
+"health_regen_per_sec": 0.5,
+"heat_immune": true,
+"knockback_resist_pct": 0.4,
+"move_speed_pct": 0.1
+}
+}

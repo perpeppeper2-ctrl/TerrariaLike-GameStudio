@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeatherDef" format=3]
+
+[ext_resource type="Script" path="res://world/weather_def.gd" id="1_u0f4w"]
+
+[resource]
+script = ExtResource("1_u0f4w")
+id = &"weather.ashfall"
+schema_version = 1
+name_key = "weather.ashfall.name"
+biome_ids = Array[StringName]([&"biome.cinder_peaks"])
+weight = 30.0
+duration_min_sec = 240.0
+duration_max_sec = 360.0
+visibility_modifier = 0.7
+vfx_id = &"vfx.ashfall"
+sfx_id = &"sfx.ashfall"
+tags = Array[String](["ash"])

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_def.gd" id="1_8wmtt"]
+
+[resource]
+script = ExtResource("1_8wmtt")
+id = &"enemy.sunwillow_wisp"
+schema_version = 1
+name_key = "enemy.sunwillow_wisp.name"
+biomes = Array[StringName]([&"biome.verdant_woods"])
+threat_tier = 1
+max_hp = 20
+move_speed = 60.0
+hurtbox = Vector2(16, 16)
+behavior_id = &"night_flyer"
+attacks = Array[Dictionary]([{
+"active_sec": 0.15,
+"cooldown_sec": 1.4,
+"damage": 9,
+"damage_type": "physical",
+"id": &"atk.sunwillow_wisp",
+"knockback": 100.0,
+"range": 30.0,
+"recovery_sec": 0.25,
+"telegraph_id": &"telegraph.enemy_sunwillow_wisp",
+"windup_sec": 0.35
+}])
+loot_table_id = &"loot.sunwillow_wisp"
+spawn_weight = 1.0
+max_alive = 4
+tags = Array[String](["regular", "verdant"])

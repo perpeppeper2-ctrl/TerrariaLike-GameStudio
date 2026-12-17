@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_y67kr"]
+
+[resource]
+script = ExtResource("1_y67kr")
+id = &"recipe.frostforged_chest"
+schema_version = 1
+name_key = "recipe.frostforged_chest.name"
+station_id = &"station.rime_loom"
+inputs = Array[Dictionary]([{
+"count": 3,
+"item_id": &"item.frost_silk"
+}, {
+"count": 2,
+"item_id": &"item.frostquartz_ore"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.frostforged_chest"
+}])
+category = "armor"
+sort_order = 151

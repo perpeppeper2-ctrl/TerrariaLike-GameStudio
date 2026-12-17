@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TelegraphDef" format=3]
+
+[ext_resource type="Script" path="res://combat/telegraph_def.gd" id="1_earmv"]
+
+[resource]
+script = ExtResource("1_earmv")
+id = &"telegraph.rimewarden_ring"
+schema_version = 1
+vfx_id = &"vfx.rimewarden_ring"
+sfx_id = &"sfx.rimewarden_ring"
+shape = "circle"
+length_px = 112.0
+width_px = 112.0

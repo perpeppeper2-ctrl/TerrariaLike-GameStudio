@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_dmfli"]
+
+[resource]
+script = ExtResource("1_dmfli")
+id = &"item.healing_potion"
+schema_version = 1
+name_key = "item.healing_potion.name"
+description_key = "item.healing_potion.description"
+category = "consumable"
+max_stack = 200
+value = 42
+tags = Array[String](["potion"])
+consumable_data = {
+"cooldown_group": "heal",
+"cooldown_sec": 8.0,
+"effect_id": &"",
+"heal_hp": 70,
+"restore_mana": 0
+}

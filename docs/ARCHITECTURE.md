@@ -1,6 +1,6 @@
 # Architecture — v1.0 Phase 1
 
-**Status:** Phase 1 architecture approved by user `(ok)` at the Phase 1 gate (2026-12-16). Phase 2 implements a bounded subset (see `docs/PHASE_2_REPORT.md`); the rest of this document remains the blueprint for Phases 3–6. Changes require an ADR or documented architecture update.
+**Status:** Phase 1 architecture approved by user `(ok)` at the Phase 1 gate (2026-12-16). Phases 2–5 implement bounded pure-system/data subsets (see `docs/PHASE_2_REPORT.md` … `docs/PHASE_5_REPORT.md`); the rest of this document remains the blueprint for Phases 6–8. Changes require an ADR or documented architecture update.
 
 ## 1. Engine and language
 
@@ -78,6 +78,8 @@ Exactly five autoloads, app-level only:
 Autoload order: `SettingsStore`, `ContentDB`, `GameEvents`, `SaveService`, `App`.
 
 **Phase 3 implementation note:** `SettingsStore`, `ContentDB`, `GameEvents`, and `SaveService` (first four of the five autoloads) are registered in `game/project.godot`; `App` remains for Phase 4+. `SaveService` reads `/root/ContentDB` and emits to `/root/GameEvents` only when `is_inside_tree()` is true so pure/standalone unit tests remain decoupled.
+
+**Phase 5 implementation note:** world/simulation content is implemented as pure `RefCounted`/static modules without scene nodes or autoloads: `BiomeDef`, `WallDef`, `WeatherDef`, `CropDef`, `FishTableDef`, `BossDef`, `NpcDef`, `QuestDef`, `TimeWeather`, `SpawnDirector`, `LiquidSimulator`, `HousingValidator`, `CropSystem`, `FishingSystem`, `BossRuntime`, `NpcRuntime`, `TradeService`, `QuestLog`, `WorldStructures`, and `TerrainGenerator` ore/structure integration. `WorldRuntime` (scene orchestration tick), worker-thread chunk generation offload, rendering/UI, and audio/VFX nodes are not implemented yet; `App` remains unregistered.
 
 Any additional singleton requires an architecture update and Lead approval. World/runtime systems (`WorldRuntime`, `AudioDirector`, `UIRouter`) are nodes owned by the active game scene, not autoloads.
 

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_def.gd" id="1_lj28a"]
+
+[resource]
+script = ExtResource("1_lj28a")
+id = &"enemy.cinder_imp"
+schema_version = 1
+name_key = "enemy.cinder_imp.name"
+biomes = Array[StringName]([&"biome.cinder_peaks"])
+threat_tier = 3
+max_hp = 36
+defense = 2
+move_speed = 86.0
+hurtbox = Vector2(16, 16)
+behavior_id = &"fast_melee"
+attacks = Array[Dictionary]([{
+"active_sec": 0.15,
+"cooldown_sec": 1.4,
+"damage": 15,
+"damage_type": "fire",
+"id": &"atk.cinder_imp",
+"knockback": 100.0,
+"range": 30.0,
+"recovery_sec": 0.25,
+"status_effect_id": &"status.scorched",
+"telegraph_id": &"telegraph.enemy_cinder_imp",
+"windup_sec": 0.35
+}])
+loot_table_id = &"loot.cinder_imp"
+spawn_weight = 1.0
+max_alive = 4
+tags = Array[String](["regular", "cinder"])

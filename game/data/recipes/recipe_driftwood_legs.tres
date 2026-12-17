@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_d6oc7"]
+
+[resource]
+script = ExtResource("1_d6oc7")
+id = &"recipe.driftwood_legs"
+schema_version = 1
+name_key = "recipe.driftwood_legs.name"
+station_id = &"station.hand"
+inputs = Array[Dictionary]([{
+"count": 3,
+"item_id": &"item.wood_block"
+}, {
+"count": 1,
+"item_id": &"item.moss_fiber"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.driftwood_legs"
+}])
+category = "armor"
+sort_order = 165

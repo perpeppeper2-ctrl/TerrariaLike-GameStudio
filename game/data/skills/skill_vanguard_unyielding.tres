@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://player/skill_def.gd" id="1_x3jjd"]
+
+[resource]
+script = ExtResource("1_x3jjd")
+id = &"skill.vanguard_unyielding"
+schema_version = 1
+name_key = "skill.vanguard_unyielding.name"
+description_key = "skill.vanguard_unyielding.description"
+discipline = "vanguard"
+tier = 3
+node_index = 1
+max_rank = 3
+prerequisites = Array[StringName]([&"skill.vanguard_bulwark"])
+kind = "active"
+cooldown_sec = 12.0
+resource = "stamina"
+resource_cost = 16
+effects = {
+"power_per_rank": 4
+}

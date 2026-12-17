@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_ijfa5"]
+
+[resource]
+script = ExtResource("1_ijfa5")
+id = &"item.table"
+schema_version = 1
+name_key = "item.table.name"
+description_key = "item.table.description"
+category = "placeable"
+max_stack = 200
+value = 12
+tags = Array[String](["furniture"])
+placeable_data = {
+"tile_id": &"tile.table"
+}

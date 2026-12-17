@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_h60c0"]
+
+[resource]
+script = ExtResource("1_h60c0")
+id = &"item.driftwood_rod"
+schema_version = 1
+name_key = "item.driftwood_rod.name"
+description_key = "item.driftwood_rod.description"
+category = "tool"
+max_stack = 1
+value = 16
+tool_data = {
+"tier": 0,
+"tool_kind": "rod",
+"use_stamina": 3.0,
+"use_time_sec": 0.4
+}

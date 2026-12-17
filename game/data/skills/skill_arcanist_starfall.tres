@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://player/skill_def.gd" id="1_xp0fu"]
+
+[resource]
+script = ExtResource("1_xp0fu")
+id = &"skill.arcanist_starfall"
+schema_version = 1
+name_key = "skill.arcanist_starfall.name"
+description_key = "skill.arcanist_starfall.description"
+discipline = "arcanist"
+tier = 3
+node_index = 1
+max_rank = 3
+prerequisites = Array[StringName]([&"skill.arcanist_frost_nova"])
+kind = "active"
+cooldown_sec = 12.0
+resource = "mana"
+resource_cost = 16
+effects = {
+"power_per_rank": 4
+}

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_bhfi4"]
+
+[resource]
+script = ExtResource("1_bhfi4")
+id = &"item.sunstone_ore"
+schema_version = 1
+name_key = "item.sunstone_ore.name"
+description_key = "item.sunstone_ore.description"
+category = "material"
+max_stack = 200
+value = 14

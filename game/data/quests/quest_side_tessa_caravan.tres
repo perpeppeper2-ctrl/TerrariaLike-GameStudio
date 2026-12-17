@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://quests/quest_def.gd" id="1_5nona"]
+
+[resource]
+script = ExtResource("1_5nona")
+id = &"quest.side_tessa_caravan"
+schema_version = 1
+title_key = "quest.side_tessa_caravan.title"
+description_key = "quest.side_tessa_caravan.description"
+kind = "side"
+objectives = Array[Dictionary]([{
+"count": 2,
+"description_key": "quest.side_tessa_caravan.objective.0",
+"target_id": &"item.resin",
+"type": "gather"
+}])
+rewards = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.chest",
+"type": "item"
+}, {
+"amount": 45,
+"type": "xp"
+}])
+turn_in_npc_id = &"npc.tessa"
+available_from = "npc"
+sort_order = 12

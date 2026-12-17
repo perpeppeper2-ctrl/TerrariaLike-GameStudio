@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://items/item_def.gd" id="1_itkrb"]
+
+[resource]
+script = ExtResource("1_itkrb")
+id = &"item.driftwood_sword"
+schema_version = 1
+name_key = "item.driftwood_sword.name"
+description_key = "item.driftwood_sword.description"
+category = "weapon"
+max_stack = 1
+value = 25
+weapon_data = {
+"active_sec": 0.15,
+"attack_kind": "melee_arc",
+"damage": 8,
+"damage_type": "physical",
+"discipline": "vanguard",
+"knockback": 110.0,
+"reach_px": 36.0,
+"recovery_sec": 0.2,
+"resource": "stamina",
+"resource_cost": 5.0,
+"speed_px_s": 0.0,
+"windup_sec": 0.12
+}

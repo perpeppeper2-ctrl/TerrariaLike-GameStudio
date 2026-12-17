@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeDef" format=3]
+
+[ext_resource type="Script" path="res://crafting/recipe_def.gd" id="1_vnk7x"]
+
+[resource]
+script = ExtResource("1_vnk7x")
+id = &"recipe.glass_window"
+schema_version = 1
+name_key = "recipe.glass_window.name"
+station_id = &"station.workbench"
+inputs = Array[Dictionary]([{
+"count": 2,
+"item_id": &"item.sand_block"
+}, {
+"count": 1,
+"item_id": &"item.ash_block"
+}])
+outputs = Array[Dictionary]([{
+"count": 1,
+"item_id": &"item.glass_window"
+}])
+category = "building"
+sort_order = 71

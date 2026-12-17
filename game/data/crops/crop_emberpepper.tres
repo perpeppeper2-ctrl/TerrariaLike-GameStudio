@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CropDef" format=3]
+
+[ext_resource type="Script" path="res://world/crop_def.gd" id="1_8krgv"]
+
+[resource]
+script = ExtResource("1_8krgv")
+id = &"crop.emberpepper"
+schema_version = 1
+name_key = "crop.emberpepper.name"
+seed_item_id = &"item.emberpepper_seed"
+produce_item_id = &"item.emberpepper"
+days_to_mature = 4
+harvest_min = 1
+harvest_max = 3
+bonus_seed_chance = 0.25
+plant_tile_id = &"tile.farmland"
+tags = Array[String](["crop"])
