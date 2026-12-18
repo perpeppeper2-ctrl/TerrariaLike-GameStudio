@@ -113,6 +113,9 @@ var last_slot_statuses: Array[Dictionary] = []
 
 var _autosave_timer: float = 0.0
 var _background_paused: bool = false
+var _background_saved_this_pause: bool = false
+var background_save_count: int = 0
+var last_background_save_ok: bool = false
 var _loaded_created_at: int = 0
 var _seed_regex: RegEx = null
 
@@ -158,6 +161,18 @@ func setup(
 	if app != null and app.has_signal("background_paused_changed"):
 		if not app.background_paused_changed.is_connected(_on_background_paused_changed):
 			app.background_paused_changed.connect(_on_background_paused_changed)
+	if app != null and app.has_signal("background_save_requested"):
+		if not app.background_save_requested.is_connected(_on_background_save_requested):
+			app.background_save_requested.connect(_on_background_save_requested)
+	if app != null and app.has_signal("background_resumed"):
+		if not app.background_resumed.is_connected(_on_background_resumed):
+			app.background_resumed.connect(_on_background_resumed)
+	if app != null and app.has_signal("back_requested"):
+		if not app.back_requested.is_connected(handle_back_request):
+			app.back_requested.connect(handle_back_request)
+	if app != null and app.has_signal("close_requested"):
+		if not app.close_requested.is_connected(_on_close_requested):
+			app.close_requested.connect(_on_close_requested)
 
 
 func _seed_valid(text: String) -> bool:
@@ -259,6 +274,7 @@ func _default_seed() -> String:
 func open_main_menu() -> void:
 	in_world = false
 	world = null
+	_background_saved_this_pause = false
 	if audio != null:
 		audio.set_paused(false)
 		audio.play_music("music.menu")
@@ -827,20 +843,49 @@ func apply_input_intent(intent: InputIntent) -> void:
 			select_hotbar(posmod(selected_hotbar + intent.hotbar_delta, InventoryContainer.HOTBAR_SLOTS))
 
 
-func _background_paused_changed(paused: bool) -> void:
-	_background_paused = paused
-	if audio != null:
-		audio.set_background_paused(paused)
-	state_changed.emit()
-
-
 func _on_background_paused_changed(paused: bool) -> void:
 	var should_pause := paused and bool(settings.get_value("audio/pause_on_background") if settings != null else true)
 	set_background_paused(should_pause)
+	if not paused:
+		_background_saved_this_pause = false
+
+
+func _on_background_save_requested() -> Dictionary:
+	if not in_world or save_service == null or _background_saved_this_pause:
+		return {"ok": false, "skipped": true}
+	var res := save_game()
+	last_background_save_ok = bool(res.get("ok", false))
+	if last_background_save_ok:
+		_background_saved_this_pause = true
+		background_save_count += 1
+	return res
+
+
+func _on_background_resumed() -> void:
+	_background_saved_this_pause = false
+
+
+func _on_close_requested() -> Dictionary:
+	return _on_background_save_requested()
+
+
+## Handles Android back button / gesture (NOTIFICATION_WM_GO_BACK_REQUEST).
+func handle_back_request() -> bool:
+	if current_screen == "death":
+		return false
+	if pending_save_quit or pending_delete_slot != 0:
+		return back()
+	if current_screen in ["hud", "tutorial_hint"]:
+		return open_screen("pause")
+	if current_screen == "pause":
+		return open_screen("hud")
+	return back()
 
 
 func set_background_paused(paused: bool) -> void:
 	_background_paused = paused
+	if not paused:
+		_background_saved_this_pause = false
 	if audio != null:
 		audio.set_background_paused(paused and bool(settings.get_value("audio/pause_on_background") if settings != null else true))
 	state_changed.emit()

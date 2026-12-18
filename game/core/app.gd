@@ -9,6 +9,10 @@ signal quality_tier_changed(tier: String)
 signal effective_quality_changed(platform_class: String, tier: String, config: Dictionary)
 signal locale_changed(locale: String)
 signal background_paused_changed(paused: bool)
+signal background_save_requested()
+signal background_resumed()
+signal back_requested()
+signal close_requested()
 signal input_device_changed(device: String)
 
 const LocalizationServiceScript = preload("res://core/localization_service.gd")
@@ -48,6 +52,7 @@ const INPUT_DEVICE_TOUCH := "touch"
 var localization: Variant = null
 var store: Node = null
 var _background_paused: bool = false
+var _in_background: bool = false
 var _current_device: String = INPUT_DEVICE_KEYBOARD
 var _applied: Dictionary = {}
 
@@ -79,8 +84,19 @@ func _store_value(key: String) -> Variant:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		_set_background_paused(true)
+		if not _in_background:
+			_in_background = true
+			background_save_requested.emit()
 	elif what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		var was_bg := _in_background
+		_in_background = false
 		_set_background_paused(false)
+		if was_bg:
+			background_resumed.emit()
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		back_requested.emit()
+	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
+		close_requested.emit()
 
 
 func _input(event: InputEvent) -> void:
@@ -257,6 +273,10 @@ func _set_background_paused(paused: bool) -> void:
 
 func is_background_paused() -> bool:
 	return _background_paused
+
+
+func is_in_background() -> bool:
+	return _in_background
 
 
 func screen_shake_scale() -> float:

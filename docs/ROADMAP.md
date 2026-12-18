@@ -64,7 +64,7 @@ Each phase ends with a gate: exit criteria met, status/docs updated, and the use
 
 **Exit criteria (met for the headless-verifiable scope pending user approval):** UI flow tests cover desktop and Android-size/safe-area layouts, input modes (keyboard/mouse/controller/touch) and rebinding are verified at the intent/state layer, accessibility settings drive App/audio/presentation/UI state, and audio/VFX/particle/light/voice budgets are measured as headless logic timings in `docs/PHASE_6_REPORT.md`. Real display/rendering, physical input hardware, audio output, Thai typography, live `WorldRuntime` integration, and PC/Android device checks remain unverified for Phases 7–8.
 
-## Phase 7 — Quality Assurance (COMPLETE headless scope — review `APPROVE`, pending user gate `(ok)`)
+## Phase 7 — Quality Assurance (COMPLETE headless scope — approved by user `(ok)` 2026-12-19)
 
 - Automated unit/integration/regression tests expanded and run.
 - Gameplay test passes, bug fixing, performance profiling and optimization.
@@ -73,7 +73,7 @@ Each phase ends with a gate: exit criteria met, status/docs updated, and the use
 
 **Exit criteria:** no open blocker/critical bugs, acceptance criteria traceability passes, performance results measured (not assumed), known issues documented.
 
-## Phase 8 — Platform Support
+## Phase 8 — Platform Support (PARTIAL headless scope — exports BLOCKED locally; review `APPROVE`, pending user gate `(ok)`)
 
 - PC export builds (Windows/Linux as agreed).
 - Android export/APK/AAB builds, signing via secure environment, install/run verification.
