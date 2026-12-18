@@ -11,3 +11,4 @@ description_key = "item.gloam_loach.description"
 category = "fish"
 max_stack = 200
 value = 26
+icon_ref = &"icon.item.gloam_loach"

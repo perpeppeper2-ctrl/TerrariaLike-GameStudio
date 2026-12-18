@@ -13,3 +13,4 @@ max_stack = 1
 rarity = "uncommon"
 value = 32
 armor_data = {"defense": 4, "equip_slot": "head", "set_id": &"set.barkbound"}
+icon_ref = &"icon.item.barkbound_helm"

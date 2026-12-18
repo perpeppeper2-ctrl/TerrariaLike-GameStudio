@@ -11,3 +11,4 @@ description_key = "item.sunstone_ore.description"
 category = "material"
 max_stack = 200
 value = 14
+icon_ref = &"icon.item.sunstone_ore"

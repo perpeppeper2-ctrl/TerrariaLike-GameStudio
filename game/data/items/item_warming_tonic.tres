@@ -19,3 +19,4 @@ consumable_data = {
 "heal_hp": 0,
 "restore_mana": 0
 }
+icon_ref = &"icon.item.warming_tonic"

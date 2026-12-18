@@ -17,3 +17,4 @@ armor_data = {
 "equip_slot": "legs",
 "set_id": &"set.sunbrass"
 }
+icon_ref = &"icon.item.sunbrass_legs"

@@ -14,3 +14,4 @@ value = 30
 placeable_data = {
 "tile_id": &"tile.alchemy_table"
 }
+icon_ref = &"icon.item.alchemy_table"

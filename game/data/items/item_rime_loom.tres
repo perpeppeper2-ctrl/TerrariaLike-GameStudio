@@ -14,3 +14,4 @@ value = 45
 placeable_data = {
 "tile_id": &"tile.rime_loom"
 }
+icon_ref = &"icon.item.rime_loom"

@@ -1,4 +1,4 @@
-# tests/ — Headless Test Runner (Phase 3)
+# tests/ — Headless Test Runner (Phase 6)
 
 Engine-native headless GDScript tests (ADR-0007, `docs/TEST_PLAN.md`). No third-party test addon.
 
@@ -40,8 +40,14 @@ On this Android device use the glibc-loader command and class-cache note in
 | `fixtures/content/duplicate/` | Duplicate tile ID fixture (expected 1 error) |
 | `fixtures/content/invalid/` | Invalid tile + item fixture (expected 2 errors) |
 | `fixtures/content/missing_keys/` | Tile + item omitting required fields (expected 2 errors) |
+| `unit/test_phase6_core.gd` | `SettingsStore` defaults/sanitization/ranges/enums/resolution/bindings/touch layout/persistence/reset-prefix, `App` quality tiers and live setting propagation, `LocalizationService` EN/TH parity/fallback/placeholders/literal-`%` formatting, asset manifest + data/UI/caption key validation (including missing-manifest localization and final-only-font rejection) |
+| `unit/test_phase6_input_layout.gd` | 24 actions, physical keyboard/mouse/controller defaults, validated rebind capture/conflict/reset/persist, hold/toggle + aim modes, hotbar cycle deltas, device merge/glyphs/prompts, touch edge contacts, `TouchLayout` safe areas/48 px targets/handedness/custom-position overlap rollback, `UiLayout` HUD non-overlap |
+| `unit/test_phase6_audio_presentation.gd` | `AudioDirector` buses/SFX pool/stealing/crossfade/ambience/pause/caption dedupe + TTL refresh; `PresentationDirector` quality budgets, hard particle cap incl. critical eviction/rejection, weather multiplier, tint, shake/damage-number/flash/vibration/animation policy |
+| `unit/test_phase6_ui_session.gd` | Headless `GameUI` + `GameSession` flow: main menu→slots→world setup→hints→HUD→inventory/crafting/chest/equipment/unequip errors→trade/NPC recruitment guard/per-unit sell display→quest map→pause/save/save-quit/delete/recovery→death→settings tabs/live apply/EN↔TH/rebind/reset/touch overlay/live session input polling/responsive scales |
 | `selfcheck/test_intentional_failure.gd` | Deliberately failing test proving the runner exits non-zero (not run by default) |
 
-Tests are deterministic pure-logic checks; no display, audio, or network is required. The main-scene
-boot smoke is a separate command documented in `docs/PHASE_2_REPORT.md`. Never claim test coverage
-that does not exist.
+Current suite: **126 tests / 548,206 assertions across 26 files** pass headlessly (exit 0). Phase 6 UI
+tests construct real `Control` nodes in headless mode; **no display rendering, physical input/audio
+output, or device lifecycle is tested**. The main-scene boot smoke is a separate command documented in
+`docs/PHASE_6_REPORT.md`; never claim test coverage that does not exist. GDScript runtime errors do not
+fail the runner by themselves, so grep logs for `SCRIPT ERROR` after runs.

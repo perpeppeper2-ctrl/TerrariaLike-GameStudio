@@ -10,3 +10,4 @@ name_key = "item.ash_block.name"
 description_key = "item.ash_block.description"
 category = "material"
 max_stack = 200
+icon_ref = &"icon.item.ash_block"

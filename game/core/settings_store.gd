@@ -1,6 +1,7 @@
 extends Node
 ## App-level settings store (ARCHITECTURE.md §5, UI_UX_SPEC.md §5).
-## Phase 2 scope: defaults, validated load/save with safe fallback; no window application yet.
+## Versioned key/value store with defaults, validated load/save, and atomic disk swaps.
+## Missing or invalid values fall back to defaults without rejecting the rest of the file.
 
 signal setting_changed(key: String, value: Variant)
 
@@ -10,19 +11,61 @@ const SCHEMA_VERSION := 1
 const DEFAULTS: Dictionary = {
 	"meta/schema_version": SCHEMA_VERSION,
 	"display/window_mode": "windowed",
+	"display/resolution": "1280x720",
 	"display/vsync": true,
+	"display/quality_tier": "auto",
+	"display/screen_shake": "on",
+	"display/damage_numbers": true,
+	"ui/ui_scale": 1.0,
+	"ui/touch_button_size": 1.0,
+	"ui/touch_button_alpha": 0.75,
 	"audio/master_volume": 0.8,
 	"audio/music_volume": 0.7,
+	"audio/ambience_volume": 0.8,
 	"audio/sfx_volume": 0.9,
-	"ui/ui_scale": 1.0,
+	"audio/ui_volume": 0.8,
+	"audio/pause_on_background": true,
+	"controls/primary_mode": "hold",
+	"controls/aim_mode": "cursor",
+	"controls/touch_handedness": "left",
+	"controls/touch_layout": {},
+	"controls/keyboard_bindings": {},
+	"controls/controller_bindings": {},
+	"accessibility/high_contrast": false,
+	"accessibility/colorblind_cues": true,
+	"accessibility/captions": true,
+	"accessibility/vibration": true,
+	"accessibility/flashing_reduction": true,
+	"language/locale": "en",
+	"gameplay/confirm_delete": true,
+	"gameplay/tutorial_hints": true,
 }
 
 const VALUE_RANGES: Dictionary = {
 	"audio/master_volume": Vector2(0.0, 1.0),
 	"audio/music_volume": Vector2(0.0, 1.0),
+	"audio/ambience_volume": Vector2(0.0, 1.0),
 	"audio/sfx_volume": Vector2(0.0, 1.0),
+	"audio/ui_volume": Vector2(0.0, 1.0),
 	"ui/ui_scale": Vector2(0.8, 1.5),
+	"ui/touch_button_size": Vector2(0.9, 1.5),
+	"ui/touch_button_alpha": Vector2(0.2, 1.0),
 }
+
+const ENUM_VALUES: Dictionary = {
+	"display/window_mode": ["windowed", "borderless", "fullscreen"],
+	"display/quality_tier": ["auto", "high", "medium", "low"],
+	"display/screen_shake": ["on", "reduced", "off"],
+	"controls/primary_mode": ["hold", "toggle"],
+	"controls/aim_mode": ["cursor", "stick", "drag"],
+	"controls/touch_handedness": ["left", "right"],
+	"language/locale": ["en", "th"],
+}
+
+const TOUCH_LAYOUT_KEYS: Array[String] = [
+	"move_pad", "jump", "primary", "secondary", "interact", "dash",
+	"skill_1", "skill_2", "bag", "map", "pause",
+]
 
 var _values: Dictionary = {}
 
@@ -34,6 +77,13 @@ func _ready() -> void:
 
 func reset_to_defaults() -> void:
 	_values = DEFAULTS.duplicate(true)
+
+
+## Resets every key under `prefix` (e.g. "controls/") to its default and emits changes.
+func reset_prefix(prefix: String) -> void:
+	for key: String in DEFAULTS:
+		if key.begins_with(prefix):
+			set_value(key, DEFAULTS[key])
 
 
 func get_value(key: String) -> Variant:
@@ -124,10 +174,67 @@ func _sanitize(key: String, raw: Variant) -> Variant:
 		return null
 	if VALUE_RANGES.has(key):
 		var range_pair: Vector2 = VALUE_RANGES[key]
-		if raw < range_pair.x or raw > range_pair.y:
+		# Vector2 components are 32-bit; allow tiny epsilon so exact float bounds like 0.8 pass.
+		if raw < float(range_pair.x) - 0.0001 or raw > float(range_pair.y) + 0.0001:
 			return null
-	if key == "display/window_mode" and not (raw in ["windowed", "fullscreen"]):
+	if ENUM_VALUES.has(key) and not (String(raw) in (ENUM_VALUES[key] as Array)):
 		return null
-	if key == "meta/schema_version" and raw != SCHEMA_VERSION:
+	if key == "meta/schema_version" and int(raw) != SCHEMA_VERSION:
 		return null
+	if key == "display/resolution" and not _valid_resolution(String(raw)):
+		return null
+	if key == "controls/touch_layout":
+		return _sanitize_touch_layout(raw)
+	if key == "controls/keyboard_bindings" or key == "controls/controller_bindings":
+		return _sanitize_bindings(raw, key.ends_with("keyboard_bindings"))
 	return raw
+
+
+func _valid_resolution(value: String) -> bool:
+	var parts := value.split("x")
+	if parts.size() != 2:
+		return false
+	if not parts[0].is_valid_int() or not parts[1].is_valid_int():
+		return false
+	var w := int(parts[0])
+	var h := int(parts[1])
+	return w >= 640 and w <= 7680 and h >= 360 and h <= 4320
+
+
+func _sanitize_touch_layout(raw: Dictionary) -> Variant:
+	var out: Dictionary = {}
+	for k: Variant in raw:
+		if typeof(k) != TYPE_STRING and typeof(k) != TYPE_STRING_NAME:
+			return null
+		var name := String(k)
+		if not (name in TOUCH_LAYOUT_KEYS):
+			return null
+		var pos: Variant = raw[k]
+		if typeof(pos) != TYPE_VECTOR2:
+			return null
+		var v: Vector2 = pos
+		if is_nan(v.x) or is_nan(v.y) or is_inf(v.x) or is_inf(v.y):
+			return null
+		if v.x < 0.0 or v.x > 1.0 or v.y < 0.0 or v.y > 1.0:
+			return null
+		out[name] = v
+	return out
+
+
+func _sanitize_bindings(raw: Dictionary, is_keyboard: bool) -> Variant:
+	var out: Dictionary = {}
+	for k: Variant in raw:
+		if typeof(k) != TYPE_STRING:
+			return null
+		var action := String(k)
+		var v: Variant = raw[k]
+		if is_keyboard:
+			if not InputBindings.is_valid_keyboard_binding(action, v):
+				return null
+			var d: Dictionary = v
+			out[action] = {"kind": String(d["kind"]), "code": int(d["code"])}
+		else:
+			if not InputBindings.is_valid_controller_binding(action, v):
+				return null
+			out[action] = int(v)
+	return out

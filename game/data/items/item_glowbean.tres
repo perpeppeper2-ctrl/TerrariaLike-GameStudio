@@ -11,3 +11,4 @@ description_key = "item.glowbean.description"
 category = "material"
 max_stack = 200
 value = 12
+icon_ref = &"icon.item.glowbean"

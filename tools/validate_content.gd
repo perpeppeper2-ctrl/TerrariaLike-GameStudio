@@ -8,7 +8,8 @@ func _initialize() -> void:
 	var db = load("res://core/content_db.gd").new()
 	var errors: PackedStringArray = db.load_all("res://data")
 	var min_errors: PackedStringArray = db.validate_1_0_minimums()
-	print("Content validation: tiles=%d walls=%d items=%d recipes=%d statuses=%d skills=%d biomes=%d weather=%d enemies=%d bosses=%d loot=%d npcs=%d quests=%d crops=%d fish_tables=%d errors=%d min_errors=%d" % [
+	var asset_loc_errors: PackedStringArray = db.validate_assets_and_localization("res://assets")
+	print("Content validation: tiles=%d walls=%d items=%d recipes=%d statuses=%d skills=%d biomes=%d weather=%d enemies=%d bosses=%d loot=%d npcs=%d quests=%d crops=%d fish_tables=%d errors=%d min_errors=%d asset_loc_errors=%d" % [
 		db.tiles.size(),
 		db.walls.size(),
 		db.items.size(),
@@ -26,12 +27,15 @@ func _initialize() -> void:
 		db.fish_tables.size(),
 		errors.size(),
 		min_errors.size(),
+		asset_loc_errors.size(),
 	])
 	for message: String in errors:
 		printerr("INVALID: " + message)
 	for message: String in min_errors:
 		printerr("MINIMUM_UNMET: " + message)
-	var failed: bool = not errors.is_empty() or not min_errors.is_empty() or db.tiles.is_empty() or db.items.is_empty()
+	for message: String in asset_loc_errors:
+		printerr("ASSET_LOC_INVALID: " + message)
+	var failed: bool = not errors.is_empty() or not min_errors.is_empty() or not asset_loc_errors.is_empty() or db.tiles.is_empty() or db.items.is_empty()
 	if failed:
 		printerr("Content validation FAILED")
 	else:

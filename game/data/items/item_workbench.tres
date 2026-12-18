@@ -12,3 +12,4 @@ category = "placeable"
 max_stack = 200
 value = 10
 placeable_data = {"tile_id": &"tile.workbench"}
+icon_ref = &"icon.item.workbench"

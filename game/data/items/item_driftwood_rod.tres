@@ -17,3 +17,4 @@ tool_data = {
 "use_stamina": 3.0,
 "use_time_sec": 0.4
 }
+icon_ref = &"icon.item.driftwood_rod"

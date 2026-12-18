@@ -14,3 +14,4 @@ value = 45
 placeable_data = {
 "tile_id": &"tile.cinder_forge"
 }
+icon_ref = &"icon.item.cinder_forge"

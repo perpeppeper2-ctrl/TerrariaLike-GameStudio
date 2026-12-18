@@ -54,18 +54,32 @@ func equip_from_inventory(
 	return true
 
 
+func unequip_error(
+	slot_name: String,
+	inventory: InventoryContainer,
+	item_defs: Dictionary = {}
+) -> String:
+	if inventory == null:
+		return "missing_inventory"
+	if not (slot_name in SLOT_ORDER):
+		return "unknown_slot"
+	var current := get_equipped(slot_name)
+	if current.is_empty():
+		return "empty_slot"
+	if inventory.can_add(current, 1, item_defs) != 0:
+		return "inventory_full"
+	return ""
+
+
 func unequip_to_inventory(
 	slot_name: String,
 	inventory: InventoryContainer,
 	item_defs: Dictionary = {}
 ) -> bool:
-	if inventory == null or not (slot_name in SLOT_ORDER):
+	var err := unequip_error(slot_name, inventory, item_defs)
+	if not err.is_empty():
 		return false
 	var current := get_equipped(slot_name)
-	if current.is_empty():
-		return false
-	if inventory.can_add(current, 1, item_defs) != 0:
-		return false
 	inventory.add_item(current, 1, item_defs)
 	slots[slot_name] = &""
 	changed.emit()

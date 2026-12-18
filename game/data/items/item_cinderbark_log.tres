@@ -11,3 +11,4 @@ description_key = "item.cinderbark_log.description"
 category = "material"
 max_stack = 200
 value = 7
+icon_ref = &"icon.item.cinderbark_log"

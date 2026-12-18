@@ -131,3 +131,50 @@ Station IDs: `station.hand` (virtual, no tile), `station.workbench`, `station.ca
 ## 3. Content sizing targets (1.0 minimum)
 
 Aligned with GDD section 11: 5 biomes; 20 regular enemies; 5 bosses; 6 NPCs; 3 disciplines × 6 skill nodes = 18 nodes; 8 meal statuses plus weakened, chilled, scorched, glow, cold_immune, heat_immune (15 statuses total); clear per biome + 5 weather effects (rain, sandstorm, snowfall, blizzard, ashfall; 10 weather definitions); 19 tools; 18 base weapons + 3 boss weapons; 18 armor pieces; 7 accessories; 4 crops; 6 fish plus 4 fish tables; 8 meals; 6 potions; ≥50 recipes; 20 crafted non-wall placeables (7 placed stations + 13 furniture/utility) and 24 placeable-category items including 4 wall items; 8 stations including `station.hand`; 5 main quests, 6 side quests, and 6 repeatable notice task definitions; 10 boss + 20 enemy telegraphs; ≥25 loot tables. `validate_1_0_minimums()` also enforces ≥15 statuses, ≥10 weather, ≥10 telegraphs, ≥25 loot tables, ≥4 walls/fish tables, ≥20 placeables and ≥20 non-wall crafted placeables, and ≥8 stations including hand. Exact IDs and numbers are fixed in content tables during Phases 4–5; any reduction requires an approved scope change.
+
+## 4. Phase 6 presentation, settings, localization, and input schemas
+
+### 4.1 `SettingsStore` (`user://settings.cfg`, schema_version 1)
+
+Format: `ConfigFile` with `section/name` keys; missing/invalid keys fall back to defaults per-key, atomic `.tmp` → target with one `.bak` recovery, and invalid values are rejected without partial writes.
+
+| Key | Default | Values / range |
+| --- | --- | --- |
+| `meta/schema_version` | `1` | must equal `1` |
+| `display/window_mode` | `windowed` | `windowed`, `borderless`, `fullscreen` |
+| `display/resolution` | `1280x720` | `<w>x<h>`, 640≤w≤7680, 360≤h≤4320 (validated integers) |
+| `display/vsync` | `true` | bool |
+| `display/quality_tier` | `auto` | `auto`, `high`, `medium`, `low` |
+| `display/screen_shake` | `on` | `on`, `reduced`, `off` |
+| `display/damage_numbers` | `true` | bool |
+| `ui/ui_scale` | `1.0` | 0.8–1.5 |
+| `ui/touch_button_size` | `1.0` | 0.9–1.5 |
+| `ui/touch_button_alpha` | `0.75` | 0.2–1.0 |
+| `audio/master_volume`, `music_volume`, `ambience_volume`, `sfx_volume`, `ui_volume` | `0.8`, `0.7`, `0.8`, `0.9`, `0.8` | 0.0–1.0 linear (converted to dB on buses; 0 mutes) |
+| `audio/pause_on_background` | `true` | bool |
+| `controls/primary_mode` | `hold` | `hold`, `toggle` |
+| `controls/aim_mode` | `cursor` | `cursor`, `stick`, `drag` |
+| `controls/touch_handedness` | `left` | `left`, `right` |
+| `controls/touch_layout` | `{}` | dictionary of optional normalized `Vector2` positions in 0..1 for `move_pad`, `jump`, `primary`, `secondary`, `interact`, `dash`, `skill_1`, `skill_2`, `bag`, `map`, `pause`; unknown keys/non-finite/out-of-range rejected |
+| `controls/keyboard_bindings` | `{}` | action name from the 24 rebindable actions → `{"kind": "key"|"mouse", "code": int}` (key 1..0x7FFFFFFF, mouse 1..5); invalid entries reject the whole dictionary |
+| `controls/controller_bindings` | `{}` | rebindable action name → integer button index 0..41 |
+| `accessibility/high_contrast`, `colorblind_cues`, `captions`, `vibration`, `flashing_reduction` | `false`, `true`, `true`, `true`, `true` | bool |
+| `language/locale` | `en` | `en`, `th` |
+| `gameplay/confirm_delete`, `tutorial_hints` | `true`, `true` | bool |
+
+`reset_prefix(prefix)` resets every default key under a prefix and emits changes. `App` resolves quality tiers from platform class (desktop/Android) and memory (Android `auto`: ≥6144 MiB high, ≥3072 MiB medium, else low; desktop `auto` = high) to `{particles, lights, sfx_voices, weather_multiplier, parallax_layers}`: desktop high `400/48/16/1.0/3`, medium `250/24/12/0.75/2`, low `80/12/8/0.25/1`; Android high `250/24/12/0.75/2`, medium `250/24/12/0.5/1`, low `80/12/8/0.25/1`.
+
+### 4.2 Asset manifest (`game/assets/art_manifest.json`)
+
+Top-level `{ "schema_version": ..., "assets": { "<asset_id>": entry } }`. Entry fields: `asset_id`, `path` (res:// path that must exist), `category` (`item_icon`, `status_icon`, `ui_icon`, `ui_panel`, `tileset`, `parallax`, `sprite`, `vfx`, `sfx`, `music`, `ambience`, `font`), `status` (`placeholder` | `final`), `license`, `author`, `source_proof`; optional category fields (`loop`, `duration_sec`, `bus`, `family`, `glyph_coverage`, `icon_ref` wiring, etc.). Phase 6 manifest totals: 464 entries, 462 placeholders (original MIT project work) + 2 final OFL fonts; `icon_ref` on 141 items and 15 statuses resolves to `item_icon`/`status_icon` entries. `validate_assets_and_localization(asset_root)` in `ContentDB` (invoked by `tools/validate_content.gd`) checks manifest structure, file existence, data/project referenced asset IDs, and localization keys for `ui.*`/`caption.*` plus content `*_key` fields. `status: "final"` is allowed only for `category == "font"`; localization validation runs even when the manifest is missing/invalid; an empty `assets` object is rejected and still validated; `.gd` key discovery excludes `res://tests/` and `res://tools/`. Release (Phase 9) must replace/audit all `placeholder` entries.
+
+### 4.3 Localization catalogs (`game/assets/localization/strings.{en,th}.json`)
+
+Flat JSON object `{ "<key>": "<localized string>" }`, UTF-8. Required key families: content `*_key` references from `.tres` data (names/descriptions/dialogue/banners), `ui.*` (all player-visible UI text), and `caption.*` (accessibility captions for critical audio). Format placeholders use `%`-style format with an argument array (e.g. `%s`, `%d`, `%.1f`); EN/TH key-set parity and format-placeholder parity are enforced. Literal percent signs are `%%` in catalogs; runtime formats only when a real placeholder token is present after removing `%%` escapes and unescapes `%%` otherwise, so strings with literal `10%` never crash or misformat when args are omitted or ignored. Runtime `LocalizationService.t(key, args)` looks up active locale → English → returns key and records the missing key in `missing_keys` (and logs an error in development). Phase 6 catalogs: 1116 keys each (660 content, 416 `ui.*`, 40 `caption.*`); Thai strings are project-drafted and pending native review.
+
+### 4.4 Input bindings, touch layout, and UI layout contracts
+
+- **Actions (24):** `move_left`, `move_right`, `jump`, `primary`, `secondary`, `interact`, `dash`, `skill_1`, `skill_2`, `inventory`, `map`, `pause`, `hotbar_1`…`hotbar_10`, `hotbar_prev`, `hotbar_next`. Physical defaults come from `project.godot` `InputMap` (keyboard/mouse/controller); `InputBindings` snapshots those descriptors as the reset baseline, applies validated single overrides per action (all 24 actions, including `hotbar_prev`/`hotbar_next`, are rebindable; key code > 0, mouse 1..5, controller 0..41), rejects duplicate/conflicting binding descriptors (`conflict_action`), and exposes `effective_descriptors(action, group)` plus apply/persist/reset. `SettingsStore` sanitization shares the same validation helpers.
+- **Input modes:** `primary_mode` hold (primary active only while held) or toggle (each fresh press toggles active state; touch edge resets after release); `aim_mode` cursor (mouse cursor direction), stick (right-stick vector), or drag (touch/pointer drag vector). `InputRouter` merges keyboard/mouse state, controller state (left stick/right stick/buttons mapped from physical descriptors), and touch contacts through `TouchLayout`, returning `InputIntent`; device glyph/prompt strings are device-appropriate and localized via keys.
+- **Touch layout (`TouchLayout.compute_layout`):** inputs viewport logical size, safe-area rect (clipped to viewport; full viewport if too small), and `{handedness, button_size, button_alpha, custom_positions}`; returns `bounds`, `rects` for 11 controls (`move_pad`, `jump`, `primary`, `secondary`, `interact`, `dash`, `skill_1`, `skill_2`, `bag`, `map`, `pause`), `handedness`, `button_px`, `stick_px`, `alpha`, `clamped`, `custom_rejected`. Minimum target 48 logical px (`MIN_TARGET`), max button 72 px, stick 96–168 px, 8 px margin/gap; at Android 2400×1080 physical with safe rect (60,0,2280,1080), logical viewport is 800×360 with safe inset 20 logical px. `targets_ok(layout)` rejects tiny/out-of-bounds/clipped targets; `overlapping_pairs(layout)` reports intersecting controls; `hit_test(layout, pos)` resolves touch contact to control name. Custom positions that intersect another control are rolled back to the default rect and counted in `custom_rejected` (sorted key order), guaranteeing no overlaps.
+- **UI/HUD layout (`UiLayout`):** base logical viewport 640×360 expanded to device aspect; `hud_layout(viewport, safe_area, ui_scale, touch_layout)` returns `{inner, rects, scale, ...}` with clamped UI scale 0.8–1.5 and guarded non-overlap for HUD rows; touch layout shrinks usable HUD rects away from system buttons (and desktop `HudSystemButtons` sits below `quest_tracker` inside the safe inner rect).

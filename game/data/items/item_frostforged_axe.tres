@@ -17,3 +17,4 @@ tool_data = {
 "use_stamina": 8.0,
 "use_time_sec": 0.55
 }
+icon_ref = &"icon.item.frostforged_axe"

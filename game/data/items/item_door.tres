@@ -15,3 +15,4 @@ tags = Array[String](["furniture"])
 placeable_data = {
 "tile_id": &"tile.door"
 }
+icon_ref = &"icon.item.door"

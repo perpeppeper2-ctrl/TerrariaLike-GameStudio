@@ -11,3 +11,4 @@ description_key = "item.frost_silk.description"
 category = "material"
 max_stack = 200
 value = 20
+icon_ref = &"icon.item.frost_silk"

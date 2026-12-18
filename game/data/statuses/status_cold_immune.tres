@@ -11,3 +11,4 @@ description_key = "status.cold_immune.description"
 duration_default_sec = 120.0
 stack_rule = "refresh"
 tags = Array[String](["buff", "cold_immune"])
+icon_ref = &"icon.status.cold_immune"

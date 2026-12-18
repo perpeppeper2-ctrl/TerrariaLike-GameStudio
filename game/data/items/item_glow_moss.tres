@@ -11,3 +11,4 @@ description_key = "item.glow_moss.description"
 category = "material"
 max_stack = 200
 value = 4
+icon_ref = &"icon.item.glow_moss"

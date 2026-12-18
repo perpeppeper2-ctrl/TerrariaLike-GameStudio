@@ -11,3 +11,4 @@ description_key = "item.gloamite_ore.description"
 category = "material"
 max_stack = 200
 value = 40
+icon_ref = &"icon.item.gloamite_ore"

@@ -11,3 +11,4 @@ description_key = "item.resin.description"
 category = "material"
 max_stack = 200
 value = 6
+icon_ref = &"icon.item.resin"

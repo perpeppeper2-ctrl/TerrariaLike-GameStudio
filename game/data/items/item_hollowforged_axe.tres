@@ -17,3 +17,4 @@ tool_data = {
 "use_stamina": 12.0,
 "use_time_sec": 0.75
 }
+icon_ref = &"icon.item.hollowforged_axe"

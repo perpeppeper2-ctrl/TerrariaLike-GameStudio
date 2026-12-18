@@ -13,3 +13,4 @@ max_stack = 1
 rarity = "rare"
 value = 120
 accessory_data = {"effects": {"cold_immune": true, "heat_immune": false, "health_regen_per_sec": 0.5, "knockback_resist_pct": 0.1, "move_speed_pct": 0.05}}
+icon_ref = &"icon.item.sunbask_mantle"

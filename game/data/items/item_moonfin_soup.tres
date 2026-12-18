@@ -19,3 +19,4 @@ consumable_data = {
 "heal_hp": 36,
 "restore_mana": 20
 }
+icon_ref = &"icon.item.moonfin_soup"

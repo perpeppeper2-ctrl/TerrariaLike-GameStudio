@@ -17,3 +17,4 @@ armor_data = {
 "equip_slot": "legs",
 "set_id": &"set.barkbound"
 }
+icon_ref = &"icon.item.barkbound_legs"

@@ -19,3 +19,4 @@ consumable_data = {
 "heal_hp": 34,
 "restore_mana": 0
 }
+icon_ref = &"icon.item.miners_hash"

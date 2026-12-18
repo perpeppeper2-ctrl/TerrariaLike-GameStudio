@@ -1,6 +1,6 @@
 # Asset License Registry
 
-**Status:** Phase 2 — one generated placeholder tileset is registered; no production assets yet. This registry must be updated before any asset is committed or shipped.
+**Status:** Phase 6 — manifest pipeline registered: 464 manifest entries = **462 generated placeholders** (original project MIT work, not final art/audio) + **2 final OFL fonts** (Silkscreen, Sarabun). No production/final art or music exists yet; this registry must be updated before any asset is replaced, re-licensed, or shipped.
 
 ## Rules
 
@@ -16,6 +16,17 @@
 | Asset ID / path | Type | Author / source | License | Proof / notes | Status |
 | --- | --- | --- | --- | --- | --- |
 | `game/assets/tilesets/PLACEHOLDER_tileset.png` | Placeholder tileset (80×16 PNG; 5 flat-colour 16×16 tiles: transparent, grass, dirt, stone, wood) | Original project work generated for Phase 2 (see `game/assets/README.md`) | MIT (project) | Created 2026-12-16 from flat colour values via Python; not copied from any game; **not final art** — replace before release | PLACEHOLDER |
+| `game/assets/{icons,ui,vfx,backgrounds,sprites,audio,tilesets}/…` — 462 entries in `game/assets/art_manifest.json` (item_icon 141, status_icon 15, ui_icon 72, ui_panel 14, tileset 1, parallax 5, sprite 32, vfx 40, sfx 119, music 11, ambience 12) | Generated original development pixel art, 9-slice UI panels, VFX/parallax/sprite sheets, and synthesized WAV SFX/music/ambience | Original project work; generated deterministically by `tools/generate_phase6_assets.py` (PIL + Python `wave`/math synthesis) | MIT (project) | Deterministic programmatic generation from original palettes/shapes/waveforms; no external images/audio/AI-generated art; every entry has `status: "placeholder"`, `license: "MIT (original project work)"`, and provenance `source_proof` in the manifest; **not final art/audio** — replace before release | PLACEHOLDER |
+| `game/assets/localization/strings.en.json` and `strings.th.json` (1116 keys each) | Original UI/content/caption text catalogs (EN + TH) | Original project text drafted via `tools/generate_phase6_localization.py` and hand-authored templates | MIT (project) | Same key set in both locales; no copied external IP; Thai translations are project-drafted and **await native-speaker review**; not quoted from other games | TEXT (Thai review pending) |
+
+## Third-party asset dependencies (fonts)
+
+| Asset file | Family / coverage | Author | License | Source / proof | SHA-256 (committed file) | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| `game/assets/fonts/Silkscreen-Regular.ttf` + `Silkscreen-OFL.txt` | Silkscreen Regular; Latin pixel UI font only (no Thai glyphs) | The Silkscreen Project Authors | SIL Open Font License 1.1 | Downloaded from Google Fonts `ofl/silkscreen` (`https://github.com/google/fonts/tree/main/ofl/silkscreen`); OFL 1.1 license text committed beside the font; selected via `GameUI` for Latin text | `c845473330b94c2079ce9af01c51ac8ba2d99c24f4d14c039843bbb8e642ebd8` (TTF), `86c5e9c9382cdcc5948704fdfe60f2aa164a719746931219a42736ecd9cefbd3` (OFL text) | FINAL (third-party, OFL; registered in manifest) |
+| `game/assets/fonts/Sarabun-Regular.ttf` + `Sarabun-OFL.txt` | Sarabun Regular; Thai + Latin UI font and fallback | The Sarabun Project Authors | SIL Open Font License 1.1 | Downloaded from Google Fonts `ofl/sarabun` (`https://github.com/google/fonts/tree/main/ofl/sarabun`); OFL 1.1 license text committed beside the font; selected via `GameUI` for `th` and as Latin fallback | `226d4f368fbc0457990ddef2692679badfd2c1a4e89e5ac4d43c10ba7743b2f1` (TTF), `b26cae1321380296ba8311b632a397d5eac11b47197f9d0aa0b9310f1531ad60` (OFL text) | FINAL (third-party, OFL; registered in manifest) |
+
+These two fonts are the only `status: "final"` manifest entries (2 of 464). All other 462 entries remain `status: "placeholder"`. Rendered Thai/Latin glyph shaping and layout expansion are not visually verified in the headless environment.
 
 ## Third-party code dependencies
 

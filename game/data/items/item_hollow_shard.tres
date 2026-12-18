@@ -11,3 +11,4 @@ description_key = "item.hollow_shard.description"
 category = "material"
 max_stack = 200
 value = 60
+icon_ref = &"icon.item.hollow_shard"

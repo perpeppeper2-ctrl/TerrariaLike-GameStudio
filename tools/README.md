@@ -1,12 +1,18 @@
-# tools/ — Development Tools (Phase 3)
+# tools/ — Development Tools (Phase 6)
 
-Small engine-native GDScript tools run through Godot `4.8-stable`; run from the repository root.
+Engine-native GDScript tools (plus deterministic Python asset/localization generators) run through
+Godot `4.8-stable`; run from the repository root.
 
 | File | Purpose | Command |
 | --- | --- | --- |
-| `validate_content.gd` | Loads `res://data` through `ContentDB`, validates the Phase 3 TileDef/ItemDef subset, fails non-zero on errors, and prints that the 1.0 content minimum is not yet met | `godot --headless --path game --script ../tools/validate_content.gd` |
+| `validate_content.gd` | Loads `res://data` through `ContentDB`, validates 1.0 content minimums and cross-references, and checks manifest/localization references (asset + localization errors must be 0) | `godot --headless --path game --script ../tools/validate_content.gd` |
+| `generate_phase5_content.gd` | Deterministic Phase 5 1.0 content generator | planner/regeneration tool |
 | `benchmark_baseline.gd` | Headless logic baseline: test-map world build, collision query cost, 3600-tick player motor simulation, chunk renderer setup, static memory (no display/GPU rendering) | `godot --headless --path game --script ../tools/benchmark_baseline.gd` |
+| `benchmark_phase5.gd` | Headless Phase 5 CPU logic measurements | `godot --headless --path game --script ../tools/benchmark_phase5.gd` |
+| `benchmark_phase6.gd` | Headless Phase 6 state timings: content/localization/manifest load, SFX pool/caption calls, presentation spawn/tick/budgets, HUD/touch layout, input mapping, settings set, UI screen refresh, static memory (no rendering/audio output) | `godot --headless --path game --script ../tools/benchmark_phase6.gd` |
+| `generate_phase6_assets.py` | Deterministically generates original placeholder pixel art/9-slice/parallax/sprites/VFX and synthesized WAV SFX/music/ambience, writes `game/assets/art_manifest.json`, and patches `icon_ref` on item/status `.tres` files | `python3 tools/generate_phase6_assets.py` |
+| `generate_phase6_localization.py` | Deterministically generates EN/TH catalogs `game/assets/localization/strings.{en,th}.json` | `python3 tools/generate_phase6_localization.py` |
 
-On this Android device prefix with the glibc-loader invocation from `docs/PHASE_2_REPORT.md`.
-The validator intentionally stays partial in Phases 2–3: full 1.0 content counts/references are a
-Phase 5/7 gate. No CI workflow uses these tools yet (local-only verification in Phases 2–3).
+On this Android device prefix Godot commands with the glibc-loader invocation from
+`docs/PHASE_2_REPORT.md`. `tools/validate_content.gd` covers the full 1.0 dataset and Phase 6 manifest/localization
+checks; no CI workflow uses these tools yet (local-only verification).

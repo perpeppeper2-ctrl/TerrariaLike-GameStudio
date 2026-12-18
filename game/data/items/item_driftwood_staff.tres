@@ -25,3 +25,4 @@ weapon_data = {
 "speed_px_s": 0.0,
 "windup_sec": 0.12
 }
+icon_ref = &"icon.item.driftwood_staff"

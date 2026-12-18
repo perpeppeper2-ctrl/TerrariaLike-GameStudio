@@ -14,3 +14,4 @@ tick_interval_sec = 2.0
 hp_delta_per_tick = 2
 stat_modifiers = {"damage_dealt_pct": 0.05}
 tags = Array[String](["buff", "well_fed"])
+icon_ref = &"icon.status.well_fed_stew"

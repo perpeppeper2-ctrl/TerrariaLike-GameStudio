@@ -16,3 +16,4 @@ stat_modifiers = {
 "move_speed_pct": 0.05
 }
 tags = Array[String](["buff", "well_fed"])
+icon_ref = &"icon.status.well_fed_moonfin_soup"

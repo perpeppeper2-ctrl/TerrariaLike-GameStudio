@@ -26,3 +26,4 @@ weapon_data = {
 "speed_px_s": 0.0,
 "windup_sec": 0.16
 }
+icon_ref = &"icon.item.frostforged_sword"

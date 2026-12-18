@@ -12,3 +12,4 @@ category = "tool"
 max_stack = 1
 value = 12
 tool_data = {"tier": 0, "tool_kind": "pickaxe", "use_stamina": 4.0, "use_time_sec": 0.3}
+icon_ref = &"icon.item.driftwood_pickaxe"

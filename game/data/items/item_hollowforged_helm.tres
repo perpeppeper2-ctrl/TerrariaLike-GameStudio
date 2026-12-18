@@ -17,3 +17,4 @@ armor_data = {
 "equip_slot": "head",
 "set_id": &"set.hollowforged"
 }
+icon_ref = &"icon.item.hollowforged_helm"

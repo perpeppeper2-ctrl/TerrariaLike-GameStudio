@@ -1,6 +1,6 @@
 # Audio and VFX Plan — 1.0
 
-**Status:** Phase 1 plan approved at the Phase 1 gate (2026-12-16). **No audio or VFX assets exist yet**; production/import happens in Phases 3–6, verification in Phases 7–8.
+**Status:** Phase 1 plan approved at the Phase 1 gate (2026-12-16). **Phase 6 implementation note (2026-12-18):** `AudioDirector` and `PresentationDirector` exist as headless-testable state/policy modules, the asset manifest contains 464 entries (119 SFX, 11 music, 12 ambience, 40 VFX, 5 parallax, 32 sprites, 228 icons, 14 UI panels, 1 tileset, 2 OFL fonts) with 462 generated placeholders, and budget/caption/pause/accessibility policy tests pass (`docs/PHASE_6_REPORT.md`). Headless budget enforcement and state timings are recorded there; **no audio was played/heard and no GPU/VFX rendering, loudness, loop quality, or device performance was measured.**
 
 ## 1. Identity and rules
 
@@ -81,13 +81,13 @@ Music/ambience are generated/recorded as original project works or licensed trac
 | Parallax background layers | full authored layers | reduced per tier | minimal/farthest only |
 
 - Quality tiers change particle density, light count, parallax layers, render scale (if needed), and weather visuals only; gameplay timing/ranges/damage/telegraph **timing** stay identical across tiers. Telegraph shape/timing must remain readable even on low tier.
-- Pooling: particles, projectiles, damage numbers, and SFX players are pre-allocated/reused; no per-shot node creation in hot paths. VFX events are budgeted per tick; excess events drop decoration/dust before critical telegraphs.
-- All budgets are **targets to measure** in Phase 7/8, not measured results.
+- Pooling: particles, projectiles, damage numbers, and SFX players are pre-allocated/reused; no per-shot node creation in hot paths. VFX events are budgeted per tick with a hard active-particle cap that includes critical events: decoration/dust is evicted first, then the oldest critical event is evicted if needed; an event larger than the remaining budget is rejected with `reason: "particle_budget"` (rejected criticals increment `dropped_critical_count`); weather ambient particles are clamped to the remaining budget after active VFX.
+- All budgets are **targets to measure** in Phase 7/8, not measured results. Phase 6 records headless state timings and confirms hard budget enforcement (particles 400/250/80 including critical VFX, lights 48/24/12, weather 1.0/0.75/0.5/0.25, SFX voices 16/12/8), not rendering/audio-device performance.
 
 ## 7. Captions/subtitles for critical cues
 
 - Captions are provided for: weather warnings/transitions, boss attack telegraphs and phase changes, low-health/drowning warnings (if audio cue present), shrine/boss discovery, and other critical gameplay audio designated in data (`caption_key` on telegraph/weather).
-- Captions appear near the HUD bottom/center by default, stack-bound, short, localized in `en` and `th`, and can be toggled in Accessibility settings. Captions supplement—not replace—visual telegraphs.
+- Captions appear near the HUD bottom/center by default, stack-bound, short, localized in `en` and `th`, and can be toggled in Accessibility settings. Captions supplement—not replace—visual telegraphs. Repeating the same caption key refreshes its TTL and moves it newest instead of adding a duplicate entry or re-emitting `caption_added`; the visible list stays capped at 3 (oldest evicted first).
 
 ## 8. Phase mapping and verification
 

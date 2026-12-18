@@ -1,6 +1,6 @@
 # UI/UX, Input, Accessibility, and Localization Specification — 1.0
 
-**Status:** Phase 1 design approved at the Phase 1 gate (2026-12-16). **No UI exists yet**; implementation is Phase 6, verification is Phases 6–8. Phase 2 added the default input action names and an input intent skeleton; the runner tests action-name presence and router defaults only. The binding table below was checked by inspection, not by an automated binding test.
+**Status:** Phase 1 design approved at the Phase 1 gate (2026-12-16). **Phase 6 implementation note (2026-12-18):** headless UI/session screens, settings/App shell, localization catalogs/fonts, input bindings/modes, touch layout, audio/presentation state and tests now exist (`game/ui/*.gd`, `game/core/{app,localization_service,settings_store}.gd`, `game/player/input/{input_bindings,touch_layout,input_router}.gd`, `game/audio/audio_director.gd`, `game/presentation/presentation_director.gd`; evidence in `docs/PHASE_6_REPORT.md`). Only headless Control/state/layout tests and intent mapping are verified: no real display/rendering, physical input hardware, Thai typography rendering, or live-world scene integration has been visually/device verified; those remain Phase 7–8 manual/device checks. Earlier Phase 2 binding inspection notes below are superseded by the Phase 6 automated binding/layout tests.
 
 ## 1. Design principles
 
@@ -64,7 +64,7 @@ In-Game (HUD)
 
 ## 4. InputIntent and device bindings (ADR-0005)
 
-`InputRouter` converts raw device input into an `InputIntent` snapshot consumed only on gameplay ticks. Settings can rebind keyboard keys and controller buttons; touch layout positions/sizes persist. Defaults below were implemented in Phase 2 (`project.godot`) and checked by inspection there; automated binding validation and full input support are scheduled for Phase 6.
+`InputRouter` converts raw device input into an `InputIntent` snapshot consumed only on gameplay ticks. Settings can rebind keyboard keys and controller buttons; touch layout positions/sizes persist. Defaults below are implemented in `project.godot`; Phase 6 binding/input tests cover validation, conflict rejection, reset, and live intent routing.
 
 | Intent | Keyboard / mouse | Controller | Touch |
 | --- | --- | --- | --- |
@@ -82,10 +82,10 @@ In-Game (HUD)
 | Pause | Esc | Start/Menu button | Pause button |
 | Pointer aim (mouse/touch) | Mouse cursor | Right-stick aim direction | Drag on world / aim reticle |
 
-- Hotbar keys `1–0` map to slots 1–10; `Q`/`R` are skill 1/2 to avoid conflict. Rebinding rejects duplicate required bindings and allows reset-to-default.
-- `InputIntent` fields: `move_x: float -1..1`, `jump_pressed`, `jump_held`, `primary_pressed`, `primary_held`, `secondary_pressed`, `secondary_held`, `interact_pressed`, `dash_pressed`, `skill_1_pressed`, `skill_2_pressed`, `hotbar_select: int` (0–9 or -1), `inventory_pressed`, `map_pressed`, `pause_pressed`, `aim_pointer: Vector2?` (world position when pointer aim is active), and `aim_axis: Vector2` (right stick when active).
+- Hotbar keys `1–0` map directly to slots 1–10; `hotbar_prev`/`hotbar_next` (default mouse wheel / controller D-pad) emit a ±1 cycle delta applied modulo the 10 hotbar slots, and a direct slot selection wins if both arrive in one poll. `Q`/`R` are skill 1/2 to avoid conflict. Rebinding rejects duplicate or out-of-range bindings and allows reset-to-default. Persisted/rebound bindings must name one of the 24 actions: keyboard keys `code` 1..0x7FFFFFFF, mouse buttons 1..5, or controller buttons 0..41.
+- `InputIntent` fields: `move_x: float -1..1`, `jump_pressed`, `jump_held`, `primary_pressed`, `primary_held`, `secondary_pressed`, `secondary_held`, `interact_pressed`, `dash_pressed`, `skill_1_pressed`, `skill_2_pressed`, `hotbar_select: int` (0–9 or -1), `hotbar_delta: int` (-1/0/+1 cycle step), `inventory_pressed`, `map_pressed`, `pause_pressed`, `aim_pointer: Vector2?` (world position when pointer aim is active), and `aim_axis: Vector2` (right stick when active).
 - UI screens consume Godot UI events directly and never use gameplay `InputIntent`.
-- Touch: multi-touch, hold-to-repeat where appropriate, 48 dp-equivalent minimum touch targets (validated on device), no required simultaneous three-finger gestures, no controls inside system gesture/cutout zones. Users can toggle button size, alpha, and left/right-handed movement pad placement.
+- Touch: multi-touch, hold-to-repeat where appropriate, 48 dp-equivalent minimum touch targets (validated on device), no required simultaneous three-finger gestures, no controls inside system gesture/cutout zones. Users can toggle button size, alpha, and left/right-handed movement pad placement. Custom normalized positions are clamped to the safe area; a custom position that would overlap another control is rolled back to the default layout and counted in `custom_rejected` so controls never overlap.
 - Controller: prompts display the device-appropriate glyph/label; controller hot-plug detection updates prompts without pausing unfairly.
 
 ## 5. Settings and persistence
@@ -119,7 +119,7 @@ Stored by `SettingsStore` in `user://settings.cfg` (versioned; safe defaults on 
 
 - All player-visible strings (UI labels, item/enemy/boss/NPC names, descriptions, dialogue, quest text, dialogue barks, tutorial hints, error messages, accessibility captions) use translation keys stored in `game/assets/localization/strings.en.translation`-equivalent source tables (exact Godot import format chosen in Phase 2/6).
 - 1.0 ships complete `en` and `th` coverage for every key referenced by code/content; CI content validation fails on missing keys.
-- Fonts must cover Thai glyphs with correct tone marks/vowel positioning and Latin text: choose an OFL or otherwise redistributable font pair (pixel-style Latin + Thai-compatible font) and record license/coverage in `docs/ASSET_LICENSES.md` before use. Font is not yet selected or tested; glyph coverage and rendering are Phase 6 gates.
+- Fonts must cover Thai glyphs with correct tone marks/vowel positioning and Latin text: choose an OFL or otherwise redistributable font pair (pixel-style Latin + Thai-compatible font) and record license/coverage in `docs/ASSET_LICENSES.md` before use. **Phase 6:** OFL Silkscreen (Latin pixel) + Sarabun (Thai+Latin) are recorded/committed with their OFL texts and selected by `GameUI` for `en`/`th`; automated tests assert font selection and key completeness, but rendered Thai glyph shaping/tone-mark positioning and layout expansion still require visual/device review.
 - Layout must handle Thai string expansion (typically wider/longer than English): buttons, tabs, and tooltips wrap or expand without clipping; test with longest expected strings at minimum/maximum UI scale.
 - Translate meaning, not word-for-word, for original names/titles; keep proper names consistent with the glossary. No external IP terms.
 

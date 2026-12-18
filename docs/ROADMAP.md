@@ -55,14 +55,14 @@ Each phase ends with a gate: exit criteria met, status/docs updated, and the use
 
 **Exit criteria (met for Phase 5 pure systems/data, headless-verified pending user approval):** full 1.0 content dataset validated (`errors=0 min_errors=0`), biome/world generation and structures tested across 3 seeds × Standard/Large, 20 enemies/5 bosses/6 NPCs/quests/crops/fishing/time/weather/liquid/housing/spawning logic tested, headless CPU logic measurements recorded (`docs/PHASE_5_REPORT.md`), scope matches approved GDD. `WorldRuntime` scene wiring, rendering/UI, worker-thread chunk offload, and exports remain later phases.
 
-## Phase 6 — UI and Presentation
+## Phase 6 — UI and Presentation (COMPLETE — pending user gate review)
 
 - Main/pause/settings menus, HUD, inventory/crafting/equipment/map UI.
 - Responsive touch controls, safe areas, keyboard/mouse/controller input.
 - Animation integration, audio system, VFX/lighting/weather polish.
 - Localization scaffolding (English/Thai at minimum) and accessibility options.
 
-**Exit criteria:** full UI flow tested on PC and Android sizes, input modes verified, accessibility settings work, audio/VFX budgets measured.
+**Exit criteria (met for the headless-verifiable scope pending user approval):** UI flow tests cover desktop and Android-size/safe-area layouts, input modes (keyboard/mouse/controller/touch) and rebinding are verified at the intent/state layer, accessibility settings drive App/audio/presentation/UI state, and audio/VFX/particle/light/voice budgets are measured as headless logic timings in `docs/PHASE_6_REPORT.md`. Real display/rendering, physical input hardware, audio output, Thai typography, live `WorldRuntime` integration, and PC/Android device checks remain unverified for Phases 7–8.
 
 ## Phase 7 — Quality Assurance
 

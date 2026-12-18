@@ -11,3 +11,4 @@ description_key = "item.moonfin.description"
 category = "fish"
 max_stack = 200
 value = 22
+icon_ref = &"icon.item.moonfin"

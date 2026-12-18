@@ -1537,3 +1537,231 @@ func _matches(value: StringName, pattern: String) -> bool:
 	var regex := RegEx.new()
 	regex.compile(pattern)
 	return regex.search(String(value)) != null
+
+## Validates the Phase 6 asset manifest, referenced asset IDs, and EN/TH localization
+## catalogs (docs/ART_PRODUCTION_PLAN.md §4, docs/UI_UX_SPEC.md §7, docs/TEST_PLAN.md §3.1).
+func validate_assets_and_localization(asset_root: String = "res://assets") -> PackedStringArray:
+	var errs: PackedStringArray = PackedStringArray()
+	var manifest_path := asset_root.path_join("art_manifest.json")
+	var manifest: Dictionary = {}
+	var manifest_loaded := false
+	if not FileAccess.file_exists(manifest_path):
+		errs.append("asset manifest missing: %s" % manifest_path)
+	else:
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
+		if typeof(parsed) != TYPE_DICTIONARY or typeof((parsed as Dictionary).get("assets")) != TYPE_DICTIONARY:
+			errs.append("asset manifest is not a valid JSON object with 'assets'")
+		else:
+			manifest = (parsed as Dictionary)["assets"]
+			manifest_loaded = true
+			if manifest.is_empty():
+				errs.append("asset manifest has no assets")
+	if manifest_loaded:
+		var manifest_files: Dictionary = {}
+		for key: Variant in manifest:
+			var asset_id := String(key)
+			var entry: Variant = manifest[key]
+			if typeof(entry) != TYPE_DICTIONARY:
+				errs.append("manifest entry '%s' is not an object" % asset_id)
+				continue
+			var data: Dictionary = entry
+			for field: String in ["asset_id", "path", "category", "status", "license", "author", "source_proof"]:
+				if not data.has(field) or typeof(data[field]) != TYPE_STRING or String(data[field]).is_empty():
+					errs.append("manifest entry '%s' missing required field '%s'" % [asset_id, field])
+			if String(data.get("asset_id", "")) != asset_id:
+				errs.append("manifest entry '%s' asset_id mismatch" % asset_id)
+			var status_text := String(data.get("status", ""))
+			if not (status_text in ["placeholder", "final"]):
+				errs.append("manifest entry '%s' has invalid status '%s'" % [asset_id, str(data.get("status", ""))])
+			elif status_text == "final" and String(data.get("category", "")) != "font":
+				errs.append("manifest entry '%s' is final but category '%s' is not allowed final" % [asset_id, String(data.get("category", ""))])
+			var path := String(data.get("path", ""))
+			if path.is_empty() or not path.begins_with("res://"):
+				errs.append("manifest entry '%s' has invalid path '%s'" % [asset_id, path])
+			else:
+				manifest_files[path] = true
+				if not FileAccess.file_exists(path):
+					errs.append("manifest entry '%s' file missing: %s" % [asset_id, path])
+		# Every file under assets/ (except docs/licenses/catalogs) must be in the manifest.
+		for file_path: String in _list_files_recursive(asset_root):
+			var file_name := file_path.get_file()
+			if file_path == manifest_path or file_name == "README.md":
+				continue
+			if file_path.get_base_dir() == asset_root and file_name == "README.md":
+				continue
+			if file_path.begins_with(asset_root.path_join("fonts/")) and file_name.ends_with("-OFL.txt"):
+				continue
+			if file_path.begins_with(asset_root.path_join("localization/")) and file_name.ends_with(".json"):
+				continue
+			if not manifest_files.has(file_path):
+				errs.append("unmanifested asset file: %s" % file_path)
+
+		for tile: TileDef in tiles.values():
+			_require_manifest_asset(errs, manifest, String(tile.atlas_ref), ["tileset"], "tile '%s' atlas_ref" % tile.id)
+		for wall: WallDef in walls.values():
+			_require_manifest_asset(errs, manifest, String(wall.atlas_ref), ["tileset"], "wall '%s' atlas_ref" % wall.id)
+		for item: ItemDef in items.values():
+			_require_manifest_asset(errs, manifest, String(item.icon_ref), ["item_icon"], "item '%s' icon_ref" % item.id)
+		for status: StatusEffectDef in statuses.values():
+			_require_manifest_asset(errs, manifest, String(status.icon_ref), ["status_icon"], "status '%s' icon_ref" % status.id)
+		for telegraph: TelegraphDef in telegraphs.values():
+			_require_manifest_asset(errs, manifest, String(telegraph.vfx_id), ["vfx"], "telegraph '%s' vfx_id" % telegraph.id)
+			_require_manifest_asset(errs, manifest, String(telegraph.sfx_id), ["sfx"], "telegraph '%s' sfx_id" % telegraph.id)
+		for wdef: WeatherDef in weather.values():
+			_require_manifest_asset(errs, manifest, String(wdef.vfx_id), ["vfx"], "weather '%s' vfx_id" % wdef.id)
+			_require_manifest_asset(errs, manifest, String(wdef.sfx_id), ["sfx"], "weather '%s' sfx_id" % wdef.id)
+		for biome: BiomeDef in biomes.values():
+			_require_manifest_asset(errs, manifest, String(biome.music_id), ["music"], "biome '%s' music_id" % biome.id)
+			_require_manifest_asset(errs, manifest, String(biome.ambience_id), ["ambience"], "biome '%s' ambience_id" % biome.id)
+			_require_manifest_asset(errs, manifest, String(biome.parallax_ref), ["parallax"], "biome '%s' parallax_ref" % biome.id)
+		for boss: BossDef in bosses.values():
+			_require_manifest_asset(errs, manifest, String(boss.music_id), ["music"], "boss '%s' music_id" % boss.id)
+		var sprites_by_owner: Dictionary = {}
+		for entry: Variant in manifest.values():
+			if typeof(entry) == TYPE_DICTIONARY and String((entry as Dictionary).get("category", "")) == "sprite":
+				sprites_by_owner[String((entry as Dictionary).get("owner_id", ""))] = String((entry as Dictionary).get("asset_id", ""))
+		if not sprites_by_owner.has("player"):
+			errs.append("manifest missing player sprite sheet")
+		for npc: NpcDef in npcs.values():
+			if not sprites_by_owner.has(String(npc.id)):
+				errs.append("manifest missing npc sprite sheet for '%s'" % npc.id)
+		for enemy: EnemyDef in enemies.values():
+			if not sprites_by_owner.has(String(enemy.id)):
+				errs.append("manifest missing enemy sprite sheet for '%s'" % enemy.id)
+		for boss: BossDef in bosses.values():
+			if not sprites_by_owner.has(String(boss.id)):
+				errs.append("manifest missing boss sprite sheet for '%s'" % boss.id)
+		for font_id: String in ["font.silkscreen", "font.sarabun"]:
+			if not manifest.has(font_id):
+				errs.append("manifest missing required font '%s'" % font_id)
+		var sarabun: Variant = manifest.get("font.sarabun")
+		if typeof(sarabun) == TYPE_DICTIONARY:
+			var coverage: Variant = (sarabun as Dictionary).get("glyph_coverage", [])
+			if typeof(coverage) != TYPE_ARRAY or not ("latin" in coverage) or not ("thai" in coverage):
+				errs.append("font.sarabun glyph_coverage must include latin and thai")
+	# Localization is validated even when the manifest is missing or invalid.
+	errs.append_array(_validate_localization(asset_root))
+	return errs
+
+
+func _require_manifest_asset(
+	errs: PackedStringArray,
+	manifest: Dictionary,
+	asset_id: String,
+	allowed_categories: Array,
+	label: String
+) -> void:
+	if asset_id.is_empty() or not manifest.has(asset_id):
+		errs.append("%s unresolved asset '%s'" % [label, asset_id])
+		return
+	var entry: Variant = manifest[asset_id]
+	if typeof(entry) == TYPE_DICTIONARY \
+		and not (String((entry as Dictionary).get("category", "")) in allowed_categories):
+		errs.append("%s asset '%s' has category '%s'" % [label, asset_id, str((entry as Dictionary).get("category", ""))])
+
+
+func _list_files_recursive(dir_path: String) -> PackedStringArray:
+	var errs: PackedStringArray = PackedStringArray()
+	var dir := DirAccess.open(dir_path)
+	if dir == null:
+		return errs
+	dir.list_dir_begin()
+	var name := dir.get_next()
+	while not name.is_empty():
+		if name != "." and name != "..":
+			var child := dir_path.path_join(name)
+			if dir.current_is_dir():
+				errs.append_array(_list_files_recursive(child))
+			else:
+				errs.append(child)
+		name = dir.get_next()
+	dir.list_dir_end()
+	return errs
+
+
+func _collect_localization_keys_from_text(text: String, errs: Dictionary) -> void:
+	var key_re := RegEx.new()
+	key_re.compile("(?m)^\\s*[a-z_]*_key\\s*=\\s*\"([^\"]+)\"")
+	for m: RegExMatch in key_re.search_all(text):
+		errs[m.get_string(1)] = true
+	var content_re := RegEx.new()
+	content_re.compile("\"((?:item|status|skill|tile|wall|recipe|biome|weather|enemy|boss|npc|quest|crop|loot|station|fish_table)\\.[a-z0-9_]+\\.[a-z0-9_.]+)\"")
+	for m: RegExMatch in content_re.search_all(text):
+		errs[m.get_string(1)] = true
+	# Require two dots (`ui.section.key`) so style asset ids such as "ui.panel"
+	# and "ui.button_normal" are not mistaken for localization keys.
+	var ui_re := RegEx.new()
+	ui_re.compile("\"((?:ui|caption)\\.[a-z0-9_]+\\.[a-z0-9_.]+)\"")
+	for m: RegExMatch in ui_re.search_all(text):
+		var key := m.get_string(1)
+		if not key.ends_with(".") and not key.ends_with("_") and not key.contains("%"):
+			errs[key] = true
+
+
+func _validate_localization(asset_root: String) -> PackedStringArray:
+	var errs: PackedStringArray = PackedStringArray()
+	var catalogs: Dictionary = {}
+	for locale: String in ["en", "th"]:
+		var path := asset_root.path_join("localization").path_join("strings.%s.json" % locale)
+		if not FileAccess.file_exists(path):
+			errs.append("localization catalog missing: %s" % path)
+			continue
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if typeof(parsed) != TYPE_DICTIONARY:
+			errs.append("localization catalog invalid JSON: %s" % path)
+			continue
+		var catalog: Dictionary = {}
+		for key: Variant in (parsed as Dictionary):
+			var value: Variant = (parsed as Dictionary)[key]
+			if typeof(value) != TYPE_STRING or String(value).is_empty():
+				errs.append("localization %s key '%s' has empty/non-string value" % [locale, str(key)])
+			catalog[String(key)] = value
+		catalogs[locale] = catalog
+	if not catalogs.has("en") or not catalogs.has("th"):
+		return errs
+	var en_cat: Dictionary = catalogs["en"]
+	var th_cat: Dictionary = catalogs["th"]
+	for key: Variant in en_cat:
+		if not th_cat.has(key):
+			errs.append("localization th missing key '%s'" % String(key))
+	for key: Variant in th_cat:
+		if not en_cat.has(key):
+			errs.append("localization en missing key '%s'" % String(key))
+		var en_tokens := _format_tokens(String(en_cat.get(key, "")))
+		var th_tokens := _format_tokens(String(th_cat[key]))
+		if en_tokens != th_tokens:
+			errs.append("localization placeholders mismatch for '%s'" % String(key))
+
+	var required: Dictionary = {}
+	for file_path: String in _list_files_recursive("res://data"):
+		if file_path.ends_with(".tres"):
+			_collect_localization_keys_from_text(FileAccess.get_file_as_string(file_path), required)
+	for file_path: String in _list_files_recursive("res://"):
+		if not file_path.ends_with(".gd") or file_path.contains("/.godot/"):
+			continue
+		# Only shipped game code contributes referenced keys; tests/tools are excluded.
+		if file_path.begins_with("res://tests/") or file_path.begins_with("res://tools/") \
+			or file_path.contains("/tests/") or file_path.contains("/tools/"):
+			continue
+		_collect_localization_keys_from_text(FileAccess.get_file_as_string(file_path), required)
+	for telegraph: TelegraphDef in telegraphs.values():
+		required["caption.telegraph.%s" % String(telegraph.id).trim_prefix("telegraph.")] = true
+	for wdef: WeatherDef in weather.values():
+		required["caption.weather.%s" % String(wdef.id).trim_prefix("weather.")] = true
+	var required_keys: Array = required.keys()
+	required_keys.sort()
+	for key: String in required_keys:
+		if not en_cat.has(key):
+			errs.append("localization en missing referenced key '%s'" % key)
+		if not th_cat.has(key):
+			errs.append("localization th missing referenced key '%s'" % key)
+	return errs
+
+
+func _format_tokens(text: String) -> PackedStringArray:
+	var regex := RegEx.new()
+	regex.compile("%(?:%|[-+ 0]*\\d*(?:\\.\\d+)?[sdifxXo])")
+	var tokens: PackedStringArray = PackedStringArray()
+	for m: RegExMatch in regex.search_all(text):
+		tokens.append(m.get_string())
+	return tokens

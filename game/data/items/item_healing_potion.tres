@@ -19,3 +19,4 @@ consumable_data = {
 "heal_hp": 70,
 "restore_mana": 0
 }
+icon_ref = &"icon.item.healing_potion"

@@ -19,3 +19,4 @@ accessory_data = {
 "move_speed_pct": 0.0
 }
 }
+icon_ref = &"icon.item.emberhorn_crest"

@@ -12,3 +12,4 @@ category = "placeable"
 max_stack = 200
 value = 8
 placeable_data = {"tile_id": &"tile.campfire"}
+icon_ref = &"icon.item.campfire"

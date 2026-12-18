@@ -15,6 +15,8 @@ var skill_1_pressed: bool = false
 var skill_2_pressed: bool = false
 ## 0-9 when a hotbar slot was selected this tick, -1 otherwise.
 var hotbar_select: int = -1
+## -1/1 when hotbar_prev/hotbar_next was pressed this tick, 0 otherwise.
+var hotbar_delta: int = 0
 var inventory_pressed: bool = false
 var map_pressed: bool = false
 var pause_pressed: bool = false

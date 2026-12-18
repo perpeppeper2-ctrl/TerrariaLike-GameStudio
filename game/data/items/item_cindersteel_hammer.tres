@@ -17,3 +17,4 @@ tool_data = {
 "use_stamina": 10.0,
 "use_time_sec": 0.65
 }
+icon_ref = &"icon.item.cindersteel_hammer"

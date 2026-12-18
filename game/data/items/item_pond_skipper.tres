@@ -11,3 +11,4 @@ description_key = "item.pond_skipper.description"
 category = "fish"
 max_stack = 200
 value = 10
+icon_ref = &"icon.item.pond_skipper"

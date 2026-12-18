@@ -11,9 +11,10 @@ An original 2D pixel-art sandbox survival, crafting, building, exploration, and 
 - **Phase 2 (Core Foundation): COMPLETE — continued into Phase 3.** Evidence in [`docs/PHASE_2_REPORT.md`](docs/PHASE_2_REPORT.md).
 - **Phase 3 (World Systems): COMPLETE — approved by user `(ok)` (2026-12-17).** Evidence in [`docs/PHASE_3_REPORT.md`](docs/PHASE_3_REPORT.md).
 - **Phase 4 (Gameplay Systems): COMPLETE — approved by user `(ok)` (2026-12-17).** Evidence in [`docs/PHASE_4_REPORT.md`](docs/PHASE_4_REPORT.md).
-- **Phase 5 (World Content): COMPLETE — pending user gate review (2026-12-17).** Evidence in [`docs/PHASE_5_REPORT.md`](docs/PHASE_5_REPORT.md).
-- **Playable build:** no exported/release build and no display-verified gameplay yet. The Godot `4.8-stable` project in `game/` boots headless into a minimal movement/collision test map with placeholder art. It includes Phase 3 pure world systems, Phase 4 pure gameplay systems (`InventoryContainer`, `EquipmentState`, `CraftingService`, `DamageResolver`/`HealthComponent`/`HazardSystem`, `EnemyRuntime`/`LootTableDef`, `PlayerProgression`), and Phase 5 world content + simulation modules (`TimeWeather`, `SpawnDirector`, `LiquidSimulator`, `HousingValidator`, `CropSystem`, `FishingSystem`, `BossRuntime`, `NpcRuntime`, `TradeService`, `QuestLog`, `WorldStructures`) with the complete 1.0 `.tres` content dataset (`tiles=42 walls=4 items=141 recipes=99 statuses=15 skills=18 biomes=5 weather=10 enemies=20 bosses=5 loot=25 npcs=6 quests=17 crops=4 fish_tables=4`; validator `errors=0 min_errors=0`, 30 telegraphs). `WorldRuntime` scene wiring, UI, rendering/display verification, worker-thread chunk generation, and PC/Android exports remain Phase 6–8 work.
-- **Tests:** 92 headless unit tests (540,266 assertions across 22 files) pass via the engine-native runner; see [`docs/PHASE_5_REPORT.md`](docs/PHASE_5_REPORT.md) for exact commands, measurements, and environment limits.
+- **Phase 5 (World Content): COMPLETE — approved by user `(ok)` (2026-12-17).** Evidence in [`docs/PHASE_5_REPORT.md`](docs/PHASE_5_REPORT.md).
+- **Phase 6 (UI and Presentation): COMPLETE — pending user gate review (2026-12-18).** Evidence in [`docs/PHASE_6_REPORT.md`](docs/PHASE_6_REPORT.md). Headless-verifiable scope only: real display/rendering, physical input hardware, audio output/loudness, Thai typography rendering, live `WorldRuntime` integration, and PC/Android builds remain Phase 7–8 work.
+- **Playable build:** no exported/release build and no display-verified gameplay yet. The Godot `4.8-stable` project in `game/` boots headless into the main scene with a minimal movement/collision test map and headless UI session layer over placeholder art/audio. It includes the Phase 3 world/save systems, Phase 4 gameplay systems (`InventoryContainer`, `EquipmentState`, `CraftingService`, `DamageResolver`/`HealthComponent`/`HazardSystem`, `EnemyRuntime`/`LootTableDef`, `PlayerProgression`), the Phase 5 complete 1.0 `.tres` dataset and pure simulation/content modules (`TimeWeather`, `SpawnDirector`, `LiquidSimulator`, `HousingValidator`, `CropSystem`, `FishingSystem`, `BossRuntime`, `NpcRuntime`, `TradeService`, `QuestLog`, `WorldStructures`; `tiles=42 walls=4 items=141 recipes=99 statuses=15 skills=18 biomes=5 weather=10 enemies=20 bosses=5 loot=25 npcs=6 quests=17 crops=4 fish_tables=4`; 30 telegraphs), and the Phase 6 headless UI/settings/App/localization/input-touch/audio-presentation modules with 464 manifest entries (462 generated placeholders + 2 OFL fonts). `WorldRuntime` scene wiring, display/rendering verification, worker-thread chunk generation, and PC/Android exports remain Phase 7–8 work.
+- **Tests:** 126 headless unit tests (548,206 assertions across 26 files) pass via the engine-native runner; see [`docs/PHASE_6_REPORT.md`](docs/PHASE_6_REPORT.md) for exact commands, benchmark measurements, and environment limits.
 
 Nothing in this repository should be read as implemented gameplay unless it exists in `game/` and has passing tests.
 
@@ -29,6 +30,7 @@ godot --headless --path game --script ../tests/run_tests.gd    # tests → exit 
 godot --headless --path game --script ../tools/validate_content.gd
 godot --headless --path game --script ../tools/benchmark_baseline.gd
 godot --headless --path game --script ../tools/benchmark_phase5.gd
+godot --headless --path game --script ../tools/benchmark_phase6.gd   # headless state timings, no rendering/audio output
 godot --headless --path game --fixed-fps 60 --quit-after 600   # boot smoke
 ```
 
@@ -51,7 +53,7 @@ TerrariaLike-GameStudio/
 ├── .opencode/                # OpenCode V2 agents, skills, and commands
 ├── docs/                     # Design, architecture, roadmap, workflow, decisions
 │   └── decisions/            # ADR-0001 … ADR-0007
-├── game/                     # Godot 4.8 project (Phase 5 headless world content/simulation + data)
+├── game/                     # Godot 4.8 project (Phase 6 headless UI/session/presentation + Phase 2–5 systems/data)
 ├── tests/                    # Headless runner, unit tests, fixtures (Phase 2+)
 ├── tools/                    # Content validator and baseline benchmark (Phase 2+)
 └── .github/                  # Issue/PR templates and future CI (no active workflow yet)
@@ -86,8 +88,10 @@ TerrariaLike-GameStudio/
 | [`docs/PHASE_4_REPORT.md`](docs/PHASE_4_REPORT.md) | Phase 4 results, commands, balance baseline, review findings, limitations |
 | [`docs/PHASE_5_PLAN.md`](docs/PHASE_5_PLAN.md) | Phase 5 world-content plan |
 | [`docs/PHASE_5_REPORT.md`](docs/PHASE_5_REPORT.md) | Phase 5 results, commands, headless CPU measurements, review findings, limitations |
+| [`docs/PHASE_6_PLAN.md`](docs/PHASE_6_PLAN.md) | Phase 6 UI/presentation plan |
+| [`docs/PHASE_6_REPORT.md`](docs/PHASE_6_REPORT.md) | Phase 6 results, commands, headless state measurements, review findings, limitations |
 | [`docs/PHASE_0_REPORT.md`](docs/PHASE_0_REPORT.md) | Phase 0 environment inspection and evidence |
-| [`docs/ASSET_LICENSES.md`](docs/ASSET_LICENSES.md) | Asset provenance and license registry (generated placeholder tileset; no production art yet) |
+| [`docs/ASSET_LICENSES.md`](docs/ASSET_LICENSES.md) | Asset provenance and license registry (462 generated placeholders + 2 OFL fonts; no final art/audio yet) |
 | [`docs/decisions/`](docs/decisions/) | Architecture Decision Records ADR-0001–0007 |
 
 ## How to contribute

@@ -19,3 +19,4 @@ consumable_data = {
 "heal_hp": 26,
 "restore_mana": 15
 }
+icon_ref = &"icon.item.frostberry_tart"

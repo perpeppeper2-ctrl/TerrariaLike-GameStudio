@@ -17,3 +17,4 @@ tool_data = {
 "use_stamina": 6.0,
 "use_time_sec": 0.45
 }
+icon_ref = &"icon.item.barkbound_hammer"

@@ -15,3 +15,4 @@ tags = Array[String](["seed"])
 seed_data = {
 "crop_id": &"crop.sunroot"
 }
+icon_ref = &"icon.item.sunroot_seed"

@@ -14,3 +14,4 @@ tick_interval_sec = 1.0
 hp_delta_per_tick = -2
 stat_modifiers = {"move_speed_pct": -0.1}
 tags = Array[String](["debuff", "cold"])
+icon_ref = &"icon.status.chilled"

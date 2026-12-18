@@ -17,3 +17,4 @@ tool_data = {
 "use_stamina": 4.0,
 "use_time_sec": 0.3
 }
+icon_ref = &"icon.item.driftwood_hammer"

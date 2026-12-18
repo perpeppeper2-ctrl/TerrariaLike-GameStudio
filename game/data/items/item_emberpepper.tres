@@ -11,3 +11,4 @@ description_key = "item.emberpepper.description"
 category = "material"
 max_stack = 200
 value = 14
+icon_ref = &"icon.item.emberpepper"

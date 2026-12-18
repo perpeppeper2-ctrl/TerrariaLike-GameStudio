@@ -18,3 +18,4 @@ accessory_data = {
 "move_speed_pct": 0.05
 }
 }
+icon_ref = &"icon.item.frostward_charm"

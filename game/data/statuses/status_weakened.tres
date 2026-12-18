@@ -14,3 +14,4 @@ tick_interval_sec = 0.0
 hp_delta_per_tick = 0
 stat_modifiers = {"damage_dealt_pct": -0.1}
 tags = Array[String](["debuff"])
+icon_ref = &"icon.status.weakened"

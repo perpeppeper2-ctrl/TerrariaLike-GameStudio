@@ -11,3 +11,4 @@ description_key = "item.dune_tetra.description"
 category = "fish"
 max_stack = 200
 value = 12
+icon_ref = &"icon.item.dune_tetra"

@@ -5,7 +5,10 @@ extends Node2D
 @export var config: MovementConfig
 var motor: PlayerMotor
 var world: WorldState
-var router := InputRouter.new()
+## When set, gameplay reads the session's settings-configured InputRouter intent
+## (polled once per session tick) instead of polling a private router.
+var session: GameSession = null
+var router: InputRouter = null
 
 
 func setup(p_world: WorldState, spawn_position: Vector2, p_config: MovementConfig) -> void:
@@ -19,7 +22,14 @@ func setup(p_world: WorldState, spawn_position: Vector2, p_config: MovementConfi
 func _physics_process(delta: float) -> void:
 	if motor == null or world == null:
 		return
-	motor.step(delta, router.poll(), world)
+	var intent: InputIntent
+	if session != null:
+		intent = session.input_intent
+	else:
+		if router == null:
+			router = InputRouter.new()
+		intent = router.poll()
+	motor.step(delta, intent, world)
 	_sync_transform()
 
 

@@ -11,3 +11,4 @@ description_key = "item.frostquartz_ore.description"
 category = "material"
 max_stack = 200
 value = 18
+icon_ref = &"icon.item.frostquartz_ore"

@@ -11,3 +11,4 @@ description_key = "item.sunbrass_bar.description"
 category = "material"
 max_stack = 200
 value = 36
+icon_ref = &"icon.item.sunbrass_bar"
