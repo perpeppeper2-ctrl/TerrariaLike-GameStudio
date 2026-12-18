@@ -70,8 +70,16 @@ func is_toggle_active() -> bool:
 
 ## Polls live engine input for this tick, merging touch contacts through the shared layout.
 func poll(layout: Dictionary = {}, touches: Dictionary = {}) -> InputIntent:
+	var move_y := 0.0
+	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+		move_y = 1.0
+	for joy_id: int in Input.get_connected_joypads():
+		var axis_y := Input.get_joy_axis(joy_id, JOY_AXIS_LEFT_Y)
+		if absf(axis_y) > 0.5 and is_zero_approx(move_y):
+			move_y = signf(axis_y)
 	var state: Dictionary = {
 		"move_x": Input.get_axis(&"move_left", &"move_right"),
+		"move_y": move_y,
 		"jump": Input.is_action_just_pressed(&"jump"),
 		"jump_held": Input.is_action_pressed(&"jump"),
 		"primary": Input.is_action_just_pressed(&"primary"),
@@ -97,6 +105,7 @@ func poll(layout: Dictionary = {}, touches: Dictionary = {}) -> InputIntent:
 func map_state(state: Dictionary) -> InputIntent:
 	var intent := InputIntent.new()
 	intent.move_x = clampf(float(state.get("move_x", 0.0)), -1.0, 1.0)
+	intent.move_y = clampf(float(state.get("move_y", 0.0)), -1.0, 1.0)
 	intent.jump_pressed = bool(state.get("jump", false))
 	intent.jump_held = bool(state.get("jump_held", false))
 	intent.primary_pressed = bool(state.get("primary", false))
@@ -178,6 +187,7 @@ func touch_to_state(layout: Dictionary, touches: Dictionary) -> Dictionary:
 	var state: Dictionary = {}
 	var rects: Dictionary = layout.get("rects", {})
 	var move_x := 0.0
+	var move_y := 0.0
 	for id: Variant in touches:
 		var pos: Vector2 = touches[id]
 		var control := TouchLayout.hit_test(layout, pos)
@@ -187,8 +197,11 @@ func touch_to_state(layout: Dictionary, touches: Dictionary) -> Dictionary:
 			var rect: Rect2 = rects["move_pad"]
 			var center := rect.position + rect.size * 0.5
 			var dx := clampf((pos.x - center.x) / (rect.size.x * 0.5), -1.0, 1.0)
+			var dy := clampf((pos.y - center.y) / (rect.size.y * 0.5), -1.0, 1.0)
 			if absf(dx) >= TOUCH_STICK_DEADZONE:
 				move_x = dx
+			if absf(dy) >= TOUCH_STICK_DEADZONE:
+				move_y = dy
 			continue
 		var action: String = TOUCH_ACTION_MAP.get(control, "")
 		if action.is_empty():
@@ -200,6 +213,8 @@ func touch_to_state(layout: Dictionary, touches: Dictionary) -> Dictionary:
 			state["jump_held"] = true
 	if not is_zero_approx(move_x):
 		state["move_x"] = move_x
+	if not is_zero_approx(move_y):
+		state["move_y"] = move_y
 	return state
 
 
@@ -213,9 +228,9 @@ func map_device_state(device_state: Dictionary, layout: Dictionary = {}, touches
 		_touch_primary_down = touch_primary
 		var active_actions: Dictionary = {}
 		for key: Variant in touch_state:
-			if key == "move_x":
-				if not merged.has("move_x") or is_zero_approx(float(merged.get("move_x", 0.0))):
-					merged["move_x"] = touch_state[key]
+			if key in ["move_x", "move_y"]:
+				if not merged.has(key) or is_zero_approx(float(merged.get(key, 0.0))):
+					merged[key] = touch_state[key]
 			elif key == "primary":
 				if primary_edge:
 					merged["primary"] = true

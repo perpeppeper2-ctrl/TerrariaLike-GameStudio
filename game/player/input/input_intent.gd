@@ -3,6 +3,7 @@ extends RefCounted
 ## Device-independent gameplay input snapshot (ARCHITECTURE.md §6, ADR-0005).
 
 var move_x: float = 0.0
+var move_y: float = 0.0
 var jump_pressed: bool = false
 var jump_held: bool = false
 var primary_pressed: bool = false

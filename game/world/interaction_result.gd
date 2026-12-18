@@ -5,6 +5,7 @@ extends RefCounted
 var ok: bool = false
 var error: String = ""
 var tile_id: StringName = &""
+var wall_id: StringName = &""
 var drops: Dictionary = {}
 
 

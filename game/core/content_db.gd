@@ -286,6 +286,15 @@ func tile_solids() -> Dictionary:
 	return result
 
 
+func tile_platforms() -> Dictionary:
+	var result: Dictionary = {}
+	for id: StringName in tiles:
+		var def := tiles[id] as TileDef
+		if def != null and (def.kind == "platform" or def.tags.has("platform")):
+			result[id] = true
+	return result
+
+
 func validate_tile(def: Resource) -> String:
 	if def == null or not (def is TileDef):
 		return "not a TileDef"

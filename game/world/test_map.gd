@@ -77,6 +77,7 @@ func _process(delta: float) -> void:
 
 func _build_world() -> WorldState:
 	var state := WorldState.new(ContentDB.tile_solids(), WORLD_TILES)
+	state.set_platform_tiles(ContentDB.tile_platforms())
 	var chunks_x := ceili(float(WORLD_TILES.x) / CHUNK_SIZE)
 	var chunks_y := ceili(float(WORLD_TILES.y) / CHUNK_SIZE)
 	for cy in chunks_y:

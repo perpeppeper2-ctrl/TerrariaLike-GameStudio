@@ -13,6 +13,8 @@ var chunks: Dictionary = {}
 var world_size: Vector2i = Vector2i.ZERO
 ## Solid tile ids; air is always non-solid.
 var _tile_solids: Dictionary = {&"air": false}
+## One-way platform tile ids (landed on from above, never block sideways/upward).
+var _platform_tiles: Dictionary = {}
 
 
 func _init(tile_solids: Dictionary = {}, p_world_size: Vector2i = Vector2i.ZERO) -> void:
@@ -24,6 +26,23 @@ func set_tile_solids(tile_solids: Dictionary) -> void:
 	_tile_solids = {&"air": false}
 	for id: Variant in tile_solids:
 		_tile_solids[StringName(id)] = bool(tile_solids[id])
+
+
+func set_platform_tiles(platform_tiles: Dictionary) -> void:
+	_platform_tiles.clear()
+	for id: Variant in platform_tiles:
+		_platform_tiles[StringName(id)] = bool(platform_tiles[id])
+
+
+func is_platform(pos: Vector2i) -> bool:
+	if not in_world_bounds(pos):
+		return false
+	var coord := chunk_coord_of(pos)
+	var chunk: ChunkData = chunks.get(coord)
+	if chunk == null:
+		return false
+	var local := local_of(pos, coord)
+	return bool(_platform_tiles.get(chunk.get_tile(local.x, local.y), false))
 
 
 func create_chunk(chunk_coord: Vector2i) -> ChunkData:
@@ -194,5 +213,19 @@ func rect_collides(rect: Rect2) -> bool:
 	for ty in range(min_ty, max_ty + 1):
 		for tx in range(min_tx, max_tx + 1):
 			if is_solid(Vector2i(tx, ty)):
+				return true
+	return false
+
+
+## True if any tile overlapping the pixel rect holds the given liquid. Rect edges are exclusive.
+func rect_has_liquid(rect: Rect2, liquid_id: StringName) -> bool:
+	var min_tx := floori(rect.position.x / TILE_PX)
+	var max_tx := floori((rect.end.x - EPS) / TILE_PX)
+	var min_ty := floori(rect.position.y / TILE_PX)
+	var max_ty := floori((rect.end.y - EPS) / TILE_PX)
+	for ty in range(min_ty, max_ty + 1):
+		for tx in range(min_tx, max_tx + 1):
+			var pos := Vector2i(tx, ty)
+			if get_liquid(pos) == liquid_id and get_liquid_level(pos) > 0:
 				return true
 	return false

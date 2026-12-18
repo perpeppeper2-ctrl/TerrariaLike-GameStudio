@@ -1,4 +1,4 @@
-# tools/ — Development Tools (Phase 6)
+# tools/ — Development Tools (Phase 7)
 
 Engine-native GDScript tools (plus deterministic Python asset/localization generators) run through
 Godot `4.8-stable`; run from the repository root.
@@ -10,6 +10,9 @@ Godot `4.8-stable`; run from the repository root.
 | `benchmark_baseline.gd` | Headless logic baseline: test-map world build, collision query cost, 3600-tick player motor simulation, chunk renderer setup, static memory (no display/GPU rendering) | `godot --headless --path game --script ../tools/benchmark_baseline.gd` |
 | `benchmark_phase5.gd` | Headless Phase 5 CPU logic measurements | `godot --headless --path game --script ../tools/benchmark_phase5.gd` |
 | `benchmark_phase6.gd` | Headless Phase 6 state timings: content/localization/manifest load, SFX pool/caption calls, presentation spawn/tick/budgets, HUD/touch layout, input mapping, settings set, UI screen refresh, static memory (no rendering/audio output) | `godot --headless --path game --script ../tools/benchmark_phase6.gd` |
+| `benchmark_phase7.gd` | Headless Phase 7 B1–B6 and B8 logic/state measurements plus before/after wall→item lookup caching (no GPU/display/audio/thermal) | `godot --headless --path game --script ../tools/benchmark_phase7.gd` |
+| `soak_phase7.gd` | Headless Phase 7 B7 60-minute fixed-tick soak (216,000 ticks, streaming, edits, liquid, dawn fan-out, combat, 12 staged save/load checkpoints, memory/orphan tracking) | `godot --headless --path game --script ../tools/soak_phase7.gd` |
+| `validate_traceability.py` | Validates `docs/ACCEPTANCE_CRITERIA.md` AC-01..AC-29 rows, statuses, and doc/ADR/test/tool evidence refs | `python3 tools/validate_traceability.py` |
 | `generate_phase6_assets.py` | Deterministically generates original placeholder pixel art/9-slice/parallax/sprites/VFX and synthesized WAV SFX/music/ambience, writes `game/assets/art_manifest.json`, and patches `icon_ref` on item/status `.tres` files | `python3 tools/generate_phase6_assets.py` |
 | `generate_phase6_localization.py` | Deterministically generates EN/TH catalogs `game/assets/localization/strings.{en,th}.json` | `python3 tools/generate_phase6_localization.py` |
 

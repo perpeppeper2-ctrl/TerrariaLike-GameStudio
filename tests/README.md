@@ -1,4 +1,4 @@
-# tests/ — Headless Test Runner (Phase 6)
+# tests/ — Headless Test Runner (Phase 7)
 
 Engine-native headless GDScript tests (ADR-0007, `docs/TEST_PLAN.md`). No third-party test addon.
 
@@ -44,10 +44,11 @@ On this Android device use the glibc-loader command and class-cache note in
 | `unit/test_phase6_input_layout.gd` | 24 actions, physical keyboard/mouse/controller defaults, validated rebind capture/conflict/reset/persist, hold/toggle + aim modes, hotbar cycle deltas, device merge/glyphs/prompts, touch edge contacts, `TouchLayout` safe areas/48 px targets/handedness/custom-position overlap rollback, `UiLayout` HUD non-overlap |
 | `unit/test_phase6_audio_presentation.gd` | `AudioDirector` buses/SFX pool/stealing/crossfade/ambience/pause/caption dedupe + TTL refresh; `PresentationDirector` quality budgets, hard particle cap incl. critical eviction/rejection, weather multiplier, tint, shake/damage-number/flash/vibration/animation policy |
 | `unit/test_phase6_ui_session.gd` | Headless `GameUI` + `GameSession` flow: main menu→slots→world setup→hints→HUD→inventory/crafting/chest/equipment/unequip errors→trade/NPC recruitment guard/per-unit sell display→quest map→pause/save/save-quit/delete/recovery→death→settings tabs/live apply/EN↔TH/rebind/reset/touch overlay/live session input polling/responsive scales |
+| `unit/test_phase7_regression.gd` | Phase 7 consolidated regression/integration suite: one-way platforms/drop-through/swimming/creative flight/`move_y` input/camera math, wall mine/place/gating/drops/creative/torch/station/alchemy/chunk save-reload, hazards/lava death/respawn/Weakened 60 s, save rotation/recovery stress matrix, time/weather/dawn fan-out/NPC/fishing/trade |
 | `selfcheck/test_intentional_failure.gd` | Deliberately failing test proving the runner exits non-zero (not run by default) |
 
-Current suite: **126 tests / 548,206 assertions across 26 files** pass headlessly (exit 0). Phase 6 UI
+Current suite: **131 tests / 548,393 assertions across 27 files** pass headlessly (exit 0). Phase 6–7 UI/regression
 tests construct real `Control` nodes in headless mode; **no display rendering, physical input/audio
-output, or device lifecycle is tested**. The main-scene boot smoke is a separate command documented in
-`docs/PHASE_6_REPORT.md`; never claim test coverage that does not exist. GDScript runtime errors do not
+output, thermal/battery, or device lifecycle is tested**. The main-scene boot smoke is a separate command documented in
+`docs/PHASE_7_REPORT.md`; never claim test coverage that does not exist. GDScript runtime errors do not
 fail the runner by themselves, so grep logs for `SCRIPT ERROR` after runs.

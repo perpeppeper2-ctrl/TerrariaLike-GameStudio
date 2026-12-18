@@ -8,10 +8,13 @@ const REACH_TILES := 4
 
 var world: WorldState
 var tile_defs: Dictionary = {}
+var wall_defs: Dictionary = {}
 var item_defs: Dictionary = {}
 var inventory: InventoryContainer = null
 var collected_items: Dictionary = {}
+var creative: bool = false
 var rng_seed: int = 0
+var _wall_place_items: Dictionary = {}
 
 
 func setup(
@@ -19,14 +22,26 @@ func setup(
 	p_tile_defs: Dictionary,
 	p_rng_seed: int = 0,
 	p_inventory: InventoryContainer = null,
-	p_item_defs: Dictionary = {}
+	p_item_defs: Dictionary = {},
+	p_wall_defs: Dictionary = {},
+	p_creative: bool = false
 ) -> void:
 	world = p_world
 	tile_defs = p_tile_defs
 	rng_seed = p_rng_seed
 	inventory = p_inventory
 	item_defs = p_item_defs
+	wall_defs = p_wall_defs
+	creative = p_creative
 	collected_items.clear()
+	_wall_place_items.clear()
+	for iid: Variant in item_defs:
+		var idef := item_defs[iid] as ItemDef
+		if idef == null:
+			continue
+		var wid := StringName(str(idef.placeable_data.get("wall_id", "")))
+		if not wid.is_empty() and not _wall_place_items.has(wid):
+			_wall_place_items[wid] = StringName(iid)
 
 
 func get_collected_count(item_id: StringName) -> int:
@@ -57,18 +72,107 @@ func mine_tile(
 		return InteractionResult.new(false, "unknown_tile_id")
 	if def.tags.has("unbreakable"):
 		return InteractionResult.new(false, "unbreakable")
-	if def.required_tool != "none" and def.required_tool != tool_kind:
-		return InteractionResult.new(false, "wrong_tool")
-	if tool_tier < def.required_tier:
-		return InteractionResult.new(false, "insufficient_tier")
+	if not creative:
+		if def.required_tool != "none" and def.required_tool != tool_kind:
+			return InteractionResult.new(false, "wrong_tool")
+		if tool_tier < def.required_tier:
+			return InteractionResult.new(false, "insufficient_tier")
 	var result := InteractionResult.new(true)
 	result.tile_id = tile_id
 	# Validate and apply the edit before crediting drops.
 	var edit := world.set_tile(pos, ChunkData.AIR)
 	if not edit.ok:
 		return InteractionResult.new(false, edit.error)
-	for index in def.drops.size():
-		var drop: Dictionary = def.drops[index]
+	_roll_drops(pos, def.drops, result)
+	return result
+
+
+## Mines a background wall with the same reach/tool-tier gating as tiles.
+func mine_wall(
+	pos: Vector2i,
+	tool_kind: String,
+	tool_tier: int,
+	origin_pos: Vector2i = Vector2i(-99999, -99999)
+) -> InteractionResult:
+	if world == null:
+		return InteractionResult.new(false, "not_configured")
+	if not world.in_world_bounds(pos):
+		return InteractionResult.new(false, "out_of_bounds")
+	if origin_pos != Vector2i(-99999, -99999) and not _within_reach(origin_pos, pos):
+		return InteractionResult.new(false, "out_of_reach")
+	if not world.is_loaded(pos):
+		return InteractionResult.new(false, "chunk_not_loaded")
+	var wall_id := world.get_wall(pos)
+	if wall_id == ChunkData.NO_WALL or wall_id.is_empty():
+		return InteractionResult.new(false, "empty")
+	var def: WallDef = wall_defs.get(wall_id) as WallDef
+	if def == null:
+		return InteractionResult.new(false, "unknown_wall_id")
+	if def.tags.has("unbreakable"):
+		return InteractionResult.new(false, "unbreakable")
+	if not creative:
+		if def.required_tool != "none" and def.required_tool != tool_kind:
+			return InteractionResult.new(false, "wrong_tool")
+		if tool_tier < def.required_tier:
+			return InteractionResult.new(false, "insufficient_tier")
+	var edit := world.set_wall(pos, ChunkData.NO_WALL)
+	if not edit.ok:
+		return InteractionResult.new(false, edit.error)
+	var result := InteractionResult.new(true)
+	result.wall_id = wall_id
+	_roll_drops(pos, def.drops, result)
+	return result
+
+
+## Places a background wall from the matching placeable item (`placeable_data.wall_id`).
+func place_wall(
+	pos: Vector2i,
+	wall_id: StringName,
+	origin_pos: Vector2i = Vector2i(-99999, -99999)
+) -> InteractionResult:
+	if world == null:
+		return InteractionResult.new(false, "not_configured")
+	if not world.in_world_bounds(pos):
+		return InteractionResult.new(false, "out_of_bounds")
+	if origin_pos != Vector2i(-99999, -99999) and not _within_reach(origin_pos, pos):
+		return InteractionResult.new(false, "out_of_reach")
+	if not world.is_loaded(pos):
+		return InteractionResult.new(false, "chunk_not_loaded")
+	var def: WallDef = wall_defs.get(wall_id) as WallDef
+	if def == null:
+		return InteractionResult.new(false, "unknown_wall_id")
+	if def.tags.has("unbreakable"):
+		return InteractionResult.new(false, "unbreakable")
+	if world.get_wall(pos) != ChunkData.NO_WALL:
+		return InteractionResult.new(false, "occupied")
+	var item_id := _place_item_for_wall(wall_id)
+	if not creative:
+		if item_id.is_empty():
+			return InteractionResult.new(false, "no_place_item")
+		if get_collected_count(item_id) < 1:
+			return InteractionResult.new(false, "missing_item")
+	var edit := world.set_wall(pos, wall_id)
+	if not edit.ok:
+		return InteractionResult.new(false, edit.error)
+	if not creative:
+		if inventory != null:
+			inventory.remove_item(item_id, 1)
+		else:
+			collected_items[item_id] = get_collected_count(item_id) - 1
+			if int(collected_items[item_id]) <= 0:
+				collected_items.erase(item_id)
+	var result := InteractionResult.new(true)
+	result.wall_id = wall_id
+	return result
+
+
+func _place_item_for_wall(wall_id: StringName) -> StringName:
+	return StringName(_wall_place_items.get(wall_id, &""))
+
+
+func _roll_drops(pos: Vector2i, drops: Array[Dictionary], result: InteractionResult) -> void:
+	for index in drops.size():
+		var drop: Dictionary = drops[index]
 		var chance := float(drop.get("chance", 1.0))
 		if chance <= 0.0:
 			continue
@@ -90,7 +194,7 @@ func mine_tile(
 				collected_items[item_id] = int(collected_items.get(item_id, 0)) + rem
 		else:
 			collected_items[item_id] = int(collected_items.get(item_id, 0)) + count
-	return result
+
 
 
 func place_tile(
@@ -121,17 +225,19 @@ func place_tile(
 	if def.place_item_id.is_empty():
 		return InteractionResult.new(false, "no_place_item")
 	var item_id := def.place_item_id
-	if get_collected_count(item_id) < 1:
-		return InteractionResult.new(false, "missing_item")
+	if not creative:
+		if get_collected_count(item_id) < 1:
+			return InteractionResult.new(false, "missing_item")
 	var edit := world.set_tile(pos, tile_id)
 	if not edit.ok:
 		return InteractionResult.new(false, edit.error)
-	if inventory != null:
-		inventory.remove_item(item_id, 1)
-	else:
-		collected_items[item_id] = get_collected_count(item_id) - 1
-		if int(collected_items[item_id]) <= 0:
-			collected_items.erase(item_id)
+	if not creative:
+		if inventory != null:
+			inventory.remove_item(item_id, 1)
+		else:
+			collected_items[item_id] = get_collected_count(item_id) - 1
+			if int(collected_items[item_id]) <= 0:
+				collected_items.erase(item_id)
 	var result := InteractionResult.new(true)
 	result.tile_id = tile_id
 	return result

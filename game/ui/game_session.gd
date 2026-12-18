@@ -784,6 +784,7 @@ func tick(delta: float) -> void:
 	if simulation_paused():
 		return
 	play_time_sec += delta
+	_tick_statuses(delta)
 	if time_weather != null and db != null:
 		time_weather.step(delta, db.weather, db.biomes, false)
 	if presentation != null:
@@ -1427,10 +1428,47 @@ func respawn() -> void:
 	progression.current_stamina = float(progression.max_stamina())
 	progression.current_mana = float(progression.max_mana())
 	respawn_timer = 0.0
+	_apply_respawn_weakened()
 	if current_screen == "death":
 		current_screen = "hud"
 		screen_changed.emit("hud")
 	state_changed.emit()
+
+
+func _apply_respawn_weakened() -> void:
+	var duration := 60.0
+	if db != null and db.statuses.has(&"status.weakened"):
+		var def := db.statuses[&"status.weakened"] as StatusEffectDef
+		if def != null:
+			duration = def.duration_default_sec
+	var found := false
+	for entry: Variant in active_statuses:
+		if typeof(entry) == TYPE_DICTIONARY and String((entry as Dictionary).get("id", "")) == "status.weakened":
+			(entry as Dictionary)["remaining_sec"] = duration
+			found = true
+			break
+	if not found:
+		active_statuses.append({"id": "status.weakened", "remaining_sec": duration})
+
+
+func _tick_statuses(delta: float) -> void:
+	if active_statuses.is_empty():
+		return
+	var kept: Array = []
+	var changed := false
+	for entry: Variant in active_statuses:
+		if typeof(entry) == TYPE_DICTIONARY:
+			var remaining := float((entry as Dictionary).get("remaining_sec", 0.0)) - delta
+			if remaining > 0.0:
+				(entry as Dictionary)["remaining_sec"] = remaining
+				kept.append(entry)
+			else:
+				changed = true
+		else:
+			changed = true
+	active_statuses = kept
+	if changed:
+		state_changed.emit()
 
 
 func hints_enabled() -> bool:
