@@ -162,7 +162,7 @@ def main() -> int:
     if status_counts["planned"] or status_counts["in progress"] or status_counts["failed"]:
         print(
             "note: AC rows not yet 'passed' remain honestly marked "
-            "(Phase 8/9 device/export/audit or live-world integration evidence outstanding)."
+            "(Phase 8/9 device/export/audit or remaining live-world/device evidence outstanding)."
         )
     for err in errors:
         print(f"ERROR: {err}")

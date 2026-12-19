@@ -62,6 +62,8 @@ func _ready() -> void:
 		localization = LocalizationServiceScript.new()
 	if store == null:
 		store = get_node_or_null("/root/SettingsStore")
+	if OS.has_feature("android") or OS.has_feature("mobile"):
+		_current_device = INPUT_DEVICE_TOUCH
 	if not localization.set_locale(String(_store_value("language/locale"))):
 		localization.set_locale("en")
 	_ensure_audio_buses()
@@ -104,8 +106,12 @@ func _input(event: InputEvent) -> void:
 		set_current_device(INPUT_DEVICE_TOUCH)
 	elif event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		set_current_device(INPUT_DEVICE_CONTROLLER)
-	elif event is InputEventKey or event is InputEventMouseButton or event is InputEventMouseMotion:
+	elif event is InputEventKey:
 		set_current_device(INPUT_DEVICE_KEYBOARD)
+	elif event is InputEventMouseButton or event is InputEventMouseMotion:
+		# Touch devices synthesize mouse events (device -1); keep the touch device active.
+		if event.device != InputEvent.DEVICE_ID_EMULATION:
+			set_current_device(INPUT_DEVICE_KEYBOARD)
 
 
 static func platform_class_from_features(android_feature: bool) -> String:

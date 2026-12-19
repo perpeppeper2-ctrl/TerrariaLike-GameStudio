@@ -64,6 +64,10 @@ var created_at_unix: int = 0
 var play_time_sec: float = 0.0
 var target_slot: int = 1
 var world: WorldState = null
+## True between _apply_loaded() and the next new_world()/menu; start positions come from the save.
+var loaded_from_save: bool = false
+var world_runtime: Variant = null
+var pending_loaded_chunks: Dictionary = {}
 var player_tile: Vector2i = Vector2i.ZERO
 var player_position: Vector2 = Vector2.ZERO
 var inventory: InventoryContainer = null
@@ -259,7 +263,7 @@ func back() -> bool:
 
 ## Mode-independent: menus themselves do not advance simulation.
 func simulation_paused() -> bool:
-	if not in_world:
+	if not in_world or _background_paused:
 		return true
 	if current_screen == "death":
 		return true
@@ -272,8 +276,13 @@ func _default_seed() -> String:
 
 
 func open_main_menu() -> void:
+	if world_runtime != null and world_runtime.has_method("clear_world"):
+		world_runtime.clear_world()
+	world_runtime = null
 	in_world = false
 	world = null
+	loaded_from_save = false
+	pending_loaded_chunks.clear()
 	_background_saved_this_pause = false
 	if audio != null:
 		audio.set_paused(false)
@@ -373,10 +382,12 @@ func new_world(
 	world_width = dims.x
 	world_height = dims.y
 	target_slot = slot
+	loaded_from_save = false
 	play_time_sec = 0.0
 	created_at_unix = int(Time.get_unix_time_from_system())
 	_autosave_timer = 0.0
 	world = null
+	pending_loaded_chunks.clear()
 	player_tile = Vector2i.ZERO
 	player_position = Vector2.ZERO
 	housing_anchor = Vector2i.ZERO
@@ -494,17 +505,30 @@ func build_snapshot() -> Dictionary:
 		shrine_list.append({"x": pos.x, "y": pos.y})
 	world_data["discovered_shrines"] = shrine_list
 	var now := int(Time.get_unix_time_from_system())
+	var persisted_chunks: Dictionary = {}
+	if world_runtime != null and world_runtime.has_method("collect_persisted_chunks"):
+		persisted_chunks = world_runtime.collect_persisted_chunks()
 	return {
 		"mode": mode,
 		"world_seed": world_seed,
 		"world_size": world_size,
+		"world_width": world_width,
+		"world_height": world_height,
 		"generator_version": TerrainGenerator.GENERATOR_VERSION,
 		"created_at_unix": created_at_unix if created_at_unix > 0 else (_loaded_created_at if _loaded_created_at > 0 else now),
 		"updated_at_unix": now,
 		"play_time_sec": play_time_sec,
 		"state": state,
-		"chunks": {},
+		"chunks": persisted_chunks,
 	}
+
+
+## Body tile for a feet-centre player position; shared by load restore and WorldRuntime.
+static func tile_for_player_position(pos_px: Vector2) -> Vector2i:
+	return Vector2i(
+		int(floor(pos_px.x / float(ChunkData.TILE_PX))),
+		int(floor((pos_px.y - float(ChunkData.TILE_PX) * 0.5) / float(ChunkData.TILE_PX)))
+	)
 
 
 func _quests_to_save() -> Dictionary:
@@ -530,8 +554,11 @@ func save_game() -> Dictionary:
 	save_status = "saving"
 	save_detail = ""
 	save_status_changed.emit(save_status, "")
-	var result: SaveResult = save_service.save_slot(target_slot, build_snapshot())
+	var snap := build_snapshot()
+	var result: SaveResult = save_service.save_slot(target_slot, snap)
 	if result.ok:
+		if world_runtime != null and world_runtime.has_method("notify_saved"):
+			world_runtime.notify_saved(snap.get("chunks", {}))
 		save_status = "ok"
 		save_detail = String(loc.t("ui.app.save_success", [target_slot]))
 		save_error_visible = false
@@ -640,9 +667,15 @@ func _apply_loaded(slot: int, snapshot: Dictionary) -> Dictionary:
 		player_position = Vector2(float((pos as Dictionary).get("x", 0.0)), float((pos as Dictionary).get("y", 0.0)))
 	else:
 		player_position = Vector2.ZERO
-	player_tile = Vector2i(int(player_position.x / ChunkData.TILE_PX), int(player_position.y / ChunkData.TILE_PX))
+	player_tile = tile_for_player_position(player_position)
 	housing_anchor = player_tile
 	world = null
+	pending_loaded_chunks.clear()
+	var loaded_chunks_raw: Variant = snapshot.get("chunks", {})
+	if typeof(loaded_chunks_raw) == TYPE_DICTIONARY:
+		for ccoord: Variant in loaded_chunks_raw:
+			if typeof(ccoord) == TYPE_VECTOR2I and loaded_chunks_raw[ccoord] is ChunkData:
+				pending_loaded_chunks[ccoord] = (loaded_chunks_raw[ccoord] as ChunkData).clone()
 	discovered_shrines.clear()
 	var shrines: Variant = world_state.get("discovered_shrines", [])
 	if typeof(shrines) == TYPE_ARRAY:
@@ -673,6 +706,7 @@ func _apply_loaded(slot: int, snapshot: Dictionary) -> Dictionary:
 	quest_log.setup(db.quests, world_seed, int(world_state.get("day", 1)))
 	_restore_quests(world_state.get("quests", {}), world_state.get("notice_board", {}))
 	tracked_quest_id = &""
+	loaded_from_save = true
 	in_world = true
 	_reset_screen_stack("hud")
 	_sync_audio_to_world()

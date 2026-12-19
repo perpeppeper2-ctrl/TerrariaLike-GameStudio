@@ -10,7 +10,7 @@ Godot `4.8-stable`; run from the repository root.
 | `benchmark_baseline.gd` | Headless logic baseline: test-map world build, collision query cost, 3600-tick player motor simulation, chunk renderer setup, static memory (no display/GPU rendering) | `godot --headless --path game --script ../tools/benchmark_baseline.gd` |
 | `benchmark_phase5.gd` | Headless Phase 5 CPU logic measurements | `godot --headless --path game --script ../tools/benchmark_phase5.gd` |
 | `benchmark_phase6.gd` | Headless Phase 6 state timings: content/localization/manifest load, SFX pool/caption calls, presentation spawn/tick/budgets, HUD/touch layout, input mapping, settings set, UI screen refresh, static memory (no rendering/audio output) | `godot --headless --path game --script ../tools/benchmark_phase6.gd` |
-| `benchmark_phase7.gd` | Headless Phase 7 B1–B6 and B8 logic/state measurements plus before/after wall→item lookup caching (no GPU/display/audio/thermal) | `godot --headless --path game --script ../tools/benchmark_phase7.gd` |
+| `benchmark_phase7.gd` | Headless Phase 7 B1–B6 and B8 logic/state measurements plus before/after wall→item lookup caching (no GPU/display/audio/thermal); content load handles `load_all()`'s `PackedStringArray` return | `godot --headless --path game --script ../tools/benchmark_phase7.gd` |
 | `soak_phase7.gd` | Headless Phase 7 B7 60-minute fixed-tick soak (216,000 ticks, streaming, edits, liquid, dawn fan-out, combat, 12 staged save/load checkpoints, memory/orphan tracking) | `godot --headless --path game --script ../tools/soak_phase7.gd` |
 | `validate_traceability.py` | Validates `docs/ACCEPTANCE_CRITERIA.md` AC-01..AC-29 rows, statuses, and doc/ADR/test/tool evidence refs | `python3 tools/validate_traceability.py` |
 | `export_pc.sh` | Reproducible Linux/Windows x86_64 export wrapper (exits `BLOCKED` cleanly when Godot 4.8 templates or `game/export_presets.cfg` are missing) | `tools/export_pc.sh [linux\|windows]` |
@@ -20,4 +20,5 @@ Godot `4.8-stable`; run from the repository root.
 
 On this Android device prefix Godot commands with the glibc-loader invocation from
 `docs/PHASE_2_REPORT.md`. `tools/validate_content.gd` covers the full 1.0 dataset and Phase 6 manifest/localization
-checks; no CI workflow uses these tools yet (local-only verification).
+checks; `tools/benchmark_phase7.gd` and `tools/soak_phase7.gd` were rerun on the post-Phase 8 live-world tree
+(benchmark exit 0; soak `b7_result: PASS`). No CI workflow uses these tools yet (local-only verification).

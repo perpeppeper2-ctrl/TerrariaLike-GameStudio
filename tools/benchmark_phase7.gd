@@ -30,8 +30,8 @@ func _initialize() -> void:
 	_cleanup_all()
 	_db = load("res://core/content_db.gd").new()
 	var t0 := Time.get_ticks_usec()
-	var load_errors: int = _db.load_all("res://data").size()
-	print("content_load: errors=%d total_ms=%.2f" % [load_errors, _ms_since(t0)])
+	var load_errors: PackedStringArray = _db.load_all("res://data")
+	print("content_load: errors=%d total_ms=%.2f" % [load_errors.size(), _ms_since(t0)])
 
 	_bench_b1_surface()
 	_bench_b2_underground()

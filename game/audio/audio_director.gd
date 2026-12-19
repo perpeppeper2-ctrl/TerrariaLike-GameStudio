@@ -148,9 +148,11 @@ func _load_stream(asset_id: String) -> AudioStreamWAV:
 	var path := String((entry as Dictionary).get("path", ""))
 	var stream: AudioStreamWAV = null
 	if not path.is_empty() and FileAccess.file_exists(path):
-		var abs_path := ProjectSettings.globalize_path(path)
-		if ClassDB.class_has_method("AudioStreamWAV", "load_from_file"):
-			stream = AudioStreamWAV.load_from_file(abs_path)
+		var bytes := FileAccess.get_file_as_bytes(path)
+		if not bytes.is_empty() and ClassDB.class_has_method("AudioStreamWAV", "load_from_buffer"):
+			stream = AudioStreamWAV.load_from_buffer(bytes)
+		elif ClassDB.class_has_method("AudioStreamWAV", "load_from_file"):
+			stream = AudioStreamWAV.load_from_file(ProjectSettings.globalize_path(path))
 	if stream != null and bool((entry as Dictionary).get("loop", false)):
 		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		stream.loop_begin = 0

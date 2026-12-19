@@ -46,10 +46,11 @@ On this Android device use the glibc-loader command and class-cache note in
 | `unit/test_phase6_ui_session.gd` | Headless `GameUI` + `GameSession` flow: main menu→slots→world setup→hints→HUD→inventory/crafting/chest/equipment/unequip errors→trade/NPC recruitment guard/per-unit sell display→quest map→pause/save/save-quit/delete/recovery→death→settings tabs/live apply/EN↔TH/rebind/reset/touch overlay/live session input polling/responsive scales |
 | `unit/test_phase7_regression.gd` | Phase 7 consolidated regression/integration suite: one-way platforms/drop-through/swimming/creative flight/`move_y` input/camera math, wall mine/place/gating/drops/creative/torch/station/alchemy/chunk save-reload, hazards/lava death/respawn/Weakened 60 s, save rotation/recovery stress matrix, time/weather/dawn fan-out/NPC/fishing/trade |
 | `unit/test_phase8_platform.gd` | Phase 8 platform support suite: pause/focus-out/resume/close lifecycle save deduplication (incl. `audio/pause_on_background=false`), Android `WM_GO_BACK_REQUEST` navigation, platform quality-tier matrix, 7 aspect/cutout safe-area layout profiles, and export/signing `.gitignore` + template hygiene |
+| `unit/test_world_runtime.gd` | Live `WorldRuntime`/`GameSession` wiring: safe spawn grounding, real tile mine/place with inventory/drops, tile/wall place+mine and marker persistence round-trip, cooldown enforcement, saved-position restore with `play_time_sec == 0`, dirty chunk persistence across save/load, save clearing dirty flags, teardown clearing runtime/session refs, unloaded-dirty chunk override restore, wall place/hammer mine, Chebyshev aim-reach parity, `App`/`TestMap` emulated-mouse filtering, `TouchLayout` + per-finger touch aiming, active-runtime menu cleanup, direct `TestMap` `world_loaded`/`world_closed` lifecycle wiring |
 | `selfcheck/test_intentional_failure.gd` | Deliberately failing test proving the runner exits non-zero (not run by default) |
 
-Current suite: **136 tests / 548,486 assertions across 28 files** pass headlessly (exit 0). Phase 6–8 UI/regression/platform
-tests construct real `Control` nodes in headless mode; **no display rendering, physical input/audio
-output, thermal/battery, or real exported device install is tested**. The main-scene boot smoke is a separate command documented in
+Current suite: **140 tests / 548,593 assertions across 29 files** pass headlessly (exit 0). Phase 6–8 UI/regression/platform
+and live-world runtime tests run in headless mode; **no display rendering, physical input/audio
+output, thermal/battery, live combat/NPC/crop/fishing/chest runtime, or real exported device install is tested**. The main-scene boot smoke is a separate command documented in
 `docs/PHASE_8_REPORT.md`; never claim test coverage that does not exist. GDScript runtime errors do not
 fail the runner by themselves, so grep logs for `SCRIPT ERROR` after runs.

@@ -96,8 +96,10 @@ func _load_fonts() -> void:
 		if not FileAccess.file_exists(path):
 			continue
 		var font := FontFile.new()
-		if font.load_dynamic_font(ProjectSettings.globalize_path(path)) != OK:
+		var font_bytes := FileAccess.get_file_as_bytes(path)
+		if font_bytes.is_empty():
 			continue
+		font.data = font_bytes
 		if key == "latin":
 			font_latin = font
 		else:
@@ -306,8 +308,9 @@ func _texture(asset_id: String) -> Texture2D:
 	var path := String((entry as Dictionary).get("path", ""))
 	var tex: Texture2D = null
 	if not path.is_empty() and FileAccess.file_exists(path):
-		var img := Image.load_from_file(ProjectSettings.globalize_path(path))
-		if img != null and not img.is_empty():
+		var bytes := FileAccess.get_file_as_bytes(path)
+		var img := Image.new()
+		if not bytes.is_empty() and img.load_png_from_buffer(bytes) == OK and not img.is_empty():
 			tex = ImageTexture.create_from_image(img)
 	_textures[asset_id] = tex
 	return tex

@@ -24,8 +24,10 @@ func _physics_process(delta: float) -> void:
 		return
 	var intent: InputIntent
 	if session != null:
-		intent = session.input_intent
 		motor.creative_flight = session.mode == "creative"
+		if session.simulation_paused():
+			return
+		intent = session.input_intent
 	else:
 		if router == null:
 			router = InputRouter.new()

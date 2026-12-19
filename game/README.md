@@ -6,9 +6,15 @@ complete 1.0 `.tres` content dataset with pure simulation modules. Phase 6 adds 
 UI/session/settings/App/localization/input/touch/audio/presentation layer, original placeholder
 assets/audio and OFL fonts.
 
-**Not yet integrated:** no live `WorldRuntime` scene wires gameplay to the UI/session, no display/GPU
-rendering or physical input/audio output has been verified (headless only), no Android/PC export
-exists, and 462 of 464 manifest assets are labeled **PLACEHOLDER** (not final art/audio).
+**Live world wiring (headless-only verification):** `game/world/world_runtime.gd` binds a real
+streamed `WorldState`/`ChunkData`/`InteractionService`/`LiquidSimulator` to `GameSession`, and
+`world/test_map.gd` activates it on `world_loaded`, hides the demo renderers, binds the player/camera,
+steps streaming, aims/interacts from touch/mouse (screen-touch aim filtered against `TouchLayout` and tracked per finger; emulated mouse from touch ignored, physical mouse unfiltered), and restores the demo map on `world_closed`.
+Tile/wall edits persist through `GameSession.build_snapshot()`/`save_game()`/`load_game()`.
+**Not yet verified:** no display/GPU rendering, physical input, or audio output has been exercised
+(headless only); live combat/enemies/bosses, NPC schedules, crops/fishing, chest seeding/persistence,
+and creative palette UI are not wired into the runtime; no Android/PC export exists; and 462 of 464
+manifest assets are labeled **PLACEHOLDER** (not final art/audio).
 
 ## Layout (Phase 6 additions)
 
@@ -32,8 +38,8 @@ game/
 ├── ui/
 │   ├── ui_layout.gd            # Logical viewport/safe rect, HUD non-overlap layout
 │   ├── game_ui.gd              # Screens: menus/slots/world setup/recovery/settings/HUD/pause/inventory/crafting/chest/equipment/trade/NPC/quest-map/death/help/hint/touch
-│   └── game_session.gd         # Session state/flow, saves, craft/trade/quest/hints/settings, audio/presentation wiring
-├── world/…                     # Phase 2–5 test map, terrain/chunks/interaction, content simulations (unchanged scope)
+│   └── game_session.gd         # Session state/flow, saves (incl. persisted chunks), craft/trade/quest/hints/settings, audio/presentation wiring
+├── world/…                     # test_map live wiring + world_runtime.gd (Phase 8 continuation), terrain/chunks/interaction, content simulations
 ├── data/…                      # Complete 1.0 .tres content (42 tiles, 4 walls, 141 items, 99 recipes, 15 statuses, 18 skills, 5 biomes, 10 weather, 20 enemies, 5 bosses, 25 loot, 6 NPCs, 17 quests, 4 crops, 4 fish tables, 30 telegraphs)
 └── assets/
     ├── art_manifest.json       # 464 entries (462 placeholders + 2 final OFL fonts)
@@ -61,9 +67,11 @@ and runtime raw-image/font loading. No per-tile nodes are used for rendering.
 
 ## Scope limits (not implemented / unverified)
 
-- No live `WorldRuntime` scene integration: `test_map.gd` mounts the UI layer and calls
-  `GameSession.tick`, but terrain streaming, player movement loop, combat/enemies/bosses, NPC
-  schedules, crops/fishing, placeables, chest loot seeding, and rendering are not wired to it.
+- Live `WorldRuntime` integration is partial: terrain streaming, player world binding, tile/wall
+  place+mine, procedural chunk drawing, and chunk persistence are wired through `TestMap`/`GameSession`
+  and covered headlessly; live combat/enemies/bosses/hazards, NPC schedules, crops/fishing, chest loot
+  seeding/persistence, creative palette UI, worker-thread chunk offload, and real rendering/input are
+  not verified or not yet wired.
 - No display/GPU rendering verification, physical keyboard/mouse/controller/touch tests, real audio
   output/loudness checks, Android background lifecycle checks on a device, or Thai glyph/typography
   visual review. All Phase 6 evidence is headless logic/state/layout tests and timings.

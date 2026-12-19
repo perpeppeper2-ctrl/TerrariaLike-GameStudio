@@ -79,6 +79,8 @@ Each phase ends with a gate: exit criteria met, status/docs updated, and the use
 - Android export/APK/AAB builds, signing via secure environment, install/run verification.
 - Input/UI adaptation across screen sizes/aspect ratios; performance verification on target hardware tiers.
 
+**Post-Phase 8 live-world continuation (headless scope):** `WorldRuntime` now streams terrain via `TestMap`, binds player/camera, supports tile/wall place+mine and dirty-chunk persistence through `GameSession`, filters touch aim/press against `TouchLayout` while ignoring emulated mouse from touch, and draws chunks procedurally in the render path (no display/GPU verification). Live combat/enemies/bosses, NPC schedules, crops/fishing, chest seeding, and exports remain open.
+
 **Exit criteria:** successful installs and smoke tests on target platforms, package sizes/performance recorded, signing secrets excluded from git.
 
 ## Phase 9 — Release Preparation
