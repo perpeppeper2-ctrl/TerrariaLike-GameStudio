@@ -73,7 +73,7 @@ Each phase ends with a gate: exit criteria met, status/docs updated, and the use
 
 **Exit criteria:** no open blocker/critical bugs, acceptance criteria traceability passes, performance results measured (not assumed), known issues documented.
 
-## Phase 8 — Platform Support (PARTIAL headless scope — exports BLOCKED locally; review `APPROVE`, pending user gate `(ok)`)
+## Phase 8 — Platform Support (PARTIAL headless scope — exports BLOCKED locally; review `APPROVE`, approved by user `(ok)` 2026-12-19)
 
 - PC export builds (Windows/Linux as agreed).
 - Android export/APK/AAB builds, signing via secure environment, install/run verification.
@@ -81,13 +81,15 @@ Each phase ends with a gate: exit criteria met, status/docs updated, and the use
 
 **Post-Phase 8 live-world continuation (headless scope):** `WorldRuntime` now streams terrain via `TestMap`, binds player/camera, supports tile/wall place+mine and dirty-chunk persistence through `GameSession`, filters touch aim/press against `TouchLayout` while ignoring emulated mouse from touch, and draws chunks procedurally in the render path (no display/GPU verification). Live combat/enemies/bosses, NPC schedules, crops/fishing, chest seeding, and exports remain open.
 
-**Exit criteria:** successful installs and smoke tests on target platforms, package sizes/performance recorded, signing secrets excluded from git.
+**Exit criteria:** successful installs and smoke tests on target platforms, package sizes/performance recorded, signing secrets excluded from git. **Not met locally:** no export templates/SDK/keystore, so no artifact was built or installed; headless platform scaffolding and lifecycle/safe-area/security tests are complete and approved, with exports/device runs still blocked.
 
-## Phase 9 — Release Preparation
+## Phase 9 — Release Preparation (IN PROGRESS — headless release audit complete; RELEASE BLOCKED)
 
 - Release builds, versioning, changelog, documentation, license/dependency audit.
 - Final QA and known-issues list, GitHub release preparation.
 - Confirm no placeholder is presented as final, assets have provenance, backups/migrations tested.
+
+**Progress (2026-12-19):** `tools/validate_release.py`, `docs/RELEASE_CHECKLIST.md` (`Release status: BLOCKED`), `docs/KNOWN_ISSUES.md`, `docs/RELEASE_NOTES_DRAFT.md` (unpublished draft), `docs/ASSET_LICENSES.md` Phase 9 audit, clean-checkout headless suite 140/548,593/29, full validators/benchmark/soak/boot smoke pass; evidence in `docs/PHASE_9_REPORT.md`. **Not met:** no PC/Android artifact (templates/SDK/keystore missing), 462 placeholders remain, no device/display/audio/Thai verification, no CI. No tag or release was published.
 
 **Exit criteria:** release checklist complete, approval obtained, release artifacts reproducible/documented. Do not publish a release without approval.
 

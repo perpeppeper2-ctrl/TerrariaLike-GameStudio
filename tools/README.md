@@ -1,4 +1,4 @@
-# tools/ — Development Tools (Phase 8)
+# tools/ — Development Tools (Phase 9)
 
 Engine-native GDScript tools (plus deterministic Python asset/localization generators) run through
 Godot `4.8-stable`; run from the repository root.
@@ -13,6 +13,7 @@ Godot `4.8-stable`; run from the repository root.
 | `benchmark_phase7.gd` | Headless Phase 7 B1–B6 and B8 logic/state measurements plus before/after wall→item lookup caching (no GPU/display/audio/thermal); content load handles `load_all()`'s `PackedStringArray` return | `godot --headless --path game --script ../tools/benchmark_phase7.gd` |
 | `soak_phase7.gd` | Headless Phase 7 B7 60-minute fixed-tick soak (216,000 ticks, streaming, edits, liquid, dawn fan-out, combat, 12 staged save/load checkpoints, memory/orphan tracking) | `godot --headless --path game --script ../tools/soak_phase7.gd` |
 | `validate_traceability.py` | Validates `docs/ACCEPTANCE_CRITERIA.md` AC-01..AC-29 rows, statuses, and doc/ADR/test/tool evidence refs | `python3 tools/validate_traceability.py` |
+| `validate_release.py` | Phase 9 release audit: project/SaveSchema.GAME_VERSION/export-template version alignment, manifest provenance/counts, font SHA-256, release docs/draft markers, secret-free export template, tracked+untracked non-ignored secrets/artifacts/caches, dependency whitelist; exit 0 = metadata consistent but always prints `release_status: BLOCKED` pending blockers/manual sign-off and user approval; exits 1 on audit errors | `python3 tools/validate_release.py` |
 | `export_pc.sh` | Reproducible Linux/Windows x86_64 export wrapper (exits `BLOCKED` cleanly when Godot 4.8 templates or `game/export_presets.cfg` are missing) | `tools/export_pc.sh [linux\|windows]` |
 | `export_android.sh` | Reproducible Android `arm64-v8a` export wrapper using env-var signing only (exits `BLOCKED` cleanly when templates/SDK/signing are missing) | `tools/export_android.sh [apk\|aab]` |
 | `generate_phase6_assets.py` | Deterministically generates original placeholder pixel art/9-slice/parallax/sprites/VFX and synthesized WAV SFX/music/ambience, writes `game/assets/art_manifest.json`, and patches `icon_ref` on item/status `.tres` files | `python3 tools/generate_phase6_assets.py` |
@@ -20,5 +21,6 @@ Godot `4.8-stable`; run from the repository root.
 
 On this Android device prefix Godot commands with the glibc-loader invocation from
 `docs/PHASE_2_REPORT.md`. `tools/validate_content.gd` covers the full 1.0 dataset and Phase 6 manifest/localization
-checks; `tools/benchmark_phase7.gd` and `tools/soak_phase7.gd` were rerun on the post-Phase 8 live-world tree
-(benchmark exit 0; soak `b7_result: PASS`). No CI workflow uses these tools yet (local-only verification).
+checks; `tools/benchmark_phase7.gd` and `tools/soak_phase7.gd` were rerun on the Phase 9 tree
+(benchmark exit 0; soak `b7_result: PASS`). `tools/validate_release.py` reports `release_status: BLOCKED`
+(462 placeholders, no exported artifacts) with `errors=0`. No CI workflow uses these tools yet (local-only verification).

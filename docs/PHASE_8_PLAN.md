@@ -1,6 +1,6 @@
 # Phase 8 Implementation Plan — Platform Support
 
-**Status:** PARTIAL / HEADLESS SCOPE COMPLETE — independent review `APPROVE`, pending user gate `(ok)`; **actual PC/Android binary exports and physical device runs are BLOCKED** in this environment because Godot `4.8-stable` export templates, Android SDK, and release signing keystore are not installed (`2026-12-19`).
+**Status:** PARTIAL / HEADLESS SCOPE COMPLETE — independent review `APPROVE`, approved by user `(ok)` (2026-12-19); **actual PC/Android binary exports and physical device runs are BLOCKED** in this environment because Godot `4.8-stable` export templates, Android SDK, and release signing keystore are not installed (`2026-12-19`).
 
 ## Objectives
 

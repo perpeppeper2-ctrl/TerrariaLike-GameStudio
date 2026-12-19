@@ -1,6 +1,6 @@
 # Asset License Registry
 
-**Status:** Phase 6 — manifest pipeline registered: 464 manifest entries = **462 generated placeholders** (original project MIT work, not final art/audio) + **2 final OFL fonts** (Silkscreen, Sarabun). No production/final art or music exists yet; this registry must be updated before any asset is replaced, re-licensed, or shipped.
+**Status:** Phase 9 release audit (2026-12-19) — registry still covers **464 manifest entries = 462 generated placeholders** (original project MIT work, not final art/audio) + **2 final OFL fonts** (Silkscreen, Sarabun). No production/final art or music exists yet; **release is BLOCKED** until placeholders are replaced, and this registry must be updated before any asset is replaced, re-licensed, or shipped.
 
 ## Rules
 
@@ -34,4 +34,12 @@ These two fonts are the only `status: "final"` manifest entries (2 of 464). All 
 | --- | --- | --- | --- | --- | --- |
 | Godot Engine | 4.8-stable (official, non-mono) | Game engine | MIT | https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.arm64.zip — downloaded 2026-12-16; archive SHA-512 verified against release `SHA512-SUMS.txt`, extracted binary SHA-512 recorded (hashes and commands in `docs/PHASE_2_REPORT.md`); binary lives outside the repository | Verified headless on this device; not committed |
 
-No npm/pip/game addon dependencies are used by the game at this time. The OpenCode agent/skill files are project instructions, not shipped game code. The Ponytail skill principle referenced by the project brief is an engineering guideline; no third-party skill files were copied into this repository.
+No npm/pip/game addon dependencies are used by the game at this time. Python tooling uses only the standard library, except the development-time placeholder generator `tools/generate_phase6_assets.py`, which uses Pillow (`PIL`) only to write placeholder PNGs; Pillow is not shipped with the game. `tools/validate_release.py` audits this dependency set. The OpenCode agent/skill files are project instructions, not shipped game code. The Ponytail skill principle referenced by the project brief is an engineering guideline; no third-party skill files were copied into this repository.
+
+## Phase 9 release audit (2026-12-19)
+
+- **Manifest/registry counts:** 464 manifest entries = 462 `placeholder` + 2 `final`; every entry has `status`, `license`, `author`, `source_proof`, and a resolvable `res://` path. The two OFL `.txt` license files are font sidecars in the registry table, not manifest entries. `tools/validate_release.py` enforces these facts.
+- **Font SHA-256 re-verification:** both committed OFL fonts and their committed OFL license texts match the four SHA-256 values in the table above (checked by `tools/validate_release.py`).
+- **Third-party code/dependencies:** Godot Engine `4.8-stable` (MIT, outside git) is the only runtime engine dependency; no npm/pip/game addons, no vendored third-party code. Python standard library for tools, with Pillow dev-only for placeholder generation.
+- **Secret/artifact hygiene:** tracked/untracked non-ignored file scan found no private keys, cloud/GitHub tokens, non-empty keystore credentials, signing material, or build artifacts; `docs/export_presets.template.cfg` keeps all keystore fields empty and disables network permissions; `.gitignore` excludes real presets, keystores, `.env*`, and build outputs.
+- **Outcome:** originality/licensing evidence for the current tree is complete and recorded as AC-25 `passed` (repo/license audit); the **release itself remains BLOCKED** because 462 placeholders are not final assets (AC-29) and no PC/Android artifact exists. See `docs/RELEASE_CHECKLIST.md` and `docs/KNOWN_ISSUES.md`.
