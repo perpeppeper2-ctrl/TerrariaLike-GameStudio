@@ -64,6 +64,7 @@ SECRET_PATTERNS = (
 STDLIB_IMPORTS = {
     "__future__", "hashlib", "json", "math", "os", "pathlib", "re", "struct",
     "sys", "wave", "typing", "subprocess", "collections", "dataclasses", "ast",
+    "argparse", "configparser", "zipfile",
 }
 
 

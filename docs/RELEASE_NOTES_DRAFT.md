@@ -8,7 +8,7 @@
 
 ## Summary
 
-An original 2D pixel-art sandbox survival, crafting, building, exploration, and action RPG for PC and Android. This release candidate contains the verified headless systems and content dataset described below; it is **not** a finished game and does not include exported binaries yet.
+An original 2D pixel-art sandbox survival, crafting, building, exploration, and action RPG for PC and Android. This release candidate contains the verified headless systems and content dataset described below; it is **not** a finished game and has **no verified or published release build yet**.
 
 ## Included (headless-verified)
 
@@ -23,7 +23,7 @@ An original 2D pixel-art sandbox survival, crafting, building, exploration, and 
 
 ## Not included / not verified
 
-- **No exported PC or Android build.** Export templates, Android SDK, and signing keystore are unavailable; no installer, APK, AAB, or store package exists.
+- **No verified or published PC/Android build.** Local unpublished artifacts exist under gitignored `dist/` (Linux/Windows template + PCK; signed Android APK; hashes in `docs/RELEASE_PREP_REPORT.md` §2.2). The Android APK has not been installed or launched on a device, the Windows build has not been executed, AAB is not built, and the package ID (`com.example.terrarialikegamestudio`) and launcher icon (Godot default) are still placeholders.
 - **462 of 464 manifest assets are placeholders**, not final art/audio. Two OFL fonts (Silkscreen, Sarabun) are final.
 - No real display/GPU rendering, physical input, audio output, Thai typography, thermal/battery, or device verification.
 - Live combat/enemies/bosses, NPC schedules, crops/fishing, chest seeding, and the creative palette are not wired into the live world yet.
@@ -37,7 +37,7 @@ An original 2D pixel-art sandbox survival, crafting, building, exploration, and 
 
 ## Checksums
 
-To be filled only from verified release artifacts. Do not fabricate.
+To be filled only from verified, approved release artifacts. Do not fabricate. Local non-release artifacts and their SHA-256 values are recorded in `docs/RELEASE_PREP_REPORT.md` §2.2.
 
 ## Known issues
 

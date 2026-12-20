@@ -4,6 +4,8 @@
 **Phase status:** IN PROGRESS / HEADLESS AUDIT COMPLETE — **RELEASE BLOCKED** (462 placeholder assets; no PC/Android export artifacts; no device/display/audio/Thai-typography verification). Phase 8 was approved by user `(ok)` on 2026-12-19.
 **Scope executed:** release versioning/changelog policy, release checklist, known-issues register, license/dependency audit, reproducible clean-checkout headless verification, secret/artifact hygiene audit, unpublished release-notes draft, and a machine-checked release audit tool. **No git tag, GitHub release, store listing, or binary artifact was created.**
 
+> **Addendum (2026-12-20):** several environment statements in this Phase 9 report were later found to be stale (official 4.8-stable export templates and Android SDK are installed on this host; editor mode still crashes). A follow-up pass built local unpublished PC/Android artifacts with a headless PCK/APK pipeline; the release remains BLOCKED. See `docs/RELEASE_PREP_REPORT.md` for current facts and evidence.
+
 ## 1. Outcome summary
 
 ### 1.1 New release-audit artifacts
